@@ -621,12 +621,9 @@ renderInv();
 const K='aventuria_v1';let D={chars:Array(6).fill(null)},cur=-1,sel=-1,menuOpen=true,conf=0,saveOk=true;
 try{const r=JSON.parse(localStorage.getItem(K));if(r&&Array.isArray(r.chars))D=r}catch(e){}
 while(D.chars.length<6)D.chars.push(null);
-let CL=null,dirty=false,lw=0;
-function flush(){if(CL&&dirty){dirty=false;lw=Date.now();CL.set({chars:D.chars,t:D.t||0}).catch(()=>{dirty=true})}}
 function cdf(c){return c.df!=null?c.df:(D.diff!=null?D.diff:1)}
-function persist(){D.t=Date.now();dirty=true;try{localStorage.setItem(K,JSON.stringify(D))}catch(e){saveOk=false;$('wn').hidden=false}if(Date.now()-lw>15000)flush()}
-setInterval(flush,20000);
-function save(){if(cur<0||!D.chars[cur])return;D.chars[cur]={name:D.chars[cur].name,cls:cls,gd:gnd,sk:SKR,pa:SKP,va:SKV,df:diff,pts:pts,act:act,actC:actC,ad:actD,aj:actJ,ver:2,cq:(typeof CQ!=='undefined'&&CQ&&CQ.u)||0,lvl:p.lvl,xp:p.xp,need:p.need,max:p.max,dmg:p.dmg,gold:p.gold,sto:sto.slice(),eq:eq.slice(),ky:KEYT?1:0,t:Date.now()};persist()}
+function persist(){D.t=Date.now();try{localStorage.setItem(K,JSON.stringify(D))}catch(e){saveOk=false;$('wn').hidden=false}}
+function save(){if(cur<0||!D.chars[cur])return;D.chars[cur]={name:D.chars[cur].name,cls:cls,gd:gnd,sk:SKR,pa:SKP,va:SKV,df:diff,pts:pts,act:act,actC:actC,ad:actD,aj:actJ,ver:2,cq:(typeof CQ!=='undefined'&&CQ&&CQ.u)||0,lvl:p.lvl,xp:p.xp,need:p.need,max:p.max,dmg:p.dmg,gold:p.gold,sto:sto.slice(),eq:eq.slice(),arGear:(typeof AR_GEAR!=='undefined'?JSON.parse(JSON.stringify(AR_GEAR)):[]),arBag:(typeof AR_BAG!=='undefined'?JSON.parse(JSON.stringify(AR_BAG)):[]),ky:KEYT?1:0,t:Date.now()};persist()}
 function ago(t){const m=Math.round((Date.now()-t)/60000);return m<1?'à l\u2019instant':m<60?'il y a '+m+' min':m<1440?'il y a '+Math.round(m/60)+' h':'il y a '+Math.round(m/1440)+' j'}
 function rm(){const s=$('sl');s.innerHTML=D.chars.map((c,i)=>c?'<div class="sc'+(i===sel?' on':'')+'"><div class="av">'+(c.cls==='bar'?'<svg class="ig av2" viewBox="0 0 24 24"><path d="M6 10a6 6 0 0 1 12 0v6H6zM6 10C3 9 3 5 4 3M18 10c3-1 3-5 2-7M9 14h6"/></svg>':'<svg class="ig av2" viewBox="0 0 24 24"><path d="M12 2L8 14M12 2l4 12M3 17q9 5 18 0M8 14q4 2 8 0"/></svg>')+'</div><div class="nf"><b>'+c.name+'</b><small>'+(c.cls==='bar'?'Barbare':(c.gd==='f'?'Sorcière':'Sorcier'))+' niv. '+c.lvl+' · '+['Facile','Normal','Difficile'][cdf(c)]+' · '+c.gold+' or · '+ago(c.t)+'</small></div></div>':'<div class="sc em'+(i===sel?' on':'')+'">+ Nouveau personnage</div>').join('');
 s.querySelectorAll('.sc').forEach((e,i)=>e.onclick=()=>{conf=0;$('md').textContent='Supprimer';sel=i;if(!D.chars[i]){$('cf').hidden=false;$('nm').value=''}else $('cf').hidden=true;rm()});
@@ -683,35 +680,37 @@ $('mb').onclick=()=>{menuOpen=true;js.on=0;js.dx=js.dy=0;p.tx=p.x;p.ty=p.y;$('pm
 $('pr').onclick=()=>{$('pm').hidden=true;menuOpen=false};
 $('ps').onclick=()=>{save();$('ps').innerHTML=saveOk?'Sauvegardé <i class="gi gi-check"></i>':'Sauvegarde indisponible'};
 $('pq').onclick=()=>{save();$('pm').hidden=true;cur=-1;sel=-1;$('cf').hidden=true;rm();$('menu').hidden=false};
-setInterval(save,15000);
-(function(){const BK='aventuria_bk',BB='aventuria_build',BUILD='2026-11-26-gear-system-v1';
-const CFG={'auto':[300000,3],'horaire':[3600000,2]},DEF=[0,2],LAB={'auto':'Automatique','horaire':'Automatique (plus ancienne)'};
-function rd(){try{const a=JSON.parse(localStorage.getItem(BK));return Array.isArray(a)?a.filter(s=>s&&Array.isArray(s.chars)):[]}catch(e){return[]}}
-function wr(a){for(let k=0;k<6;k++){try{localStorage.setItem(BK,JSON.stringify(a));return true}catch(e){let j=-1;for(let i=a.length-1;i>=0;i--)if(a[i].tag==='auto'||a[i].tag==='horaire'){j=i;break}if(j<0)j=a.length-1;if(j<=0)return false;a.splice(j,1)}}return false}
+setInterval(()=>{if(cur>=0)save();if(typeof window.__AR_SAVE_AUTO__==='function')window.__AR_SAVE_AUTO__()},60000);
+(function(){
+const BK='aventuria_bk',MK='aventuria_manual_v1',SK='aventuria_boss_v1',BB='aventuria_build',BUILD='2026-11-29-save-manager-v1';
+function clone(x){return JSON.parse(JSON.stringify(x))}
+function valid(a){return Array.isArray(a)?a.filter(s=>s&&Array.isArray(s.chars)):[]}
+function read(key){try{return valid(JSON.parse(localStorage.getItem(key)||'[]'))}catch(e){return[]}}
+function write(key,a){try{localStorage.setItem(key,JSON.stringify(a));return true}catch(e){saveOk=false;$('wn').hidden=false;return false}}
 function has(ch){return ch.some(c=>c&&c.name)}
-function snap(tag,force){try{if(!has(D.chars))return;const sig=JSON.stringify(D.chars),now=Date.now(),cf=CFG[tag]||DEF;let a=rd();const same=a.filter(s=>s.tag===tag);if(same.length&&JSON.stringify(same[0].chars)===sig)return;if(!force&&same.length&&now-same[0].t<cf[0])return;a=a.filter(s=>s.tag!==tag).concat([{t:now,tag:tag,chars:JSON.parse(sig)}].concat(same).slice(0,cf[1]));a.sort((x,y)=>y.t-x.t);wr(a)}catch(e){}}
-function tick(){snap('auto');snap('horaire')}
-setInterval(tick,60000);setTimeout(tick,20000);
-function hid(){try{if(cur>=0)save()}catch(e){}}
-addEventListener('pagehide',hid);document.addEventListener('visibilitychange',()=>{if(document.hidden)hid()});
-try{const b=localStorage.getItem(BB);if(b!==BUILD){snap('Avant mise \u00e0 jour',true);localStorage.setItem(BB,BUILD)}}catch(e){}
-function wrap(id,tag){const e=$(id);if(!e||!e.onclick)return;const f=e.onclick;e.onclick=function(ev){snap(tag,true);return f.call(this,ev)}}
-wrap('sv_ok','Avant import');wrap('md','Avant suppression');
-const box=document.createElement('div');box.hidden=true;box.style.cssText='width:100%;max-width:420px;margin-top:10px;background:#0c0708;border:1px solid #5a3a22;border-radius:8px;padding:10px;box-sizing:border-box;color:#e9dcc0;font-size:13px';$('sv_box').insertAdjacentElement('afterend',box);
-const BS='background:linear-gradient(#2a1d17,#100906);border:1px solid #6a4a32;color:#f0e2c4;padding:6px 10px;border-radius:6px;font-size:12px;cursor:pointer';
-let ask=-1;
-function mkb(t,fn){const b=document.createElement('button');b.style.cssText=BS;b.textContent=t;b.onclick=fn;return b}
-function paint(msg){const a=rd();box.innerHTML='';const h=document.createElement('div');h.style.cssText='font-weight:bold;margin-bottom:6px';h.textContent='Sauvegardes automatiques';box.appendChild(h);
-if(msg){const m=document.createElement('div');m.style.cssText='margin:0 0 8px;color:#e8c27a';m.textContent=msg;box.appendChild(m)}
-if(!a.length){const m=document.createElement('div');m.style.opacity='.8';m.textContent='Aucune sauvegarde pour l\u2019instant. Elles se font toutes seules d\u00e8s que tu as un personnage.';box.appendChild(m)}
-a.forEach((s,i)=>{const r=document.createElement('div');r.style.cssText='display:flex;gap:8px;align-items:center;justify-content:space-between;padding:6px 0;border-top:1px solid #3a2616';const l=document.createElement('div');l.style.cssText='min-width:0;flex:1';const t=document.createElement('div');t.style.fontWeight='bold';t.textContent=(LAB[s.tag]||s.tag)+' \u00b7 '+ago(s.t);const n=document.createElement('div');n.style.cssText='opacity:.8;font-size:12px;overflow-wrap:anywhere';n.textContent=s.chars.filter(c=>c&&c.name).map(c=>c.name+' (niv '+(c.lvl||1)+')').join(', ')||'Aucun personnage';l.appendChild(t);l.appendChild(n);r.appendChild(l);r.appendChild(mkb(ask===i?'Confirmer ?':'Restaurer',()=>{if(ask!==i){ask=i;paint();return}restore(i)}));box.appendChild(r)});
-const c=document.createElement('div');c.style.marginTop='8px';c.appendChild(mkb('Fermer',()=>{box.hidden=true;ask=-1}));box.appendChild(c)}
-function restore(i){if(cur>=0){ask=-1;paint('Retourne d\u2019abord au menu principal.');return}const s=rd()[i];if(!s)return;const ch=JSON.parse(JSON.stringify(s.chars)).slice(0,6);if(!has(ch)){ask=-1;paint('Cette sauvegarde est vide.');return}snap('Avant restauration',true);D.chars=ch;while(D.chars.length<6)D.chars.push(null);sel=-1;$('cf').hidden=true;persist();rm();ask=-1;paint('Sauvegarde restaur\u00e9e \u2713 ('+ch.filter(c=>c&&c.name).length+' personnage(s)).')}
-$('sv_bk').onclick=()=>{ask=-1;if(box.hidden){paint();box.hidden=false}else box.hidden=true};
-try{if(!D.t&&!has(D.chars)&&rd().some(s=>has(s.chars))){paint('Aucun personnage trouv\u00e9. Tu peux restaurer une sauvegarde automatique.');box.hidden=false}}catch(e){}
+function snap(tag,key,limit){if(!has(D.chars))return false;const chars=clone(D.chars),now=Date.now();let a=read(key);if(a[0]&&JSON.stringify(a[0].chars)===JSON.stringify(chars))return true;a=[{t:now,tag,chars},...a].slice(0,limit);return write(key,a)}
+function autoSave(){if(cur>=0)save();return snap('auto',BK,5)}
+window.__AR_SAVE_AUTO__=autoSave;
+window.__AR_SAVE_BOSS__=function(){if(cur>=0)save();return snap('boss',SK,5)};
+const box=document.createElement('div');box.hidden=true;box.style.cssText='width:100%;max-width:420px;margin-top:10px;background:#0c0708;border:1px solid #5a3a22;border-radius:8px;padding:10px;box-sizing:border-box;color:#e9dcc0;font-size:13px';
+$('sv_box').insertAdjacentElement('afterend',box);
+const style='background:linear-gradient(#2a1d17,#100906);border:1px solid #6a4a32;color:#f0e2c4;padding:6px 10px;border-radius:6px;font-size:12px;cursor:pointer';
+function btn(label,fn){const b=document.createElement('button');b.textContent=label;b.style.cssText=style;b.onclick=fn;return b}
+function row(title,detail,actions){const r=document.createElement('div');r.style.cssText='display:flex;gap:8px;align-items:center;justify-content:space-between;padding:7px 0;border-top:1px solid #3a2616';const l=document.createElement('div');l.style.cssText='min-width:0;flex:1';const t=document.createElement('b');t.textContent=title;const d=document.createElement('div');d.style.cssText='opacity:.8;font-size:12px;overflow-wrap:anywhere';d.textContent=detail;l.append(t,d);r.append(l,actions);return r}
+function restore(chars){if(cur>=0){alert('Retourne au menu principal avant de restaurer.');return}if(!has(chars)){alert('Sauvegarde vide ou invalide.');return}D.chars=clone(chars).slice(0,6);while(D.chars.length<6)D.chars.push(null);persist();sel=-1;$('cf').hidden=true;rm();paint('Sauvegarde restaurée.')}
+function paint(message){box.innerHTML='';const h=document.createElement('b');h.textContent='Gestionnaire de sauvegardes';box.append(h);if(message){const m=document.createElement('p');m.textContent=message;m.style.color='#e8c27a';box.append(m)}
+const a=read(BK);const ah=document.createElement('div');ah.style.cssText='margin-top:8px;font-weight:bold';ah.textContent='Automatiques · '+a.length+'/5';box.append(ah);
+if(!a.length){const p=document.createElement('p');p.textContent='Aucune sauvegarde automatique pour le moment.';box.append(p)}
+a.forEach((s,i)=>box.append(row('Automatique '+(i+1),new Date(s.t).toLocaleString('fr-FR')+' · '+s.chars.filter(c=>c&&c.name).map(c=>c.name).join(', '),btn('Restaurer',()=>restore(s.chars)))));
+const mh=document.createElement('div');mh.style.cssText='margin-top:12px;font-weight:bold';mh.textContent='Emplacements manuels · 10';box.append(mh);
+const m=(()=>{try{const x=JSON.parse(localStorage.getItem(MK)||'[]');return Array.isArray(x)?x.slice(0,10):[]}catch(e){return[]}})();
+for(let i=0;i<10;i++){const s=m[i];const actions=document.createElement('div');actions.style.cssText='display:flex;gap:5px;flex-wrap:wrap';actions.append(btn(s?'Remplacer':'Enregistrer',()=>{if(cur>=0)save();if(!has(D.chars)){alert('Aucun personnage à sauvegarder.');return}if(s&&!confirm('Remplacer cet emplacement manuel ?'))return;m[i]={t:Date.now(),chars:clone(D.chars)};if(write(MK,m))paint('Emplacement manuel '+(i+1)+' enregistré.')}));if(s)actions.append(btn('Restaurer',()=>restore(s.chars)));box.append(row('Emplacement '+(i+1),s?new Date(s.t).toLocaleString('fr-FR')+' · '+s.chars.filter(c=>c&&c.name).map(c=>c.name).join(', '):'Vide',actions))}
+const sh=document.createElement('div');sh.style.cssText='margin-top:12px;font-weight:bold';sh.textContent='Sauvegardes avant boss · '+read(SK).length+'/5';box.append(sh);read(SK).forEach((s,i)=>box.append(row('Boss '+(i+1),new Date(s.t).toLocaleString('fr-FR'),btn('Restaurer',()=>restore(s.chars)))));
+box.append(btn('Fermer',()=>{box.hidden=true}));
+}
+$('sv_bk').textContent='Gestionnaire de sauvegardes';$('sv_bk').onclick=()=>{if(box.hidden){paint();box.hidden=false}else box.hidden=true};
+try{const old=localStorage.getItem(BB);if(old!==BUILD){snap('Avant mise à jour',SK,5);localStorage.setItem(BB,BUILD)}}catch(e){}
 })();
-(async()=>{try{const u=await claude.use('user'),db=await claude.use('db');if(!u||!db)return;const id=await u.id();if(!id)return;CL=db.collection('data/users/'+id).doc('chars');const sn=await CL.get(),r=sn.exists?sn.data():null,loc=D.chars.some(c=>c);if(r&&Array.isArray(r.chars)&&r.chars.some(c=>c)&&(!loc||(r.t||0)>(D.t||0))){if(cur<0){D={chars:JSON.parse(JSON.stringify(r.chars)),t:r.t||0};while(D.chars.length<6)D.chars.push(null);try{localStorage.setItem(K,JSON.stringify(D))}catch(e){}sel=-1;rm()}}else if(loc){dirty=true;flush()}}catch(e){}})();addEventListener('visibilitychange',()=>{if(document.hidden){save();flush()}});addEventListener('pagehide',()=>{save();flush()});
-
 // === SYSTEME D'EQUIPEMENT AVANCE DES AGES ROUGES ===
 const AR_SLOTS=['Casque','Plastron','Gants','Jambières','Bottes','Amulette','Anneau I','Anneau II','Arme principale','Main secondaire'];
 const AR_COLORS=['#aaa39a','#65a9e8','#bb83ec','#e8b94f','#f27a9b'];
@@ -1753,7 +1752,7 @@ function bClamp(m){m.x=Math.max(TX0+120,Math.min(TX0+TW-90,m.x));m.y=Math.max(TY
 function bKnock(fx,fy,d){const a=Math.atan2(p.y-fy,p.x-fx);p.x=Math.max(TX0+70,Math.min(TX0+TW-70,p.x+Math.cos(a)*d));p.y=Math.max(TY0+110,Math.min(TY0+TH-60,p.y+Math.sin(a)*d));p.tx=p.x;p.ty=p.y}
 function bShake(a,d){try{fxShake(a,d)}catch(e){}}
 function bPj(x,y,a,s,d){BS.pj.push({x:x,y:y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,t:0,d:d,c:BCOL[BS.ph-1].a})}
-function mkBoss(){const x=TX0+TW-158,y=TY0+TH/2,m=spawn({bos:1},x,y);m.gold=false;m.hp=m.max=DF().hp*4.5*3000*(night?1.15:1)*(1+.1*(p.lvl-1));m.x=m.y=-9999;m.vx=m.vy=0;m.t=5;m.hit=0;m.inv=0;mons.push(m);
+function mkBoss(){if(typeof window.__AR_SAVE_BOSS__==='function')window.__AR_SAVE_BOSS__();const x=TX0+TW-158,y=TY0+TH/2,m=spawn({bos:1},x,y);m.gold=false;m.hp=m.max=DF().hp*4.5*3000*(night?1.15:1)*(1+.1*(p.lvl-1));m.x=m.y=-9999;m.vx=m.vy=0;m.t=5;m.hit=0;m.inv=0;mons.push(m);
  BS.m=m;BS.st='seated';BS.ph=1;BS.t=0;BS.cd=1.5;BS.at=null;BS.pj.length=0;BS.ev.length=0;BS.wv.length=0;BS.sx=x;BS.sy=y;BS.face=-1;BS.mv=0;BS.sw=BS.swT=-.7;BS.swK=8;BS.last='';
  if(!ALD.on){ALD.on=true;ALD.s=performance.now()-9000;ALD.near=true}}
 function bPick(m,md){const P=BS.ph;let L=P===1?['slash','slash','charge']:P===2?['slash','charge','fan','ring']:['slash','charge','fan','ring','slam','rain'];
