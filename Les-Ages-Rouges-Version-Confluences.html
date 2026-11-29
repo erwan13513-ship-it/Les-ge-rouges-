@@ -155,7 +155,19 @@ g.lineWidth=2.2;g.strokeStyle='rgba(0,0,0,.55)';path();g.stroke();g.restore();
 g.save();g.lineWidth=1.3;g.strokeStyle='rgba(255,240,210,.14)';g.beginPath();g.moveTo(P[7][0]+1,P[7][1]);g.quadraticCurveTo(P[0][0],P[0][1]+1,P[1][0],P[1][1]+1);g.lineTo(P[2][0]-3,P[2][1]+1);g.stroke();g.restore()}
 const d=g.getImageData(0,0,T*S,T*S),D=d.data;for(let i=0;i<D.length;i+=4){const n=(Math.random()-.5)*20;D[i]+=n;D[i+1]+=n;D[i+2]+=n}g.putImageData(d,0,0);
 document.documentElement.style.setProperty('--wall','url('+c.toDataURL('image/jpeg',.82)+')')}catch(e){}})();</script>
+
+<style id="ar-landscape-only">
+#ar-orientation-gate{display:none;position:fixed;inset:0;z-index:2147483647;box-sizing:border-box;padding:28px;align-items:center;justify-content:center;text-align:center;flex-direction:column;gap:18px;background:radial-gradient(ellipse at 50% 40%,#32100d 0%,#120809 55%,#030203 100%);color:#ead9b9;font-family:'IM Fell English',Georgia,serif}
+#ar-orientation-gate .ar-phone{width:54px;height:86px;border:3px solid #c69b58;border-radius:10px;position:relative;box-shadow:0 0 18px #9b3525;transform:rotate(0deg)}
+#ar-orientation-gate .ar-phone:before{content:'';position:absolute;left:50%;top:5px;width:16px;height:3px;border-radius:3px;background:#c69b58;transform:translateX(-50%)}
+#ar-orientation-gate .ar-phone:after{content:'↻';position:absolute;inset:0;display:grid;place-items:center;font:36px Georgia,serif;color:#d9a441}
+#ar-orientation-gate strong{font:clamp(25px,6vw,36px) 'Pirata One',Georgia,serif;letter-spacing:2px;color:#e5bd75;text-shadow:0 2px 8px #000}
+#ar-orientation-gate span{max-width:330px;font-size:18px;line-height:1.5;color:#d7c6a5}
+@media (orientation:portrait){body> :not(#ar-orientation-gate){display:none!important}#ar-orientation-gate{display:flex!important}}
+</style>
 </head><body>
+<div id="ar-orientation-gate" role="status" aria-live="polite"><div class="ar-phone" aria-hidden="true"></div><strong>LES ÂGES ROUGES</strong><span>Veuillez mettre votre téléphone en mode paysage pour jouer.</span></div>
+
 <div id="gl"><style>
 #gl{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;color:#d9c9a8;font-family:"Pirata One",Georgia,serif;background:radial-gradient(ellipse at 50% 38%,#3a0d0b 0%,#14080a 45%,#030203 100%);transition:opacity .7s ease;overflow:hidden}
 #gl:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 45%,rgba(0,0,0,.85) 100%);pointer-events:none}
