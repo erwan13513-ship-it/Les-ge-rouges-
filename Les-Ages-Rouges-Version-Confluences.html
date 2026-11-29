@@ -334,7 +334,7 @@ setTimeout(function(){window.glHide()},20000);glp(20)})();</script></div>
 <button id="shb" hidden style="position:fixed;left:50%;transform:translateX(-50%);top:calc(110px + env(safe-area-inset-top,0px));z-index:4;padding:10px 16px;border-radius:12px;border:1px solid #d08a7c;background:linear-gradient(#a8261c,#5e0f0a);color:#f4e4cc;font:inherit"><svg class="ig" viewBox="0 0 24 24"><path d="M3 4h3l2 11h11l2-8H7M9 20h.01M18 20h.01"/></svg> Marchand</button>
 <button id="mb" aria-label="Menu"><i class="gi gi-menu"></i></button>
 <div id="pm" hidden><div class="pmt"><button onclick="document.getElementById('pr').click();document.getElementById('kb').click()">Compétences</button><button onclick="document.getElementById('pr').click();document.getElementById('ib').click()">Inventaire</button><button onclick="document.getElementById('ps').click()">Sauvegarde</button><button class="on">Jeu</button></div><div class="card"><div class="top"><b>LES ÂGES ROUGES</b></div><div class="pmo"></div><div class="mbtns"><button id="pr">Reprendre</button><button id="ps">Sauvegarder</button><button id="po">Options</button><button id="pq">Quitter vers les personnages</button></div></div></div>
-<div id="menu"><div class="mnt"><button onclick="document.getElementById('fs_btn').click()">Plein écran</button><button onclick="document.getElementById('sv_ex').click()">Exporter</button><button onclick="document.getElementById('sv_im').click()">Importer</button><button class="on">Héros</button></div><div class="mt">LES ÂGES ROUGES</div><div class="ms">Choisis ton héros</div><div id="sl"></div><div id="cf" hidden><div class="cl"><button id="g1" class="on"><svg class="ig" viewBox="0 0 24 24"><path d="M10 9a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM14 10l6-6M15 4h5v5"/></svg> Homme</button><button id="g2"><svg class="ig" viewBox="0 0 24 24"><path d="M12 3a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM12 13v8M9 18h6"/></svg> Femme</button></div><div class="cl"><button id="c1" class="on"><svg class="ig" viewBox="0 0 24 24"><path d="M12 2L8 14M12 2l4 12M3 17q9 5 18 0M8 14q4 2 8 0"/></svg> Sorcier(ère)</button><button id="c2"><svg class="ig" viewBox="0 0 24 24"><path d="M12 3v18M12 5c5-3 8 0 8 3-2 2-5 2-8 1z"/></svg> Barbare</button></div><div class="cl"><button id="df0">Facile</button><button id="df1" class="on">Normal</button><button id="df2">Difficile</button></div><div class="cdesc" id="cd"></div><input id="nm" maxlength="12" placeholder="Nom du héros" autocomplete="off"><div class="r"><button id="cc">Créer</button><button id="cx">Annuler</button></div></div><div class="mbar"><button id="mp" class="gold">Jouer</button><button id="md">Supprimer</button></div><div class="mbar"><button id="fs_btn"><svg class="ig" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg> Plein écran</button><button id="opt_m"><i class="gi gi-gear"></i> Options</button></div><div class="mbar"><button id="sv_ex">Exporter ma sauvegarde</button><button id="sv_im">Importer</button><button id="sv_bk">Sauvegardes auto</button></div><div id="sv_box" hidden style="width:100%;max-width:420px;margin-top:10px"><textarea id="sv_t" rows="5" spellcheck="false" style="width:100%;box-sizing:border-box;background:#0c0708;color:#e9dcc0;border:1px solid #5a3a22;border-radius:8px;padding:8px;font:12px monospace"></textarea><div class="mbar" style="margin-top:8px"><button id="sv_ok">Valider l'import</button><button id="sv_file">Fichier…</button><button id="sv_close">Fermer</button></div><div class="ms" id="sv_msg" style="font-size:13px;margin:6px 0 0"></div><input type="file" id="sv_inp" accept=".json,.txt,application/json,text/plain" hidden></div><div class="warn" id="wn" hidden>Sauvegarde indisponible dans ce navigateur</div></div>
+<div id="menu"><div class="mnt"><button onclick="document.getElementById('fs_btn').click()">Plein écran</button><button onclick="document.getElementById('sv_ex').click()">Exporter</button><button onclick="document.getElementById('sv_im').click()">Importer</button><button class="on">Héros</button></div><div class="mt">LES ÂGES ROUGES</div><div id="saveManagerNotice" role="status" aria-live="polite" hidden style="max-width:620px;margin:12px auto 16px;padding:10px 14px;border:1px solid #987044;border-radius:8px;background:linear-gradient(135deg,rgba(49,25,18,.96),rgba(17,9,10,.96));color:#f0d7a2;font:600 12px/1.5 Georgia,serif;letter-spacing:.35px;text-align:center;box-shadow:0 0 18px rgba(170,105,48,.16)"></div><div class="ms">Choisis ton héros</div><div id="sl"></div><div id="cf" hidden><div class="cl"><button id="g1" class="on"><svg class="ig" viewBox="0 0 24 24"><path d="M10 9a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM14 10l6-6M15 4h5v5"/></svg> Homme</button><button id="g2"><svg class="ig" viewBox="0 0 24 24"><path d="M12 3a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM12 13v8M9 18h6"/></svg> Femme</button></div><div class="cl"><button id="c1" class="on"><svg class="ig" viewBox="0 0 24 24"><path d="M12 2L8 14M12 2l4 12M3 17q9 5 18 0M8 14q4 2 8 0"/></svg> Sorcier(ère)</button><button id="c2"><svg class="ig" viewBox="0 0 24 24"><path d="M12 3v18M12 5c5-3 8 0 8 3-2 2-5 2-8 1z"/></svg> Barbare</button></div><div class="cl"><button id="df0">Facile</button><button id="df1" class="on">Normal</button><button id="df2">Difficile</button></div><div class="cdesc" id="cd"></div><input id="nm" maxlength="12" placeholder="Nom du héros" autocomplete="off"><div class="r"><button id="cc">Créer</button><button id="cx">Annuler</button></div></div><div class="mbar"><button id="mp" class="gold">Jouer</button><button id="md">Supprimer</button></div><div class="mbar"><button id="fs_btn"><svg class="ig" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg> Plein écran</button><button id="opt_m"><i class="gi gi-gear"></i> Options</button></div><div class="mbar"><button id="sv_ex">Exporter ma sauvegarde</button><button id="sv_im">Importer</button><button id="sv_bk">Sauvegardes auto</button></div><div id="sv_box" hidden style="width:100%;max-width:420px;margin-top:10px"><textarea id="sv_t" rows="5" spellcheck="false" style="width:100%;box-sizing:border-box;background:#0c0708;color:#e9dcc0;border:1px solid #5a3a22;border-radius:8px;padding:8px;font:12px monospace"></textarea><div class="mbar" style="margin-top:8px"><button id="sv_ok">Valider l'import</button><button id="sv_file">Fichier…</button><button id="sv_close">Fermer</button></div><div class="ms" id="sv_msg" style="font-size:13px;margin:6px 0 0"></div><input type="file" id="sv_inp" accept=".json,.txt,application/json,text/plain" hidden></div><div class="warn" id="wn" hidden>Sauvegarde indisponible dans ce navigateur</div></div>
 <div id="hb"><div class="orb" id="ol"><i id="lf"></i><b id="lt">100</b></div><div id="sk"></div><div class="orb mana" id="or"><i id="rf"></i><b id="rt">0</b></div></div>
 <div id="xb"><i id="xf"></i></div>
 <button id="kb" aria-label="Compétences"><i class="gi gi-skills"></i></button>
@@ -621,12 +621,9 @@ renderInv();
 const K='aventuria_v1';let D={chars:Array(6).fill(null)},cur=-1,sel=-1,menuOpen=true,conf=0,saveOk=true;
 try{const r=JSON.parse(localStorage.getItem(K));if(r&&Array.isArray(r.chars))D=r}catch(e){}
 while(D.chars.length<6)D.chars.push(null);
-let CL=null,dirty=false,lw=0;
-function flush(){if(CL&&dirty){dirty=false;lw=Date.now();CL.set({chars:D.chars,t:D.t||0}).catch(()=>{dirty=true})}}
 function cdf(c){return c.df!=null?c.df:(D.diff!=null?D.diff:1)}
-function persist(){D.t=Date.now();dirty=true;try{localStorage.setItem(K,JSON.stringify(D))}catch(e){saveOk=false;$('wn').hidden=false}if(Date.now()-lw>15000)flush()}
-setInterval(flush,20000);
-function save(){if(cur<0||!D.chars[cur])return;D.chars[cur]={name:D.chars[cur].name,cls:cls,gd:gnd,sk:SKR,pa:SKP,va:SKV,df:diff,pts:pts,act:act,actC:actC,ad:actD,aj:actJ,ver:2,cq:(typeof CQ!=='undefined'&&CQ&&CQ.u)||0,lvl:p.lvl,xp:p.xp,need:p.need,max:p.max,dmg:p.dmg,gold:p.gold,sto:sto.slice(),eq:eq.slice(),ky:KEYT?1:0,t:Date.now()};persist()}
+function persist(){D.t=Date.now();try{localStorage.setItem(K,JSON.stringify(D))}catch(e){saveOk=false;$('wn').hidden=false}}
+function save(){if(cur<0||!D.chars[cur])return;D.chars[cur]={name:D.chars[cur].name,cls:cls,gd:gnd,sk:SKR,pa:SKP,va:SKV,df:diff,pts:pts,act:act,actC:actC,ad:actD,aj:actJ,ver:2,cq:(typeof CQ!=='undefined'&&CQ&&CQ.u)||0,lvl:p.lvl,xp:p.xp,need:p.need,max:p.max,dmg:p.dmg,gold:p.gold,sto:sto.slice(),eq:eq.slice(),arGear:(typeof AR_GEAR!=='undefined'?JSON.parse(JSON.stringify(AR_GEAR)):[]),arBag:(typeof AR_BAG!=='undefined'?JSON.parse(JSON.stringify(AR_BAG)):[]),arApplied:(typeof AR_APPLIED!=='undefined'?JSON.parse(JSON.stringify(AR_APPLIED)):null),ky:KEYT?1:0,t:Date.now()};persist()}
 function ago(t){const m=Math.round((Date.now()-t)/60000);return m<1?'à l\u2019instant':m<60?'il y a '+m+' min':m<1440?'il y a '+Math.round(m/60)+' h':'il y a '+Math.round(m/1440)+' j'}
 function rm(){const s=$('sl');s.innerHTML=D.chars.map((c,i)=>c?'<div class="sc'+(i===sel?' on':'')+'"><div class="av">'+(c.cls==='bar'?'<svg class="ig av2" viewBox="0 0 24 24"><path d="M6 10a6 6 0 0 1 12 0v6H6zM6 10C3 9 3 5 4 3M18 10c3-1 3-5 2-7M9 14h6"/></svg>':'<svg class="ig av2" viewBox="0 0 24 24"><path d="M12 2L8 14M12 2l4 12M3 17q9 5 18 0M8 14q4 2 8 0"/></svg>')+'</div><div class="nf"><b>'+c.name+'</b><small>'+(c.cls==='bar'?'Barbare':(c.gd==='f'?'Sorcière':'Sorcier'))+' niv. '+c.lvl+' · '+['Facile','Normal','Difficile'][cdf(c)]+' · '+c.gold+' or · '+ago(c.t)+'</small></div></div>':'<div class="sc em'+(i===sel?' on':'')+'">+ Nouveau personnage</div>').join('');
 s.querySelectorAll('.sc').forEach((e,i)=>e.onclick=()=>{conf=0;$('md').textContent='Supprimer';sel=i;if(!D.chars[i]){$('cf').hidden=false;$('nm').value=''}else $('cf').hidden=true;rm()});
@@ -635,7 +632,7 @@ let ndf=1;[0,1,2].forEach(i=>$('df'+i).onclick=()=>{ndf=i;[0,1,2].forEach(j=>$('
 $('cc').onclick=()=>{const n=$('nm').value.replace(/[<>&"']/g,'').trim().slice(0,12)||'Héros';D.chars[sel]={name:n,cls:ncls,gd:ngd,ver:2,df:ndf,sk:ncls==='bar'?{bb1:1}:{sb1:1},pts:1,act:ncls==='bar'?'bb1':'sb1',lvl:1,xp:0,need:30,max:ncls==='bar'?130:90,dmg:ncls==='bar'?13:11.2,gold:0,sto:Array(10).fill(null),eq:Array(5).fill(null),t:Date.now()};persist();$('cf').hidden=true;rm()};
 $('cx').onclick=()=>{$('cf').hidden=true;sel=-1;rm()};
 $('md').onclick=()=>{if(sel<0||!D.chars[sel])return;if(!conf){conf=1;$('md').textContent='Confirmer ?';return}D.chars[sel]=null;persist();conf=0;$('md').textContent='Supprimer';sel=-1;rm()};
-let skillTreeWarm=false;function start(i){skillTreeWarm=false;const c=D.chars[i];cur=i;cls=c.cls||'sor';SKP=c.pa||{};SKV=c.va||{};diff=cdf(c);gnd=c.gd||'m';SKR=c.sk||(cls==='bar'?{bb1:1}:{sb1:1});act=c.act||(cls==='bar'?'bb1':'sb1');actC=c.actC||'';actD=c.ad||'';actJ=c.aj||'';tabC=0;HYD=null;LB.length=0;pop=null;inD=false;ar.length=0;ice.length=0;pts=c.pts==null?Math.max(0,c.lvl-1):c.pts;if(cls==='sor'&&c.ver!==2){const a=SKR.sc1||0,o=SKR.sd1||0;pts+=o;delete SKR.sc1;delete SKR.sd1;if(a)SKR.sd1=a;if(actC==='sc1')actC='';c.ver=2}night=false;dk=0;clk=450;chestT=8;Object.assign(p,{x:800,y:800,tx:800,ty:800,lvl:c.lvl,xp:c.xp,need:c.need,max:c.max,hp:c.max,dmg:c.dmg,gold:c.gold,cd:0,buff:null,rg:0,cd2:0,cj:0,cry:null,res:cls==='bar'?0:100,rmax:100,cc:0});for(let k=0;k<10;k++)sto[k]=c.sto[k]||null;for(let k=0;k<5;k++)eq[k]=c.eq[k]||null;inC=false;inH=false;inT=false;inK=false;KEYT=!!c.ky;SM.length=SC.length=SD.length=0;mons.length=shots.length=fx.length=chests.length=0;LU=null;ORB=null;fill(Math.min(110,Math.round(71*(1+.05*(p.lvl-1)))),0);fillS(Math.min(70,Math.round(40*(1+.05*(p.lvl-1)))));js.on=0;js.dx=js.dy=0;chat.length=0;log('Bienvenue, '+c.name+' !',1);renderInv();rs();$('menu').hidden=true;menuOpen=false;setTimeout(()=>{if(!skillTreeWarm){try{rsp()}catch(e){}}},350)}
+let skillTreeWarm=false;function start(i){skillTreeWarm=false;const c=D.chars[i];cur=i;cls=c.cls||'sor';SKP=c.pa||{};SKV=c.va||{};diff=cdf(c);gnd=c.gd||'m';SKR=c.sk||(cls==='bar'?{bb1:1}:{sb1:1});act=c.act||(cls==='bar'?'bb1':'sb1');actC=c.actC||'';actD=c.ad||'';actJ=c.aj||'';tabC=0;HYD=null;LB.length=0;pop=null;inD=false;ar.length=0;ice.length=0;pts=c.pts==null?Math.max(0,c.lvl-1):c.pts;if(cls==='sor'&&c.ver!==2){const a=SKR.sc1||0,o=SKR.sd1||0;pts+=o;delete SKR.sc1;delete SKR.sd1;if(a)SKR.sd1=a;if(actC==='sc1')actC='';c.ver=2}night=false;dk=0;clk=450;chestT=8;Object.assign(p,{x:800,y:800,tx:800,ty:800,lvl:c.lvl,xp:c.xp,need:c.need,max:c.max,hp:c.max,dmg:c.dmg,gold:c.gold,cd:0,buff:null,rg:0,cd2:0,cj:0,cry:null,res:cls==='bar'?0:100,rmax:100,cc:0});for(let k=0;k<10;k++)sto[k]=c.sto[k]||null;for(let k=0;k<5;k++)eq[k]=c.eq[k]||null;if(typeof AR_GEAR!=='undefined'){AR_GEAR=Array.isArray(c.arGear)?c.arGear.slice(0,10):Array(10).fill(null);while(AR_GEAR.length<10)AR_GEAR.push(null);AR_BAG=Array.isArray(c.arBag)?c.arBag:[];AR_APPLIED=c.arApplied||{dmg:0,hp:0,mana:0,cr:0,cd:0}}inC=false;inH=false;inT=false;inK=false;KEYT=!!c.ky;SM.length=SC.length=SD.length=0;mons.length=shots.length=fx.length=chests.length=0;LU=null;ORB=null;fill(Math.min(110,Math.round(71*(1+.05*(p.lvl-1)))),0);fillS(Math.min(70,Math.round(40*(1+.05*(p.lvl-1)))));js.on=0;js.dx=js.dy=0;chat.length=0;log('Bienvenue, '+c.name+' !',1);renderInv();rs();$('menu').hidden=true;menuOpen=false;setTimeout(()=>{if(!skillTreeWarm){try{rsp()}catch(e){}}},350)}
 let ncls='sor';function pickCls(c){ncls=c;$('c1').className=c==='sor'?'on':'';$('c2').className=c==='bar'?'on':'';$('cd').textContent=c==='sor'?'Attaques à distance : givre (ralentit), feu (brûle), foudre (étourdit). Plus fragile.':'Corps à corps : ses coups font saigner (dégâts sur la durée). Plus robuste.'}
 $('c1').onclick=()=>pickCls('sor');$('c2').onclick=()=>pickCls('bar');pickCls('sor');
 let ngd='m';function pickG(g){ngd=g;$('g1').className=g==='m'?'on':'';$('g2').className=g==='f'?'on':'';$('c1').innerHTML='<svg class="ig" viewBox="0 0 24 24"><path d="M12 2L8 14M12 2l4 12M3 17q9 5 18 0M8 14q4 2 8 0"/></svg> '+(g==='f'?'Sorcière':'Sorcier')}
@@ -683,35 +680,47 @@ $('mb').onclick=()=>{menuOpen=true;js.on=0;js.dx=js.dy=0;p.tx=p.x;p.ty=p.y;$('pm
 $('pr').onclick=()=>{$('pm').hidden=true;menuOpen=false};
 $('ps').onclick=()=>{save();$('ps').innerHTML=saveOk?'Sauvegardé <i class="gi gi-check"></i>':'Sauvegarde indisponible'};
 $('pq').onclick=()=>{save();$('pm').hidden=true;cur=-1;sel=-1;$('cf').hidden=true;rm();$('menu').hidden=false};
-setInterval(save,15000);
-(function(){const BK='aventuria_bk',BB='aventuria_build',BUILD='2026-11-26-gear-system-v1';
-const CFG={'auto':[300000,3],'horaire':[3600000,2]},DEF=[0,2],LAB={'auto':'Automatique','horaire':'Automatique (plus ancienne)'};
-function rd(){try{const a=JSON.parse(localStorage.getItem(BK));return Array.isArray(a)?a.filter(s=>s&&Array.isArray(s.chars)):[]}catch(e){return[]}}
-function wr(a){for(let k=0;k<6;k++){try{localStorage.setItem(BK,JSON.stringify(a));return true}catch(e){let j=-1;for(let i=a.length-1;i>=0;i--)if(a[i].tag==='auto'||a[i].tag==='horaire'){j=i;break}if(j<0)j=a.length-1;if(j<=0)return false;a.splice(j,1)}}return false}
+setInterval(()=>{if(cur>=0)save();if(typeof window.__AR_SAVE_AUTO__==='function')window.__AR_SAVE_AUTO__()},60000);
+(function(){
+const BK='aventuria_bk',MK='aventuria_manual_v1',SK='aventuria_boss_v1',BB='aventuria_build',BUILD='2026-11-29-save-manager-v1';
+function clone(x){return JSON.parse(JSON.stringify(x))}
+function valid(a){return Array.isArray(a)?a.filter(s=>s&&Array.isArray(s.chars)):[]}
+function read(key){try{return valid(JSON.parse(localStorage.getItem(key)||'[]'))}catch(e){return[]}}
+function write(key,a){try{localStorage.setItem(key,JSON.stringify(a));return true}catch(e){saveOk=false;$('wn').hidden=false;return false}}
 function has(ch){return ch.some(c=>c&&c.name)}
-function snap(tag,force){try{if(!has(D.chars))return;const sig=JSON.stringify(D.chars),now=Date.now(),cf=CFG[tag]||DEF;let a=rd();const same=a.filter(s=>s.tag===tag);if(same.length&&JSON.stringify(same[0].chars)===sig)return;if(!force&&same.length&&now-same[0].t<cf[0])return;a=a.filter(s=>s.tag!==tag).concat([{t:now,tag:tag,chars:JSON.parse(sig)}].concat(same).slice(0,cf[1]));a.sort((x,y)=>y.t-x.t);wr(a)}catch(e){}}
-function tick(){snap('auto');snap('horaire')}
-setInterval(tick,60000);setTimeout(tick,20000);
-function hid(){try{if(cur>=0)save()}catch(e){}}
-addEventListener('pagehide',hid);document.addEventListener('visibilitychange',()=>{if(document.hidden)hid()});
-try{const b=localStorage.getItem(BB);if(b!==BUILD){snap('Avant mise \u00e0 jour',true);localStorage.setItem(BB,BUILD)}}catch(e){}
-function wrap(id,tag){const e=$(id);if(!e||!e.onclick)return;const f=e.onclick;e.onclick=function(ev){snap(tag,true);return f.call(this,ev)}}
-wrap('sv_ok','Avant import');wrap('md','Avant suppression');
-const box=document.createElement('div');box.hidden=true;box.style.cssText='width:100%;max-width:420px;margin-top:10px;background:#0c0708;border:1px solid #5a3a22;border-radius:8px;padding:10px;box-sizing:border-box;color:#e9dcc0;font-size:13px';$('sv_box').insertAdjacentElement('afterend',box);
-const BS='background:linear-gradient(#2a1d17,#100906);border:1px solid #6a4a32;color:#f0e2c4;padding:6px 10px;border-radius:6px;font-size:12px;cursor:pointer';
-let ask=-1;
-function mkb(t,fn){const b=document.createElement('button');b.style.cssText=BS;b.textContent=t;b.onclick=fn;return b}
-function paint(msg){const a=rd();box.innerHTML='';const h=document.createElement('div');h.style.cssText='font-weight:bold;margin-bottom:6px';h.textContent='Sauvegardes automatiques';box.appendChild(h);
-if(msg){const m=document.createElement('div');m.style.cssText='margin:0 0 8px;color:#e8c27a';m.textContent=msg;box.appendChild(m)}
-if(!a.length){const m=document.createElement('div');m.style.opacity='.8';m.textContent='Aucune sauvegarde pour l\u2019instant. Elles se font toutes seules d\u00e8s que tu as un personnage.';box.appendChild(m)}
-a.forEach((s,i)=>{const r=document.createElement('div');r.style.cssText='display:flex;gap:8px;align-items:center;justify-content:space-between;padding:6px 0;border-top:1px solid #3a2616';const l=document.createElement('div');l.style.cssText='min-width:0;flex:1';const t=document.createElement('div');t.style.fontWeight='bold';t.textContent=(LAB[s.tag]||s.tag)+' \u00b7 '+ago(s.t);const n=document.createElement('div');n.style.cssText='opacity:.8;font-size:12px;overflow-wrap:anywhere';n.textContent=s.chars.filter(c=>c&&c.name).map(c=>c.name+' (niv '+(c.lvl||1)+')').join(', ')||'Aucun personnage';l.appendChild(t);l.appendChild(n);r.appendChild(l);r.appendChild(mkb(ask===i?'Confirmer ?':'Restaurer',()=>{if(ask!==i){ask=i;paint();return}restore(i)}));box.appendChild(r)});
-const c=document.createElement('div');c.style.marginTop='8px';c.appendChild(mkb('Fermer',()=>{box.hidden=true;ask=-1}));box.appendChild(c)}
-function restore(i){if(cur>=0){ask=-1;paint('Retourne d\u2019abord au menu principal.');return}const s=rd()[i];if(!s)return;const ch=JSON.parse(JSON.stringify(s.chars)).slice(0,6);if(!has(ch)){ask=-1;paint('Cette sauvegarde est vide.');return}snap('Avant restauration',true);D.chars=ch;while(D.chars.length<6)D.chars.push(null);sel=-1;$('cf').hidden=true;persist();rm();ask=-1;paint('Sauvegarde restaur\u00e9e \u2713 ('+ch.filter(c=>c&&c.name).length+' personnage(s)).')}
-$('sv_bk').onclick=()=>{ask=-1;if(box.hidden){paint();box.hidden=false}else box.hidden=true};
-try{if(!D.t&&!has(D.chars)&&rd().some(s=>has(s.chars))){paint('Aucun personnage trouv\u00e9. Tu peux restaurer une sauvegarde automatique.');box.hidden=false}}catch(e){}
-})();
-(async()=>{try{const u=await claude.use('user'),db=await claude.use('db');if(!u||!db)return;const id=await u.id();if(!id)return;CL=db.collection('data/users/'+id).doc('chars');const sn=await CL.get(),r=sn.exists?sn.data():null,loc=D.chars.some(c=>c);if(r&&Array.isArray(r.chars)&&r.chars.some(c=>c)&&(!loc||(r.t||0)>(D.t||0))){if(cur<0){D={chars:JSON.parse(JSON.stringify(r.chars)),t:r.t||0};while(D.chars.length<6)D.chars.push(null);try{localStorage.setItem(K,JSON.stringify(D))}catch(e){}sel=-1;rm()}}else if(loc){dirty=true;flush()}}catch(e){}})();addEventListener('visibilitychange',()=>{if(document.hidden){save();flush()}});addEventListener('pagehide',()=>{save();flush()});
+function snap(tag,key,limit){if(!has(D.chars))return false;const chars=clone(D.chars),now=Date.now();let a=read(key);if(a[0]&&JSON.stringify(a[0].chars)===JSON.stringify(chars))return true;a=[{t:now,tag,chars},...a].slice(0,limit);return write(key,a)}
+function autoSave(){if(cur>=0)save();return snap('auto',BK,5)}
+window.__AR_SAVE_AUTO__=autoSave;
+window.__AR_SAVE_BOSS__=function(){if(cur>=0)save();return snap('boss',SK,5)};
+const notice=$('saveManagerNotice');
+try{
+ const probe='__ar_save_probe__';
+ localStorage.setItem(probe,'1');
+ const storageOK=localStorage.getItem(probe)==='1';
+ localStorage.removeItem(probe);
+ const readyOK=storageOK&&typeof window.__AR_SAVE_AUTO__==='function'&&typeof window.__AR_SAVE_BOSS__==='function'&&typeof save==='function';
+ if(readyOK){notice.textContent='✓ SYSTÈME DE SAUVEGARDE ACTIF · AUTO 1 MIN · 5 AUTOMATIQUES · 10 MANUELLES · AVANT BOSS · STOCKAGE LOCAL';notice.hidden=false}
+}catch(e){notice.textContent='⚠ SYSTÈME DE SAUVEGARDE NON DISPONIBLE · STOCKAGE LOCAL BLOQUÉ';notice.hidden=false;notice.style.borderColor='#a64b42';notice.style.color='#ffb6a8'}
 
+const box=document.createElement('div');box.hidden=true;box.style.cssText='width:100%;max-width:420px;margin-top:10px;background:#0c0708;border:1px solid #5a3a22;border-radius:8px;padding:10px;box-sizing:border-box;color:#e9dcc0;font-size:13px';
+$('sv_box').insertAdjacentElement('afterend',box);
+const style='background:linear-gradient(#2a1d17,#100906);border:1px solid #6a4a32;color:#f0e2c4;padding:6px 10px;border-radius:6px;font-size:12px;cursor:pointer';
+function btn(label,fn){const b=document.createElement('button');b.textContent=label;b.style.cssText=style;b.onclick=fn;return b}
+function row(title,detail,actions){const r=document.createElement('div');r.style.cssText='display:flex;gap:8px;align-items:center;justify-content:space-between;padding:7px 0;border-top:1px solid #3a2616';const l=document.createElement('div');l.style.cssText='min-width:0;flex:1';const t=document.createElement('b');t.textContent=title;const d=document.createElement('div');d.style.cssText='opacity:.8;font-size:12px;overflow-wrap:anywhere';d.textContent=detail;l.append(t,d);r.append(l,actions);return r}
+function restore(chars){if(cur>=0){alert('Retourne au menu principal avant de restaurer.');return}if(!has(chars)){alert('Sauvegarde vide ou invalide.');return}D.chars=clone(chars).slice(0,6);while(D.chars.length<6)D.chars.push(null);persist();sel=-1;$('cf').hidden=true;rm();paint('Sauvegarde restaurée.')}
+function paint(message){box.innerHTML='';const h=document.createElement('b');h.textContent='Gestionnaire de sauvegardes';box.append(h);if(message){const m=document.createElement('p');m.textContent=message;m.style.color='#e8c27a';box.append(m)}
+const a=read(BK);const ah=document.createElement('div');ah.style.cssText='margin-top:8px;font-weight:bold';ah.textContent='Automatiques · '+a.length+'/5';box.append(ah);
+if(!a.length){const p=document.createElement('p');p.textContent='Aucune sauvegarde automatique pour le moment.';box.append(p)}
+a.forEach((s,i)=>box.append(row('Automatique '+(i+1),new Date(s.t).toLocaleString('fr-FR')+' · '+s.chars.filter(c=>c&&c.name).map(c=>c.name).join(', '),btn('Restaurer',()=>restore(s.chars)))));
+const mh=document.createElement('div');mh.style.cssText='margin-top:12px;font-weight:bold';mh.textContent='Emplacements manuels · 10';box.append(mh);
+const m=(()=>{try{const x=JSON.parse(localStorage.getItem(MK)||'[]');return Array.isArray(x)?x.slice(0,10):[]}catch(e){return[]}})();
+for(let i=0;i<10;i++){const s=m[i];const actions=document.createElement('div');actions.style.cssText='display:flex;gap:5px;flex-wrap:wrap';actions.append(btn(s?'Remplacer':'Enregistrer',()=>{if(cur>=0)save();if(!has(D.chars)){alert('Aucun personnage à sauvegarder.');return}if(s&&!confirm('Remplacer cet emplacement manuel ?'))return;m[i]={t:Date.now(),chars:clone(D.chars)};if(write(MK,m))paint('Emplacement manuel '+(i+1)+' enregistré.')}));if(s)actions.append(btn('Restaurer',()=>restore(s.chars)));box.append(row('Emplacement '+(i+1),s?new Date(s.t).toLocaleString('fr-FR')+' · '+s.chars.filter(c=>c&&c.name).map(c=>c.name).join(', '):'Vide',actions))}
+const sh=document.createElement('div');sh.style.cssText='margin-top:12px;font-weight:bold';sh.textContent='Sauvegardes avant boss · '+read(SK).length+'/5';box.append(sh);read(SK).forEach((s,i)=>box.append(row('Boss '+(i+1),new Date(s.t).toLocaleString('fr-FR'),btn('Restaurer',()=>restore(s.chars)))));
+box.append(btn('Fermer',()=>{box.hidden=true}));
+}
+$('sv_bk').textContent='Gestionnaire de sauvegardes';$('sv_bk').onclick=()=>{if(box.hidden){paint();box.hidden=false}else box.hidden=true};
+try{const old=localStorage.getItem(BB);if(old!==BUILD){snap('Avant mise à jour',SK,5);localStorage.setItem(BB,BUILD)}}catch(e){}
+})();
 // === SYSTEME D'EQUIPEMENT AVANCE DES AGES ROUGES ===
 const AR_SLOTS=['Casque','Plastron','Gants','Jambières','Bottes','Amulette','Anneau I','Anneau II','Arme principale','Main secondaire'];
 const AR_COLORS=['#aaa39a','#65a9e8','#bb83ec','#e8b94f','#f27a9b'];
@@ -1753,7 +1762,7 @@ function bClamp(m){m.x=Math.max(TX0+120,Math.min(TX0+TW-90,m.x));m.y=Math.max(TY
 function bKnock(fx,fy,d){const a=Math.atan2(p.y-fy,p.x-fx);p.x=Math.max(TX0+70,Math.min(TX0+TW-70,p.x+Math.cos(a)*d));p.y=Math.max(TY0+110,Math.min(TY0+TH-60,p.y+Math.sin(a)*d));p.tx=p.x;p.ty=p.y}
 function bShake(a,d){try{fxShake(a,d)}catch(e){}}
 function bPj(x,y,a,s,d){BS.pj.push({x:x,y:y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,t:0,d:d,c:BCOL[BS.ph-1].a})}
-function mkBoss(){const x=TX0+TW-158,y=TY0+TH/2,m=spawn({bos:1},x,y);m.gold=false;m.hp=m.max=DF().hp*4.5*3000*(night?1.15:1)*(1+.1*(p.lvl-1));m.x=m.y=-9999;m.vx=m.vy=0;m.t=5;m.hit=0;m.inv=0;mons.push(m);
+function mkBoss(){if(typeof window.__AR_SAVE_BOSS__==='function')window.__AR_SAVE_BOSS__();const x=TX0+TW-158,y=TY0+TH/2,m=spawn({bos:1},x,y);m.gold=false;m.hp=m.max=DF().hp*4.5*3000*(night?1.15:1)*(1+.1*(p.lvl-1));m.x=m.y=-9999;m.vx=m.vy=0;m.t=5;m.hit=0;m.inv=0;mons.push(m);
  BS.m=m;BS.st='seated';BS.ph=1;BS.t=0;BS.cd=1.5;BS.at=null;BS.pj.length=0;BS.ev.length=0;BS.wv.length=0;BS.sx=x;BS.sy=y;BS.face=-1;BS.mv=0;BS.sw=BS.swT=-.7;BS.swK=8;BS.last='';
  if(!ALD.on){ALD.on=true;ALD.s=performance.now()-9000;ALD.near=true}}
 function bPick(m,md){const P=BS.ph;let L=P===1?['slash','slash','charge']:P===2?['slash','charge','fan','ring']:['slash','charge','fan','ring','slam','rain'];
@@ -2879,4 +2888,52 @@ canvas#c{position:fixed!important;inset:0!important;display:block!important;widt
 #tr .ar2-panel .ar2-skill-title em{font-size:11px!important;line-height:1.2!important}
 #tr .ar2-panel .ar2-skill-title small{font-size:10px!important;line-height:1.2!important}
 </style>
+
+<!-- ar-change-log-v1 : menu provisoire du journal des modifications -->
+<style id="ar-change-log-style">
+#arChangeLogMain,#arChangeLogPause{background:linear-gradient(135deg,#3b2118,#160d0b);border:1px solid #9a7548;color:#f2dfb6;border-radius:8px;padding:8px 12px;font:600 12px Georgia,serif;cursor:pointer}
+#arChangeLogLayer{position:fixed;inset:0;z-index:100500;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(0,0,0,.82);box-sizing:border-box}
+#arChangeLogLayer.open{display:flex}
+#arChangeLogPanel{width:min(680px,100%);max-height:min(82dvh,760px);overflow:auto;background:linear-gradient(145deg,#211511,#090607);border:1px solid #9b7749;border-radius:14px;padding:18px;color:#ead9b9;box-shadow:0 18px 70px #000;box-sizing:border-box}
+#arChangeLogPanel h2{margin:0 0 5px;color:#f0d49a;font:700 22px Georgia,serif}
+#arChangeLogPanel .arcl-sub{margin:0 0 14px;color:#bba88b;font:12px/1.5 Georgia,serif}
+#arChangeLogPanel .arcl-entry{border-top:1px solid #493326;padding:12px 0}
+#arChangeLogPanel .arcl-entry b{display:block;color:#f0d49a;font:700 14px Georgia,serif;margin-bottom:5px}
+#arChangeLogPanel .arcl-entry p{margin:0;color:#e0d1b6;font:12px/1.55 system-ui,sans-serif}
+#arChangeLogPanel .arcl-state{display:inline-block;margin-top:7px;padding:3px 7px;border:1px solid #776044;border-radius:20px;color:#d9c18e;font:11px system-ui,sans-serif}
+#arChangeLogClose{display:block;margin:14px 0 0 auto;background:#3a2118;border:1px solid #9a7548;color:#f2dfb6;border-radius:8px;padding:9px 16px;font:600 13px Georgia,serif}
+</style>
+<button id="arChangeLogMain" type="button" aria-haspopup="dialog">Journal des modifications</button>
+<div id="arChangeLogLayer" role="dialog" aria-modal="true" aria-labelledby="arChangeLogTitle">
+ <section id="arChangeLogPanel">
+  <h2 id="arChangeLogTitle">Journal des modifications</h2>
+  <p class="arcl-sub">Menu provisoire — il sera retiré à la fin du projet.</p>
+  <div class="arcl-entry"><b>Arbre de compétences — affichage et ergonomie</b><p>Corrections du centrage, de l'échelle et du format paysage ; amélioration de la lisibilité et de l'alignement du panneau de compétence.</p><span class="arcl-state">Déjà publié sur le jeu</span></div>
+  <div class="arcl-entry"><b>Connexions et panneau de compétences</b><p>Améliorations de l'affichage des connexions et clarification du panneau de compétences.</p><span class="arcl-state">Déjà publié sur le jeu</span></div>
+  <div class="arcl-entry"><b>Sauvegardes automatiques locales</b><p>Enregistrement automatique toutes les 60 secondes et conservation des 5 sauvegardes automatiques les plus récentes.</p><span class="arcl-state">Intégré — test en jeu à faire</span></div>
+  <div class="arcl-entry"><b>Emplacements de sauvegarde manuelle</b><p>Ajout de 10 emplacements manuels, avec enregistrement et restauration depuis le gestionnaire.</p><span class="arcl-state">Intégré — test en jeu à faire</span></div>
+  <div class="arcl-entry"><b>Sauvegardes avant les boss</b><p>Ajout de captures locales avant les combats de boss, avec conservation des 5 dernières.</p><span class="arcl-state">Intégré — test en jeu à faire</span></div>
+  <div class="arcl-entry"><b>Conservation de l'équipement</b><p>Ajout de la sauvegarde et de la restauration des données d'équipement avancé, du sac et des bonus appliqués.</p><span class="arcl-state">Intégré — test en jeu à faire</span></div>
+  <div class="arcl-entry"><b>Stockage local et indicateur d'état</b><p>Retrait de la dépendance à la synchronisation distante pour ce gestionnaire. L'indicateur de disponibilité n'apparaît qu'après vérification des fonctions et d'un accès de test au stockage local.</p><span class="arcl-state">Intégré — test en jeu à faire</span></div>
+  <div class="arcl-entry"><b>Gestionnaire de sauvegardes</b><p>Ajout d'un accès depuis le menu du jeu pour consulter et restaurer les sauvegardes automatiques, manuelles et avant boss.</p><span class="arcl-state">Intégré — test en jeu à faire</span></div>
+  <button id="arChangeLogClose" type="button">Fermer</button>
+ </section>
+</div>
+<script id="ar-change-log-script">
+(function(){
+ const layer=document.getElementById('arChangeLogLayer');
+ const main=document.getElementById('arChangeLogMain');
+ const close=document.getElementById('arChangeLogClose');
+ if(!layer||!main||!close)return;
+ function open(){layer.classList.add('open');close.focus()}
+ function shut(){layer.classList.remove('open');main.focus()}
+ main.addEventListener('click',open);
+ close.addEventListener('click',shut);
+ layer.addEventListener('click',e=>{if(e.target===layer)shut()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&layer.classList.contains('open'))shut()});
+ const pause=document.querySelector('#pm .pmt');
+ if(pause){const b=document.createElement('button');b.id='arChangeLogPause';b.type='button';b.textContent='Journal des modifications';b.addEventListener('click',open);pause.appendChild(b)}
+})();
+</script>
+
 </body></html>
