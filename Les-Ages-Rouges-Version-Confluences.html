@@ -1021,7 +1021,7 @@ function rsp(){
  slots.forEach((s,i)=>{
   const p0=pos(s),col=colors[s.branch],prev=last[s.branch];
   const mx=(prev[0]+p0.x)/2,my=(prev[1]+p0.y)/2;
-  paths+='<path d="M'+prev[0]+' '+prev[1]+' Q'+mx+' '+my+' '+p0.x+' '+p0.y+'" fill="none" stroke="#080612" stroke-width="13" stroke-linecap="round"/><path d="M'+prev[0]+' '+prev[1]+' Q'+mx+' '+my+' '+p0.x+' '+p0.y+'" fill="none" stroke="'+col+'" stroke-width="'+(s.id?4:2.5)+'" stroke-opacity="'+(s.id?.9:.38)+'" stroke-dasharray="'+(s.id?'none':'5 8')+'" filter="url(#ar2Glow)"/>';
+  paths+='<path d="M'+prev[0]+' '+prev[1]+' Q'+mx+' '+my+' '+p0.x+' '+p0.y+'" fill="none" stroke="#080612" stroke-width="5" stroke-opacity=".72" stroke-linecap="round"/><path d="M'+prev[0]+' '+prev[1]+' Q'+mx+' '+my+' '+p0.x+' '+p0.y+'" fill="none" stroke="'+col+'" stroke-width="'+(s.id?3:2)+'" stroke-opacity="'+(s.id?.9:.38)+'" stroke-dasharray="'+(s.id?'none':'5 8')+'" filter="url(#ar2Glow)"/>';
   last[s.branch]=[p0.x,p0.y];
   const n=s.id?byId(s.id):null,r=n?rk(s.id):0,locked=n?(p.lvl<n[1]||!sorGate(n[4])):true;
   const state=n?(locked?'locked':r?'ranked':'available'):'future';
@@ -2867,5 +2867,16 @@ canvas#c{position:fixed!important;inset:0!important;display:block!important;widt
  #tr .ar2-panel{flex:1 1 auto!important;min-height:210px!important;max-height:38vh!important;padding:18px 7% 7%!important}
  #tr .ar2-panel>.ar2-detail{overflow-y:auto!important}
 }
+
+/* AR V10 — lisibilité des connexions, nœuds et fiche sélectionnée */
+#tr .ar2-node.locked{opacity:.9!important;filter:saturate(.72)!important}
+#tr .ar2-node.locked .ar2-gem{filter:grayscale(.18) brightness(.98) drop-shadow(0 0 7px var(--branch))!important}
+#tr .ar2-node .ar2-node-label{color:#fff0d6!important;font-weight:700!important;text-shadow:0 2px 3px #000,0 0 8px #000!important}
+#tr .ar2-panel .ar2-skill-head{display:grid!important;grid-template-columns:52px minmax(0,1fr)!important;gap:9px!important;align-items:center!important;min-height:62px!important}
+#tr .ar2-panel .ar2-detail-icon{width:52px!important;height:52px!important;max-width:52px!important}
+#tr .ar2-panel .ar2-skill-title{min-width:0!important;width:auto!important;max-width:none!important;overflow:visible!important}
+#tr .ar2-panel .ar2-skill-title b{font-size:16px!important;line-height:1.12!important;overflow-wrap:anywhere!important}
+#tr .ar2-panel .ar2-skill-title em{font-size:11px!important;line-height:1.2!important}
+#tr .ar2-panel .ar2-skill-title small{font-size:10px!important;line-height:1.2!important}
 </style>
 </body></html>
