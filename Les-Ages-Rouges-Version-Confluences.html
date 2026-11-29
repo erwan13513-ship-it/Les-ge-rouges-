@@ -2691,8 +2691,8 @@ body.portrait-required>:not(#orientation-lock){visibility:hidden!important}
 #tr .ar2-node-label{font-family:Georgia,serif!important;font-weight:700!important;color:#f8e8ce!important;text-shadow:0 2px 3px #000,0 0 9px #000!important}
 #tr .ar2-panel{background:linear-gradient(145deg,rgba(45,28,53,.98),rgba(17,10,23,.99) 48%,rgba(6,4,10,.99))!important;border:1px solid #d0a76c!important;border-radius:11px!important;box-shadow:inset 0 0 0 3px rgba(0,0,0,.65),inset 0 0 0 4px rgba(222,185,126,.2),inset 0 0 44px rgba(144,83,179,.2),0 9px 25px rgba(0,0,0,.7)!important}
 #tr .ar2-passive{background:linear-gradient(145deg,#392344,#100a18)!important;border-color:rgba(222,183,124,.68)!important;box-shadow:inset 0 1px rgba(255,255,255,.1),inset 0 -7px 12px rgba(0,0,0,.4),0 4px 9px rgba(0,0,0,.5)!important}
-#sp .card{background:#090611 url('./assets/skill-tree-arcane-v4.png') center/cover no-repeat!important;box-shadow:inset 0 0 0 5px rgba(6,4,10,.92),inset 0 0 0 6px rgba(216,177,116,.35),inset 0 0 100px rgba(0,0,0,.8)!important}
-#sp .card:after{content:"";position:absolute;inset:12px;z-index:0;pointer-events:none;border:1px solid rgba(218,184,128,.25);box-shadow:inset 0 0 45px rgba(0,0,0,.72)}
+
+
 #sp .top,#sp .tb,#sp .ts,#sp .cap{position:relative;z-index:2}
 @media(max-width:600px){#tr .ar2-map-viewport{background-position:center!important;border-radius:9px!important}#tr .ar2-node{box-shadow:0 0 0 2px #09060d,0 0 0 3px #785632,inset 0 1px 2px rgba(255,244,218,.6),inset 0 -7px 10px rgba(0,0,0,.9),0 4px 8px rgba(0,0,0,.85),0 0 13px color-mix(in srgb,var(--branch) 58%,transparent)!important}}
 
@@ -2799,17 +2799,17 @@ canvas#c{position:fixed!important;inset:0!important;display:block!important;widt
  width:100%!important;min-width:0!important;min-height:0!important;transform:none!important;zoom:1!important
 }
 #tr .ar2-map-viewport{position:relative!important;display:block!important;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;overflow:hidden!important;touch-action:none!important;transform:none!important;zoom:1!important}
-#tr .ar2-map{position:absolute!important;left:50%!important;top:50%!important;transform-origin:50% 50%!important;will-change:transform!important;background-position:center!important;background-repeat:no-repeat!important;background-size:contain!important}
+#tr .ar2-map{position:absolute!important;transform-origin:50% 50%!important;will-change:transform!important;background-position:center!important;background-repeat:no-repeat!important;background-size:contain!important}
 #tr .ar2-panel{
  position:relative!important;z-index:2!important;display:flex!important;flex-direction:column!important;
  width:100%!important;min-width:0!important;max-width:none!important;min-height:0!important;max-height:none!important;
  flex:initial!important;box-sizing:border-box!important;overflow:hidden!important;
- gap:8px!important;padding:76px 9% 9%!important;
+ gap:8px!important;padding:18px 9% 9%!important;
  background:rgba(12,7,24,.96) url('./assets/panneau-competence.png') center/100% 100% no-repeat!important;
  border:0!important;border-radius:0!important;box-shadow:none!important;transform:none!important;zoom:1!important;
 }
 #tr .ar2-panel:before,#tr .ar2-panel:after{content:none!important;display:none!important}
-#tr .ar2-panel>.ar2-points,#tr .ar2-panel>.ar2-passive-title,#tr .ar2-panel>.ar2-passives{display:none!important}
+/* Les compteurs et talents passifs restent visibles. */
 #tr .ar2-panel>.ar2-detail{
  display:block!important;flex:1 1 auto!important;width:100%!important;min-width:0!important;min-height:0!important;
  max-height:none!important;overflow-y:auto!important;overflow-x:hidden!important;box-sizing:border-box!important;
@@ -2846,14 +2846,14 @@ canvas#c{position:fixed!important;inset:0!important;display:block!important;widt
 #tr .ar2-foot{flex:0 0 auto!important}
 @media(max-width:850px){
  #tr .ar2-layout{grid-template-columns:minmax(0,1.8fr) minmax(0,1fr)!important;gap:8px!important}
- #tr .ar2-panel{padding:60px 7% 7%!important}
+ #tr .ar2-panel{padding:18px 7% 7%!important}
  #tr .ar2-panel .ar2-skill-head{grid-template-columns:48px minmax(0,1fr)!important;gap:7px!important}
  #tr .ar2-panel .ar2-detail-icon{width:48px!important;height:48px!important}
 }
 @media(max-width:650px){
  #tr .ar2-layout{display:flex!important;flex-direction:column!important;gap:8px!important}
  #tr .ar2-map-viewport{height:42vh!important;min-height:190px!important;max-height:48vh!important;flex:0 0 42vh!important}
- #tr .ar2-panel{flex:1 1 auto!important;min-height:210px!important;max-height:38vh!important;padding:45px 7% 7%!important}
+ #tr .ar2-panel{flex:1 1 auto!important;min-height:210px!important;max-height:38vh!important;padding:18px 7% 7%!important}
  #tr .ar2-panel>.ar2-detail{overflow-y:auto!important}
 }
 </style>
