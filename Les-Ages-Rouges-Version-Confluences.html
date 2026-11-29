@@ -1012,11 +1012,11 @@ function rsp(){
  add('Ultime',3,466,65,null,'Ultime · emplacement 5',30);
  const colors=['#f07835','#65cfff','#f2c65f','#bd91ff'];
  const branchNames=['FEU','GIVRE','FOUDRE','CONFLUENCE'];
- const center={x:500,y:460},mapW=1000,mapH=920;
- const pos=s=>{const a=s.angle*Math.PI/180;return{x:center.x+Math.cos(a)*s.radius,y:center.y+Math.sin(a)*s.radius*.85}};
+ const center={x:600,y:325},mapW=1200,mapH=650;
+ const pos=s=>{const a=s.angle*Math.PI/180;return{x:center.x+Math.cos(a)*s.radius*1.15,y:center.y+Math.sin(a)*s.radius*.55}};
  let paths='',nodes='';
  paths+='<defs><radialGradient id="ar2Core"><stop offset="0" stop-color="#fff5d8"/><stop offset=".22" stop-color="#d9b8ff"/><stop offset=".58" stop-color="#7547a9"/><stop offset="1" stop-color="#160e25"/></radialGradient><filter id="ar2Glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>';
- [86,162,238,314,390,466].forEach((r,i)=>paths+='<circle cx="500" cy="460" r="'+r+'" fill="none" stroke="#d8c0f0" stroke-opacity="'+(.13-i*.012)+'" stroke-width="1" stroke-dasharray="'+(i%2?'3 10':'1 8')+'"/>');
+ [86,162,238,314,390,466].forEach((r,i)=>paths+='<ellipse cx="600" cy="325" rx="'+(r*1.15)+'" ry="'+(r*.55)+'" fill="none" stroke="#d8c0f0" stroke-opacity="'+(.13-i*.012)+'" stroke-width="1" stroke-dasharray="'+(i%2?'3 10':'1 8')+'"/>');
  const last={0:[center.x,center.y],1:[center.x,center.y],2:[center.x,center.y],3:[center.x,center.y]};
  slots.forEach((s,i)=>{
   const p0=pos(s),col=colors[s.branch],prev=last[s.branch];
@@ -1032,7 +1032,7 @@ function rsp(){
  });
  const seals=[[-135,530,colors[0],branchNames[0]],[-45,530,colors[1],branchNames[1]],[135,530,colors[2],branchNames[2]],[45,530,colors[3],branchNames[3]]];
  let sealHtml='';
- seals.forEach(([a,r,col,name])=>{const x=center.x+Math.cos(a*Math.PI/180)*r,y=center.y+Math.sin(a*Math.PI/180)*r*.85;sealHtml+='<div class="ar2-seal" style="left:'+x+'px;top:'+y+'px;--branch:'+col+'">'+name+'</div>'});
+ seals.forEach(([a,r,col,name])=>{const x=center.x+Math.cos(a*Math.PI/180)*r*1.15,y=center.y+Math.sin(a*Math.PI/180)*r*.55;sealHtml+='<div class="ar2-seal" style="left:'+x+'px;top:'+y+'px;--branch:'+col+'">'+name+'</div>'});
  const selectedSlot=slots.find(s=>s.key===window.__ar2SelectedKey)||slots.find(s=>s.id===selId)||null;
  const selected=selectedSlot&&selectedSlot.id?byId(selectedSlot.id):byId(selId);
  let detail='';
@@ -2810,6 +2810,17 @@ canvas#c{position:fixed!important;inset:0!important;display:block!important;widt
 }
 #tr .ar2-panel:before,#tr .ar2-panel:after{content:none!important;display:none!important}
 /* Les compteurs et talents passifs restent visibles. */
+/* AR V9 — géométrie paysage et calques interactifs au-dessus de l'illustration */
+#tr .ar2-map{z-index:2!important}
+#tr .ar2-lines{z-index:1!important;pointer-events:none!important}
+#tr .ar2-node{z-index:4!important;visibility:visible!important;pointer-events:auto!important}
+#tr .ar2-core{z-index:5!important}
+#tr .ar2-seal{z-index:3!important}
+#tr .ar2-panel{isolation:isolate!important}
+#tr .ar2-panel .ar2-skill-head{grid-template-columns:56px minmax(0,1fr)!important;align-items:center!important}
+#tr .ar2-panel .ar2-detail-icon{width:56px!important;height:56px!important;max-width:56px!important}
+#tr .ar2-panel .ar2-skill-title{min-width:0!important;overflow-wrap:anywhere!important}
+
 #tr .ar2-panel>.ar2-detail{
  display:block!important;flex:1 1 auto!important;width:100%!important;min-width:0!important;min-height:0!important;
  max-height:none!important;overflow-y:auto!important;overflow-x:hidden!important;box-sizing:border-box!important;
