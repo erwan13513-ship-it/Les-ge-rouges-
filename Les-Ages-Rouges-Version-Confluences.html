@@ -163,10 +163,13 @@ document.documentElement.style.setProperty('--wall','url('+c.toDataURL('image/jp
 #ar-orientation-gate .ar-phone:after{content:'↻';position:absolute;inset:0;display:grid;place-items:center;font:36px Georgia,serif;color:#d9a441}
 #ar-orientation-gate strong{font:clamp(25px,6vw,36px) 'Pirata One',Georgia,serif;letter-spacing:2px;color:#e5bd75;text-shadow:0 2px 8px #000}
 #ar-orientation-gate span{max-width:330px;font-size:18px;line-height:1.5;color:#d7c6a5}
+#ar-orientation-gate button{border:1px solid #c69b58;border-radius:8px;padding:13px 20px;background:linear-gradient(180deg,#4a2118,#21100e);color:#f2d69b;font:18px 'IM Fell English',Georgia,serif;box-shadow:0 3px 14px #0008;cursor:pointer}
+#ar-orientation-gate button:active{transform:scale(.98)}
+#ar-orientation-gate .ar-orientation-status{font-size:13px;opacity:.85;max-width:330px}
 @media (orientation:portrait){body> :not(#ar-orientation-gate){display:none!important}#ar-orientation-gate{display:flex!important}}
 </style>
 </head><body>
-<div id="ar-orientation-gate" role="status" aria-live="polite"><div class="ar-phone" aria-hidden="true"></div><strong>LES ÂGES ROUGES</strong><span>Veuillez mettre votre téléphone en mode paysage pour jouer.</span></div>
+<div id="ar-orientation-gate" role="status" aria-live="polite"><div class="ar-phone" aria-hidden="true"></div><strong>LES ÂGES ROUGES</strong><span>Veuillez mettre votre téléphone en mode paysage pour jouer.</span><button id="ar-request-landscape" type="button">Activer le mode paysage</button><small class="ar-orientation-status" id="ar-orientation-status">Le navigateur va tenter de passer en plein écran et de verrouiller l’orientation.</small></div>
 
 <div id="gl"><style>
 #gl{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;color:#d9c9a8;font-family:"Pirata One",Georgia,serif;background:radial-gradient(ellipse at 50% 38%,#3a0d0b 0%,#14080a 45%,#030203 100%);transition:opacity .7s ease;overflow:hidden}
@@ -2150,5 +2153,49 @@ if(typeof SK!=='undefined'&&SK.sor){
   }
 })();
 
+</script>
+<script id="ar-landscape-lock">
+(function(){
+  const button=document.getElementById('ar-request-landscape');
+  const status=document.getElementById('ar-orientation-status');
+  if(!button)return;
+  const screenOrientation=()=>window.screen&&window.screen.orientation;
+  async function requestLandscape(){
+    button.disabled=true;
+    button.textContent='Demande en cours…';
+    if(status)status.textContent='Demande de plein écran et de verrouillage en paysage…';
+    let fullscreen=false,locked=false;
+    try{
+      const root=document.documentElement;
+      const request=root.requestFullscreen||root.webkitRequestFullscreen;
+      if(request){
+        const result=request.call(root);
+        if(result&&typeof result.then==='function'){await result;fullscreen=true}
+        else fullscreen=true;
+      }
+    }catch(error){}
+    try{
+      const orientation=screenOrientation();
+      if(orientation&&typeof orientation.lock==='function'){
+        await orientation.lock('landscape');
+        locked=true;
+      }
+    }catch(error){}
+    if(status){
+      if(locked)status.textContent='Orientation paysage activée. Le jeu va apparaître.';
+      else if(fullscreen)status.textContent='Plein écran activé. Tournez le téléphone ; le navigateur ne permet pas le verrouillage automatique sur cet appareil.';
+      else status.textContent='Le navigateur a refusé le verrouillage. Autorisez le plein écran si demandé, puis réessayez ou utilisez le réglage de rotation du téléphone.';
+    }
+    button.textContent=locked?'Mode paysage activé':'Réessayer le mode paysage';
+    button.disabled=false;
+  }
+  button.addEventListener('click',requestLandscape);
+  document.addEventListener('fullscreenchange',function(){
+    const orientation=screenOrientation();
+    if(document.fullscreenElement&&orientation&&typeof orientation.lock==='function'){
+      try{const p=orientation.lock('landscape');if(p&&p.catch)p.catch(function(){})}catch(error){}
+    }
+  });
+})();
 </script>
 </body></html>
