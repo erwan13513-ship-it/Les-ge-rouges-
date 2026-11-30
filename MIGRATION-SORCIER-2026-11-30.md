@@ -49,3 +49,32 @@ Date : 2026-11-30
 - Gestionnaire de sauvegardes : 1befa773bd7cf5a5c0d1f75151180e8efe01e455
 
 Ce journal temporaire doit être conservé jusqu'à la validation complète des systèmes intégrés.
+
+## Audit et correction du système de sauvegarde — 2026-11-30
+
+### Constats de l'audit
+- Le gestionnaire capturait les personnages (D.chars) mais omettait la donnée globale D.diff qui peut encore servir de valeur de difficulté de secours.
+- La restauration remplaçait l'état courant sans créer au préalable un point de retour de sécurité.
+- Les anciennes sauvegardes restent structurées autour de chars ; la correction reste compatible avec ce format.
+
+### Corrections publiées sur main
+- Les sauvegardes automatiques, manuelles et avant boss conservent désormais aussi D.diff.
+- La comparaison anti-doublon des sauvegardes automatiques tient compte de D.diff.
+- Avant toute restauration, une sauvegarde de sécurité « Avant restauration » est créée dans les 5 emplacements de sécurité.
+- La restauration accepte toujours les anciennes sauvegardes qui ne contiennent que chars.
+- La sauvegarde manuelle conserve également D.diff.
+- Branche de protection avant correction : backup/main-before-save-audit-fix-2026-11-30.
+
+### Contrôles après correction
+- RÉUSSI : syntaxe JavaScript du script principal compilée sans erreur.
+- RÉUSSI : présence des 5 sauvegardes automatiques et des 5 sauvegardes avant boss.
+- RÉUSSI : présence des 10 emplacements manuels.
+- RÉUSSI : sauvegarde toutes les 60 secondes et sauvegarde périodique de 15 secondes conservées.
+- RÉUSSI : champ sorcererTree et synchronisation cloud conservés.
+- RÉUSSI : sauvegarde de sécurité créée avant restauration.
+- RÉUSSI : compatibilité structurelle avec les anciennes sauvegardes chars.
+- NON VÉRIFIÉ : exécution dans un vrai navigateur, restauration effective d'un personnage, quota réel de stockage et test sur téléphone.
+- NON VÉRIFIÉ : propagation GitHub Pages.
+
+### Commit de correction
+- Système de sauvegarde : 7d07b868066fc98809f964c9c1edfc37686b43a1
