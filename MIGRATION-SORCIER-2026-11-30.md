@@ -90,3 +90,9 @@ Ce journal temporaire doit être conservé jusqu'à la validation complète des 
 - NON VÉRIFIÉ : exécution du bouton dans un navigateur réel, car aucun navigateur de test n'est connecté à cette session.
 - Branche de protection : backup/main-before-save-selftest-2026-11-30.
 - Commit du test : bd610dfa3af9785e7b80d4baac85b2e459f5850c.
+### Activation du test sur les versions installées
+- Le service worker est passé de les-ages-rouges-v20 à les-ages-rouges-v21 afin de renouveler le cache des raccourcis installés.
+- Commit service worker : 222573407dd8268355aea7b19045f90e3c5c5d4f.
+- RÉUSSI : syntaxe JavaScript du script principal contrôlée après ajout du bouton.
+- RÉUSSI : présence des tests isolés, restauration de D.chars et D.diff dans finally, et suppression des clés temporaires.
+- NON VÉRIFIÉ : résultat d'exécution du bouton sur un vrai navigateur et propagation Pages.
