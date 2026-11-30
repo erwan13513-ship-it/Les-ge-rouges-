@@ -78,3 +78,15 @@ Ce journal temporaire doit être conservé jusqu'à la validation complète des 
 
 ### Commit de correction
 - Système de sauvegarde : 7d07b868066fc98809f964c9c1edfc37686b43a1
+
+## Test récurrent non destructif des sauvegardes — 2026-11-30
+- Ajout dans le gestionnaire d'un bouton « Lancer le test automatique ».
+- Le diagnostic crée des données factices uniquement sous des clés temporaires distinctes des sauvegardes réelles.
+- Contrôles : accès au stockage local, aller-retour d'une sauvegarde manuelle, conservation des données et de la difficulté, rotation des 5 sauvegardes automatiques, sauvegarde de sécurité boss, compatibilité structurelle des anciennes sauvegardes et présence des points d'entrée auto/boss.
+- Nettoyage des clés de test et restauration de D.chars / D.diff dans un bloc finally, même en cas d'erreur.
+- Le diagnostic ne modifie pas les personnages ni les sauvegardes réelles. Il ne simule pas le lancement d'un boss ni la restauration complète de l'interface : ces deux comportements restent à valider en navigateur.
+- RÉUSSI : syntaxe JavaScript après insertion.
+- RÉUSSI : vérifications statiques de la présence du bouton, des tests, de la restauration de l'état en mémoire et du nettoyage des clés temporaires.
+- NON VÉRIFIÉ : exécution du bouton dans un navigateur réel, car aucun navigateur de test n'est connecté à cette session.
+- Branche de protection : backup/main-before-save-selftest-2026-11-30.
+- Commit du test : bd610dfa3af9785e7b80d4baac85b2e459f5850c.
