@@ -282,7 +282,7 @@ setTimeout(function(){window.glHide()},20000);glp(20)})();</script></div>
 <button id="shb" hidden style="position:fixed;left:50%;transform:translateX(-50%);top:calc(110px + env(safe-area-inset-top,0px));z-index:4;padding:10px 16px;border-radius:12px;border:1px solid #d08a7c;background:linear-gradient(#a8261c,#5e0f0a);color:#f4e4cc;font:inherit"><svg class="ig" viewBox="0 0 24 24"><path d="M3 4h3l2 11h11l2-8H7M9 20h.01M18 20h.01"/></svg> Marchand</button>
 <button id="mb" aria-label="Menu"><i class="gi gi-menu"></i></button>
 <div id="pm" hidden><div class="pmt"><button onclick="document.getElementById('pr').click();document.getElementById('kb').click()">Compétences</button><button onclick="document.getElementById('pr').click();document.getElementById('ib').click()">Inventaire</button><button onclick="document.getElementById('ps').click()">Sauvegarde</button><button class="on">Jeu</button></div><div class="card"><div class="top"><b>LES ÂGES ROUGES</b></div><div class="pmo"></div><div class="mbtns"><button id="pr">Reprendre</button><button id="ps">Sauvegarder</button><button id="po">Options</button><button id="pq">Quitter vers les personnages</button></div></div></div>
-<div id="menu"><div class="mnt"><button onclick="document.getElementById('fs_btn').click()">Plein écran</button><button onclick="document.getElementById('sv_ex').click()">Exporter</button><button onclick="document.getElementById('sv_im').click()">Importer</button><button class="on">Héros</button></div><button id="sv_bk" class="game-info-menu-button" type="button" aria-controls="sv_info_panel" aria-expanded="false">Informations du jeu</button><style id="ar-info-menu-style">#menu>.game-info-menu-button{position:fixed!important;z-index:4!important;top:calc(44px + env(safe-area-inset-top,0px))!important;right:calc(12px + env(safe-area-inset-right,0px))!important;width:auto!important;max-width:calc(100vw - 24px);padding:7px 10px!important;background:linear-gradient(#2a1d17,#100906)!important;border:1px solid #6a4a32!important;border-radius:2px!important;box-shadow:0 0 0 1px #000!important;color:#a8977a!important;font:11px 'IM Fell English',Georgia,serif!important;letter-spacing:1.5px!important;text-transform:uppercase!important;text-shadow:0 1px 0 #000!important;white-space:nowrap}#menu>.game-info-menu-button:active{filter:brightness(1.25)}</style><div class="mt">LES ÂGES ROUGES</div><div id="saveManagerNotice" role="status" aria-live="polite" hidden style="max-width:620px;margin:12px auto 16px;padding:10px 14px;border:1px solid #987044;border-radius:8px;background:linear-gradient(135deg,rgba(49,25,18,.96),rgba(17,9,10,.96));color:#f0d7a2;font:600 12px/1.5 Georgia,serif;letter-spacing:.35px;text-align:center;box-shadow:0 0 18px rgba(170,105,48,.16)"></div><div class="ms">Choisis ton héros</div><div id="sl"></div><div id="cf" hidden><div class="cl"><button id="g1" class="on"><svg class="ig" viewBox="0 0 24 24"><path d="M10 9a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM14 10l6-6M15 4h5v5"/></svg> Homme</button><button id="g2"><svg class="ig" viewBox="0 0 24 24"><path d="M12 3a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM12 13v8M9 18h6"/></svg> Femme</button></div><div class="cl"><button id="c1" class="on"><svg class="ig" viewBox="0 0 24 24"><path d="M12 2L8 14M12 2l4 12M3 17q9 5 18 0M8 14q4 2 8 0"/></svg> Sorcier(ère)</button><button id="c2"><svg class="ig" viewBox="0 0 24 24"><path d="M12 3v18M12 5c5-3 8 0 8 3-2 2-5 2-8 1z"/></svg> Barbare</button></div><div class="cl"><button id="df0">Facile</button><button id="df1" class="on">Normal</button><button id="df2">Difficile</button></div><div class="cdesc" id="cd"></div><input id="nm" maxlength="12" placeholder="Nom du héros" autocomplete="off"><div class="r"><button id="cc">Créer</button><button id="cx">Annuler</button></div></div><div class="mbar"><button id="mp" class="gold">Jouer</button><button id="md">Supprimer</button></div><div class="mbar"><button id="fs_btn"><svg class="ig" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg> Plein écran</button><button id="opt_m"><i class="gi gi-gear"></i> Options</button></div><div class="mbar"><button id="sv_ex">Exporter ma sauvegarde</button><button id="sv_im">Importer</button></div><div id="sv_box" hidden style="width:100%;max-width:420px;margin-top:10px"><textarea id="sv_t" rows="5" spellcheck="false" style="width:100%;box-sizing:border-box;background:#0c0708;color:#e9dcc0;border:1px solid #5a3a22;border-radius:8px;padding:8px;font:12px monospace"></textarea><div class="mbar" style="margin-top:8px"><button id="sv_ok">Valider l'import</button><button id="sv_file">Fichier…</button><button id="sv_close">Fermer</button></div><div class="ms" id="sv_msg" style="font-size:13px;margin:6px 0 0"></div><input type="file" id="sv_inp" accept=".json,.txt,application/json,text/plain" hidden></div><div class="warn" id="wn" hidden>Sauvegarde indisponible dans ce navigateur</div></div>
+<div id="menu"><div class="mnt"><button onclick="document.getElementById('fs_btn').click()">Plein écran</button><button onclick="document.getElementById('sv_ex').click()">Exporter</button><button onclick="document.getElementById('sv_im').click()">Importer</button><button class="on">Héros</button></div><button id="sv_bk" class="game-info-menu-button" type="button" aria-controls="sv_info_panel" aria-expanded="false">Informations du jeu</button><style id="ar-info-menu-style">#menu>.game-info-menu-button{position:fixed!important;z-index:4!important;top:calc(44px + env(safe-area-inset-top,0px))!important;right:calc(12px + env(safe-area-inset-right,0px))!important;width:auto!important;max-width:calc(100vw - 24px);padding:7px 10px!important;background:linear-gradient(#2a1d17,#100906)!important;border:1px solid #6a4a32!important;border-radius:2px!important;box-shadow:0 0 0 1px #000!important;color:#a8977a!important;font:13px 'IM Fell English',Georgia,serif!important;letter-spacing:1.5px!important;text-transform:uppercase!important;text-shadow:0 1px 0 #000!important;white-space:nowrap;cursor:pointer!important}#menu>.game-info-menu-button:active{filter:brightness(1.25)}#menu>.game-info-menu-button:focus-visible{outline:2px solid #d9a441!important;outline-offset:3px}</style><div class="mt">LES ÂGES ROUGES</div><div id="saveManagerNotice" role="status" aria-live="polite" hidden style="max-width:620px;margin:12px auto 16px;padding:10px 14px;border:1px solid #987044;border-radius:8px;background:linear-gradient(135deg,rgba(49,25,18,.96),rgba(17,9,10,.96));color:#f0d7a2;font:600 12px/1.5 Georgia,serif;letter-spacing:.35px;text-align:center;box-shadow:0 0 18px rgba(170,105,48,.16)"></div><div class="ms">Choisis ton héros</div><div id="sl"></div><div id="cf" hidden><div class="cl"><button id="g1" class="on"><svg class="ig" viewBox="0 0 24 24"><path d="M10 9a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM14 10l6-6M15 4h5v5"/></svg> Homme</button><button id="g2"><svg class="ig" viewBox="0 0 24 24"><path d="M12 3a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM12 13v8M9 18h6"/></svg> Femme</button></div><div class="cl"><button id="c1" class="on"><svg class="ig" viewBox="0 0 24 24"><path d="M12 2L8 14M12 2l4 12M3 17q9 5 18 0M8 14q4 2 8 0"/></svg> Sorcier(ère)</button><button id="c2"><svg class="ig" viewBox="0 0 24 24"><path d="M12 3v18M12 5c5-3 8 0 8 3-2 2-5 2-8 1z"/></svg> Barbare</button></div><div class="cl"><button id="df0">Facile</button><button id="df1" class="on">Normal</button><button id="df2">Difficile</button></div><div class="cdesc" id="cd"></div><input id="nm" maxlength="12" placeholder="Nom du héros" autocomplete="off"><div class="r"><button id="cc">Créer</button><button id="cx">Annuler</button></div></div><div class="mbar"><button id="mp" class="gold">Jouer</button><button id="md">Supprimer</button></div><div class="mbar"><button id="fs_btn"><svg class="ig" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg> Plein écran</button><button id="opt_m"><i class="gi gi-gear"></i> Options</button></div><div class="mbar"><button id="sv_ex">Exporter ma sauvegarde</button><button id="sv_im">Importer</button></div><div id="sv_box" hidden style="width:100%;max-width:420px;margin-top:10px"><textarea id="sv_t" rows="5" spellcheck="false" style="width:100%;box-sizing:border-box;background:#0c0708;color:#e9dcc0;border:1px solid #5a3a22;border-radius:8px;padding:8px;font:12px monospace"></textarea><div class="mbar" style="margin-top:8px"><button id="sv_ok">Valider l'import</button><button id="sv_file">Fichier…</button><button id="sv_close">Fermer</button></div><div class="ms" id="sv_msg" style="font-size:13px;margin:6px 0 0"></div><input type="file" id="sv_inp" accept=".json,.txt,application/json,text/plain" hidden></div><div class="warn" id="wn" hidden>Sauvegarde indisponible dans ce navigateur</div></div>
 <div id="hb"><div class="orb" id="ol"><i id="lf"></i><b id="lt">100</b></div><div id="sk"></div><div class="orb mana" id="or"><i id="rf"></i><b id="rt">0</b></div></div>
 <div id="xb"><i id="xf"></i></div>
 <button id="kb" aria-label="Compétences"><i class="gi gi-skills"></i></button>
@@ -705,7 +705,7 @@ async function runSelfTest(){
 window.__AR_DIAGNOSTICS__=window.__AR_DIAGNOSTICS__||{suites:[],register:function(name,run){if(typeof name!=='string'||typeof run!=='function')return false;this.suites.push({name,run});return true},run:runSelfTest};
 function restoredData(snapshot,current){const chars=snapshot&&Array.isArray(snapshot.chars)?snapshot.chars:null;if(!has(chars))return null;const next=Object.assign({},current,{chars:clone(chars).slice(0,6)});while(next.chars.length<6)next.chars.push(null);if(Object.prototype.hasOwnProperty.call(snapshot,'diff'))next.diff=snapshot.diff;return next}
 function restore(snapshot){if(cur>=0){alert('Retourne au menu principal avant de restaurer.');return}const next=restoredData(snapshot,D);if(!next){alert('Sauvegarde vide ou invalide.');return}snap('Avant restauration',SK,5);D=next;persist();sel=-1;$('cf').hidden=true;rm();paint('Sauvegarde restaurée.')}
-function paint(message){box.innerHTML='';const h=document.createElement('b');h.textContent='Informations du jeu';box.append(h);const info=document.createElement('div');info.style.cssText='margin:8px 0 10px;padding:9px;background:#17100d;border:1px solid #5a3a22;border-radius:6px;line-height:1.55';const version=document.createElement('div');version.textContent='Version du jeu : v2026.11.30-r4 · MAIN';const branch=document.createElement('div');branch.textContent='Version officielle : branche MAIN';branch.style.color='#d9b879';info.append(version,branch);box.append(info);box.append(btn('Lancer le diagnostic complet',runSelfTest));if(message){const m=document.createElement('p');m.textContent=message;m.style.color='#e8c27a';box.append(m)}
+function paint(message){box.innerHTML='';const h=document.createElement('b');h.textContent='Informations du jeu';box.append(h);const info=document.createElement('div');info.style.cssText='margin:8px 0 10px;padding:9px;background:#17100d;border:1px solid #5a3a22;border-radius:6px;line-height:1.55';const version=document.createElement('div');version.textContent='Version du jeu : v2026.11.30-r5 · MAIN';const branch=document.createElement('div');branch.textContent='Version officielle : branche MAIN';branch.style.color='#d9b879';info.append(version,branch);box.append(info);box.append(btn('Lancer le diagnostic complet',runSelfTest));if(message){const m=document.createElement('p');m.textContent=message;m.style.color='#e8c27a';box.append(m)}
 const a=read(BK);const ah=document.createElement('div');ah.style.cssText='margin-top:8px;font-weight:bold';ah.textContent='Automatiques · '+a.length+'/5';box.append(ah);
 if(!a.length){const p=document.createElement('p');p.textContent='Aucune sauvegarde automatique pour le moment.';box.append(p)}
 a.forEach((s,i)=>box.append(row('Automatique '+(i+1),new Date(s.t).toLocaleString('fr-FR')+' · '+s.chars.filter(c=>c&&c.name).map(c=>c.name).join(', '),btn('Restaurer',()=>restore(s)))));
@@ -2152,194 +2152,7 @@ if(typeof SK!=='undefined'&&SK.sor){
 @media(max-height:460px){.tree-toolbar{display:none}.tree-path-tabs{gap:4px}.path-tab{padding:4px 8px}.tree-footer{display:none}.tree-main{grid-template-columns:minmax(0,1fr) minmax(240px,.8fr)}}
 </style>
 
-<script id="ar-save-diagnostics">
-/* Les Âges Rouges — Diagnostic des sauvegardes
- * Module autonome en lecture seule (sauf une clé temporaire de test, supprimée ensuite).
- * À charger depuis le HTML après le contenu du jeu :
- * Le code est intégré directement dans la page HTML.
- */
-(function () {
-  'use strict';
 
-  const GAME_KEY = 'aventuria_v1';
-  const BACKUP_KEY = 'aventuria_bk';
-  const TEMP_KEY = '__ar_save_diag_probe__';
-  const STYLE_ID = 'ar-save-diagnostics-style';
-
-  function testStorage() {
-    const value = 'probe-' + Date.now();
-    try {
-      localStorage.setItem(TEMP_KEY, value);
-      const ok = localStorage.getItem(TEMP_KEY) === value;
-      localStorage.removeItem(TEMP_KEY);
-      return { status: ok ? 'passed' : 'failed', detail: ok
-        ? 'Lecture et écriture locales disponibles.'
-        : 'La valeur relue ne correspond pas à la valeur écrite.' };
-    } catch (error) {
-      try { localStorage.removeItem(TEMP_KEY); } catch (_) {}
-      return { status: 'failed', detail: 'Stockage local inaccessible : ' + error.message };
-    }
-  }
-
-  function readJson(key) {
-    try {
-      const raw = localStorage.getItem(key);
-      if (!raw) return { exists: false, value: null };
-      return { exists: true, value: JSON.parse(raw) };
-    } catch (error) {
-      return { exists: true, value: null, error: error.message };
-    }
-  }
-
-  function runDiagnostics() {
-    const results = [];
-    const storage = testStorage();
-    results.push({ name: 'Stockage local', ...storage });
-
-    const current = readJson(GAME_KEY);
-    if (current.error) {
-      results.push({ name: 'Sauvegarde principale', status: 'failed',
-        detail: 'La sauvegarde principale est illisible : ' + current.error });
-    } else if (!current.exists) {
-      results.push({ name: 'Sauvegarde principale', status: 'warning',
-        detail: 'Aucune sauvegarde principale trouvée pour le moment.' });
-    } else if (current.value && Array.isArray(current.value.chars)) {
-      const characters = current.value.chars.filter(c => c && c.name);
-      results.push({ name: 'Sauvegarde principale', status: 'passed',
-        detail: characters.length + ' personnage(s) détecté(s), structure lisible.' });
-      const hasGear = characters.every(c =>
-        c.arGear === undefined || Array.isArray(c.arGear));
-      results.push({ name: 'Données d’équipement', status: hasGear ? 'passed' : 'failed',
-        detail: hasGear
-          ? 'Les champs d’équipement présents ont une structure lisible.'
-          : 'Au moins un champ d’équipement a un format inattendu.' });
-    } else {
-      results.push({ name: 'Sauvegarde principale', status: 'failed',
-        detail: 'Le format attendu (tableau chars) est absent.' });
-    }
-
-    const backups = readJson(BACKUP_KEY);
-    if (backups.error) {
-      results.push({ name: 'Sauvegardes automatiques', status: 'failed',
-        detail: 'La liste des sauvegardes est illisible : ' + backups.error });
-    } else {
-      const list = backups.value;
-      if (!Array.isArray(list)) {
-        results.push({ name: 'Sauvegardes automatiques', status: 'warning',
-          detail: 'Aucune liste de sauvegardes automatiques trouvée.' });
-      } else {
-        const valid = list.filter(s => s && Array.isArray(s.chars));
-        const auto = valid.filter(s => s.tag === 'auto').length;
-        const hourly = valid.filter(s => s.tag === 'horaire').length;
-        const other = valid.filter(s => s.tag !== 'auto' && s.tag !== 'horaire').length;
-        const malformed = list.length - valid.length;
-        results.push({ name: 'Structure des sauvegardes', status: malformed ? 'warning' : 'passed',
-          detail: valid.length + ' entrée(s) lisible(s)' +
-            (malformed ? ', ' + malformed + ' entrée(s) au format incorrect.' : '.') });
-        results.push({ name: 'Emplacements automatiques', status: auto > 0 ? 'passed' : 'warning',
-          detail: auto + ' sauvegarde(s) « auto » détectée(s) (limite configurée dans le jeu : 3).' });
-        results.push({ name: 'Sauvegardes horaires', status: hourly > 0 ? 'passed' : 'warning',
-          detail: hourly + ' sauvegarde(s) « horaire » détectée(s) (limite configurée : 2).' });
-        results.push({ name: 'Sauvegardes de sécurité', status: 'passed',
-          detail: other + ' sauvegarde(s) supplémentaire(s) détectée(s), par exemple avant restauration ou mise à jour.' });
-      }
-    }
-
-    const exportButton = document.getElementById('sv_ex');
-    const importButton = document.getElementById('sv_im');
-    results.push({ name: 'Export / import manuel', status: exportButton && importButton ? 'passed' : 'failed',
-      detail: exportButton && importButton
-        ? 'Les commandes d’export et d’import sont présentes dans le menu.'
-        : 'Une ou plusieurs commandes d’export/import sont introuvables.' });
-
-    return {
-      timestamp: new Date().toISOString(),
-      results,
-      summary: {
-        passed: results.filter(r => r.status === 'passed').length,
-        warning: results.filter(r => r.status === 'warning').length,
-        failed: results.filter(r => r.status === 'failed').length
-      }
-    };
-  }
-
-  function addStyles() {
-    if (document.getElementById(STYLE_ID)) return;
-    const style = document.createElement('style');
-    style.id = STYLE_ID;
-    style.textContent = `
-      #arDiagPanel{margin:10px 0;padding:12px;border:1px solid #76502e;border-radius:10px;
-        background:#100906;color:#ead9bb;font:13px/1.45 system-ui,sans-serif}
-      #arDiagPanel h3{margin:0 0 8px;font: bold 17px Georgia,serif;color:#f0d39a}
-      #arDiagPanel button{border:1px solid #8a653d;border-radius:7px;padding:8px 11px;
-        background:#302015;color:#f4e3c2;font-weight:600}
-      #arDiagResults{margin-top:10px}
-      .arDiagRow{padding:7px 0;border-top:1px solid #493321}
-      .arDiagState{font-weight:700;margin-right:5px}
-      .arDiagHint{opacity:.78;font-size:11px;margin-top:8px}
-    `;
-    document.head.appendChild(style);
-  }
-
-  function mount() {
-    const anchor = document.getElementById('sv_bk');
-    if (!anchor || document.getElementById('arDiagPanel')) return false;
-    addStyles();
-
-    const panel = document.createElement('section');
-    panel.id = 'arDiagPanel';
-    panel.innerHTML = `
-      <h3>Diagnostic des sauvegardes</h3>
-      <div>Vérifie le stockage et la structure des sauvegardes sans restaurer ni remplacer ta progression.</div>
-      <div style="margin-top:9px"><button type="button" id="arDiagRun">Lancer les vérifications</button></div>
-      <div id="arDiagResults" aria-live="polite"></div>
-      <div class="arDiagHint">Ce diagnostic ne simule pas une restauration complète. Il ne modifie aucune sauvegarde du jeu.</div>
-    `;
-    anchor.insertAdjacentElement('afterend', panel);
-
-    document.getElementById('arDiagRun').addEventListener('click', function () {
-      const report = runDiagnostics();
-      const host = document.getElementById('arDiagResults');
-      host.textContent = '';
-      report.results.forEach(result => {
-        const row = document.createElement('div');
-        row.className = 'arDiagRow';
-        const symbol = result.status === 'passed' ? '✓' :
-          result.status === 'warning' ? '!' : '✕';
-        const label = result.status === 'passed' ? 'Réussi' :
-          result.status === 'warning' ? 'À vérifier' : 'Échec';
-        const title = document.createElement('div');
-        const state = document.createElement('span');
-        state.className = 'arDiagState';
-        state.textContent = symbol + ' ' + label + ' — ';
-        const name = document.createElement('strong');
-        name.textContent = result.name;
-        title.append(state, name);
-        const detail = document.createElement('div');
-        detail.textContent = result.detail;
-        detail.style.opacity = '.82';
-        row.append(title, detail);
-        host.appendChild(row);
-      });
-      const total = document.createElement('div');
-      total.style.cssText = 'margin-top:9px;font-weight:700;color:#f0d39a';
-      total.textContent = 'Bilan : ' + report.summary.passed + ' réussi(s), ' +
-        report.summary.warning + ' à vérifier, ' + report.summary.failed + ' échec(s).';
-      host.appendChild(total);
-      window.AR_SAVE_DIAGNOSTIC_REPORT = report;
-    });
-    return true;
-  }
-
-  window.ARSaveDiagnostics = { run: runDiagnostics, mount: mount };
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', mount, { once: true });
-  } else {
-    mount();
-  }
-})();
-
-</script>
 <script id="ar-landscape-lock">
 (function(){
   const button=document.getElementById('ar-request-landscape');
