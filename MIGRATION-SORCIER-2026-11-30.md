@@ -119,3 +119,24 @@ Ce journal temporaire doit être conservé jusqu'à la validation complète des 
 ### Commits
 - Framework diagnostic : 92f5844a5e76214c81c3895d53b899ee339edb10
 - Tests restauration : 95c17b2e00cb58aae35295fadb14b778c90b1e26
+
+
+## Menu « Informations du jeu » — 2026-11-30
+
+- Création d'un point d'entrée unique dans le menu principal : « Informations du jeu ».
+- Le panneau rassemble l'identification de version (« v2026.11.30 », branche officielle MAIN) et le bouton « Lancer le diagnostic complet ».
+- Le gestionnaire de sauvegardes existant reste dans le même panneau : sauvegardes automatiques, manuelles, avant boss et restauration conservés.
+- Aucun changement aux structures de sauvegarde, aux personnages, à la progression, aux minuteries ou aux fonctions de restauration.
+
+### Contrôles après modification
+- RÉUSSI : modification ciblée des deux zones attendues du fichier principal, chacune présente une seule fois.
+- RÉUSSI : libellé du menu « Informations du jeu » présent.
+- RÉUSSI : version et branche MAIN affichées dans le panneau.
+- RÉUSSI : bouton de diagnostic complet conservé.
+- RÉUSSI : gestionnaire et emplacement des sauvegardes manuelles toujours présents.
+- RÉUSSI : API de diagnostic extensible conservée.
+- NON VÉRIFIÉ : exécution réelle du menu et du diagnostic dans un navigateur/téléphone.
+- NON VÉRIFIÉ : propagation GitHub Pages et actualisation du cache du raccourci.
+
+### Protection
+- Branche de sauvegarde créée avant modification : `backup/main-before-game-info-menu-2026-11-30`.
