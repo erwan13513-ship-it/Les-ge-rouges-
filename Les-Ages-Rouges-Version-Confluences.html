@@ -677,6 +677,11 @@ async function runSelfTest(){
   D.chars=[{name:'TEST-BOSS',level:20},null,null,null,null,null];D.diff=2;
   check('Capture de sécurité avant boss',snap('test-boss',testSK,5)&&read(testSK)[0]?.chars?.[0]?.name==='TEST-BOSS');
   check('Compatibilité ancien format',valid([{t:1,chars:[{name:'ANCIEN'}]}]).length===1);
+  const restored=restoredData({chars:[{name:'RESTORE-TEST'}],diff:3},{chars:[],diff:1,globalFlag:'keep'});
+  check('Restauration : personnage et difficulté',restored?.chars?.[0]?.name==='RESTORE-TEST'&&restored?.diff===3);
+  check('Restauration : autres données globales préservées',restored?.globalFlag==='keep');
+  const legacy=restoredData({chars:[{name:'LEGACY-RESTORE'}]},{chars:[],diff:2});
+  check('Restauration ancien format sans difficulté',legacy?.chars?.[0]?.name==='LEGACY-RESTORE'&&legacy?.diff===2);
   check('Points d’entrée auto et boss disponibles',typeof window.__AR_SAVE_AUTO__==='function'&&typeof window.__AR_SAVE_BOSS__==='function');
  }catch(e){report.push({name:'Exception du test sauvegardes : '+(e&&e.message||e),ok:false})}
  finally{D.chars=oldChars;D.diff=oldDiff;keys.forEach(k=>{try{localStorage.removeItem(k)}catch(e){}})}
@@ -698,7 +703,8 @@ async function runSelfTest(){
  return {passed,total,failed,report};
 }
 window.__AR_DIAGNOSTICS__=window.__AR_DIAGNOSTICS__||{suites:[],register:function(name,run){if(typeof name!=='string'||typeof run!=='function')return false;this.suites.push({name,run});return true},run:runSelfTest};
-function restore(snapshot){if(cur>=0){alert('Retourne au menu principal avant de restaurer.');return}const chars=snapshot&&Array.isArray(snapshot.chars)?snapshot.chars:null;if(!has(chars)){alert('Sauvegarde vide ou invalide.');return}snap('Avant restauration',SK,5);D.chars=clone(chars).slice(0,6);while(D.chars.length<6)D.chars.push(null);if(Object.prototype.hasOwnProperty.call(snapshot,'diff'))D.diff=snapshot.diff;persist();sel=-1;$('cf').hidden=true;rm();paint('Sauvegarde restaurée.')}
+function restoredData(snapshot,current){const chars=snapshot&&Array.isArray(snapshot.chars)?snapshot.chars:null;if(!has(chars))return null;const next=Object.assign({},current,{chars:clone(chars).slice(0,6)});while(next.chars.length<6)next.chars.push(null);if(Object.prototype.hasOwnProperty.call(snapshot,'diff'))next.diff=snapshot.diff;return next}
+function restore(snapshot){if(cur>=0){alert('Retourne au menu principal avant de restaurer.');return}const next=restoredData(snapshot,D);if(!next){alert('Sauvegarde vide ou invalide.');return}snap('Avant restauration',SK,5);D=next;persist();sel=-1;$('cf').hidden=true;rm();paint('Sauvegarde restaurée.')}
 function paint(message){box.innerHTML='';const h=document.createElement('b');h.textContent='Gestionnaire de sauvegardes';box.append(h);box.append(btn('Lancer le diagnostic complet',runSelfTest));if(message){const m=document.createElement('p');m.textContent=message;m.style.color='#e8c27a';box.append(m)}
 const a=read(BK);const ah=document.createElement('div');ah.style.cssText='margin-top:8px;font-weight:bold';ah.textContent='Automatiques · '+a.length+'/5';box.append(ah);
 if(!a.length){const p=document.createElement('p');p.textContent='Aucune sauvegarde automatique pour le moment.';box.append(p)}
