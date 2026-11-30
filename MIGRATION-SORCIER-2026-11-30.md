@@ -96,3 +96,26 @@ Ce journal temporaire doit être conservé jusqu'à la validation complète des 
 - RÉUSSI : syntaxe JavaScript du script principal contrôlée après ajout du bouton.
 - RÉUSSI : présence des tests isolés, restauration de D.chars et D.diff dans finally, et suppression des clés temporaires.
 - NON VÉRIFIÉ : résultat d'exécution du bouton sur un vrai navigateur et propagation Pages.
+
+## Diagnostic récurrent intégré — 2026-11-30
+
+### Ajout publié sur main
+- Le bouton du menu de pause devient « Diagnostic & sauvegardes » et ouvre le gestionnaire qui contient « Lancer le diagnostic complet ».
+- Le diagnostic des sauvegardes utilise des clés temporaires distinctes et supprime ses données de test en fin d'exécution.
+- Contrôles inclus : stockage local, capture manuelle, difficulté, rotation des 5 sauvegardes automatiques, sauvegarde la plus récente, capture avant boss, compatibilité ancien format, points d'entrée auto/boss et restauration (personnage, difficulté, données globales conservées, ancien format).
+- Ajout de l'API extensible window.__AR_DIAGNOSTICS__.register(nom, fonction) : les futures fonctionnalités peuvent enregistrer leurs propres suites de tests, qui seront exécutées par le même bouton.
+- Le diagnostic affiche un rapport RÉUSSI / ÉCHOUÉ par contrôle. Les tests navigateur et publication restent distincts et ne sont pas déclarés validés par ce diagnostic local.
+- Branche de protection avant modification : backup/main-before-diagnostics-framework-2026-11-30.
+
+### Vérifications après modification
+- RÉUSSI : syntaxe JavaScript du script principal.
+- RÉUSSI : présence du bouton d'accès au diagnostic.
+- RÉUSSI : API d'enregistrement de futures suites et exécution asynchrone.
+- RÉUSSI : tests isolés et nettoyage des clés temporaires.
+- RÉUSSI : contrôles de restauration et conservation des données globales.
+- NON VÉRIFIÉ : exécution du bouton dans un vrai navigateur / téléphone.
+- NON VÉRIFIÉ : propagation effective sur GitHub Pages.
+
+### Commits
+- Framework diagnostic : 92f5844a5e76214c81c3895d53b899ee339edb10
+- Tests restauration : 95c17b2e00cb58aae35295fadb14b778c90b1e26
