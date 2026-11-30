@@ -151,3 +151,29 @@ Ce journal temporaire doit être conservé jusqu'à la validation complète des 
 - RÉUSSI : mise à jour du fichier HTML sur `main`.
 - RÉUSSI : incrément du cache du service worker sur `main`.
 - NON VÉRIFIÉ : publication GitHub Pages et affichage réel sur le téléphone, car l'URL Pages n'est pas accessible depuis l'outil de contrôle.
+
+
+## Correctif du menu Informations du jeu sur l'écran des héros — 2026-11-30
+
+### Cause racine
+- Le bouton `sv_bk` était dans la rangée `.mbar:has(#sv_ex)`, masquée explicitement par le CSS du menu.
+- Un script remplaçait aussi son libellé « Informations du jeu » par « Gestionnaire de sauvegardes ».
+- Le panneau généré dynamiquement n'avait pas de placement stable dans la grille paysage.
+
+### Correctif intégré sur main
+- Déplacement de l'unique bouton `sv_bk` dans la barre supérieure visible, à côté de Plein écran / Exporter / Importer.
+- Suppression du bouton de l'ancienne rangée masquée : aucun doublon d'identifiant.
+- Conservation du gestionnaire de sauvegardes existant et de son bouton de fermeture.
+- Panneau d'informations transformé en panneau fixe, défilant et adapté à la hauteur disponible, affiché à droite de l'écran.
+- Conservation de la version et du diagnostic complet ; version affichée portée à `v2026.11.30-r3 · MAIN`.
+- Attributs `aria-controls` et `aria-expanded` ajoutés pour refléter l'ouverture du panneau.
+- Cache du service worker incrémenté de `les-ages-rouges-v22` à `les-ages-rouges-v23`.
+
+### Protection et contrôles
+- Branche de sauvegarde avant modification : `backup/main-before-visible-info-menu-2026-11-30`.
+- RÉUSSI : un seul bouton `sv_bk`, dans la barre supérieure.
+- RÉUSSI : aucune ancienne affectation qui renomme le bouton en « Gestionnaire de sauvegardes ».
+- RÉUSSI : panneau indépendant de la grille de la sélection des personnages.
+- RÉUSSI : version r3, bouton de diagnostic et 10 emplacements manuels conservés dans le code.
+- RÉUSSI : cache service worker v23 publié sur main.
+- NON VÉRIFIÉ : exécution visuelle réelle sur téléphone et propagation effective de GitHub Pages.
