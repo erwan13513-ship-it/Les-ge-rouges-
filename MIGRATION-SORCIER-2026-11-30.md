@@ -207,3 +207,29 @@ Ce journal temporaire doit être conservé jusqu'à la validation complète des 
 - RÉUSSI : diagnostic, 10 emplacements manuels et autosauvegarde minute toujours présents dans le code.
 - RÉUSSI : cache service worker v24 publié sur main.
 - NON VÉRIFIÉ : affichage réel sur téléphone et propagation GitHub Pages.
+
+
+## Consolidation du diagnostic dans Informations du jeu — 2026-11-30
+
+### Constat sur la capture utilisateur
+- Le bouton « INFORMATIONS DU JEU » apparaissait à droite, sous Options, mais un second panneau « Diagnostic des sauvegardes » était déjà visible derrière lui.
+- Le HTML contenait deux systèmes indépendants : le panneau complet `sv_info_panel` (version, diagnostic complet, sauvegardes) et un ancien module `ar-save-diagnostics` qui créait automatiquement `arDiagPanel` à côté du bouton.
+- Le module historique montait son panneau dès le chargement de la page et ne le masquait pas. Il créait donc un doublon visible et un chevauchement avec le menu voulu.
+
+### Correctif intégré sur main
+- Suppression du module autonome historique de 8 518 caractères, devenu redondant et moins complet.
+- Conservation d'un seul bouton texte « Informations du jeu » et d'un seul panneau contrôlé par ce bouton.
+- Le panneau complet reste masqué au chargement ; il s'ouvre uniquement au clic sur le bouton et se ferme par son bouton Fermer.
+- Le panneau unique réunit version officielle, diagnostic extensible, sauvegardes automatiques, 10 emplacements manuels et sauvegardes avant boss.
+- Le bouton garde le placement sous Options, le style de menu et un indicateur de focus clavier.
+- Version affichée portée à `v2026.11.30-r5 · MAIN`.
+- Cache du service worker incrémenté de `les-ages-rouges-v24` à `les-ages-rouges-v25`.
+
+### Protection et validation
+- Branche de sauvegarde avant modification : `backup/main-before-info-panel-consolidation-2026-11-30`.
+- RÉUSSI : ancien module autonome retiré ; aucun second panneau de diagnostic n'est créé au chargement.
+- RÉUSSI : panneau unifié initialement masqué et ouvert/fermé par l'unique bouton.
+- RÉUSSI : diagnostic complet et 10 sauvegardes manuelles toujours présents.
+- RÉUSSI : autosauvegarde minute et point d'entrée de sauvegarde avant boss conservés.
+- RÉUSSI : cache service worker v25 publié sur main.
+- NON VÉRIFIÉ : rendu réel sur téléphone et propagation effective de GitHub Pages.
