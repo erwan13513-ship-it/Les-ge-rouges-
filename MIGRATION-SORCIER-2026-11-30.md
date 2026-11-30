@@ -140,3 +140,14 @@ Ce journal temporaire doit être conservé jusqu'à la validation complète des 
 
 ### Protection
 - Branche de sauvegarde créée avant modification : `backup/main-before-game-info-menu-2026-11-30`.
+
+
+## Vérification renforcée du menu et du cache — 2026-11-30
+
+- Constat : la première modification était bien sur `main`, mais l'affichage sur GitHub Pages et le rafraîchissement du raccourci n'avaient pas été vérifiés. Le cache du service worker était encore nommé `les-ages-rouges-v21`.
+- Version affichée dans le panneau portée à `v2026.11.30-r2 · MAIN` pour identifier sans ambiguïté cette révision.
+- Cache du service worker incrémenté de `les-ages-rouges-v21` à `les-ages-rouges-v22`, afin de forcer le renouvellement des ressources précachées lors de l'installation du nouveau service worker.
+- Le comportement réseau-first des navigations HTML est conservé.
+- RÉUSSI : mise à jour du fichier HTML sur `main`.
+- RÉUSSI : incrément du cache du service worker sur `main`.
+- NON VÉRIFIÉ : publication GitHub Pages et affichage réel sur le téléphone, car l'URL Pages n'est pas accessible depuis l'outil de contrôle.
