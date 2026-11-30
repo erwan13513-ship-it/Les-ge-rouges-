@@ -177,3 +177,33 @@ Ce journal temporaire doit être conservé jusqu'à la validation complète des 
 - RÉUSSI : version r3, bouton de diagnostic et 10 emplacements manuels conservés dans le code.
 - RÉUSSI : cache service worker v23 publié sur main.
 - NON VÉRIFIÉ : exécution visuelle réelle sur téléphone et propagation effective de GitHub Pages.
+
+
+## Repositionnement du vrai bouton Informations du jeu sous Options — 2026-11-30
+
+### Clarification de l'interface demandée
+- L'utilisateur ne veut pas d'icône ni d'entrée dans la barre de navigation.
+- Il demande un vrai bouton de menu, assorti au bouton « Options », directement en dessous de celui-ci.
+- Le panneau doit réunir les informations du jeu, le diagnostic et la gestion des sauvegardes.
+
+### Cause de l'écart précédent
+- Le correctif précédent avait placé « Informations du jeu » dans la barre supérieure de navigation, dont les commandes sont stylisées comme des liens de navigation et non comme les boutons du menu.
+- Cet emplacement ne respectait donc pas la demande visuelle, même si le panneau de diagnostic et de sauvegarde existait.
+
+### Correctif intégré sur main
+- Retrait de l'entrée « Informations du jeu » de la barre de navigation.
+- Ajout d'un bouton texte autonome dans l'écran de sélection des héros, placé sous la barre Options et aligné sur celle-ci.
+- Reprise du traitement visuel des boutons de menu (fond sombre, bordure, typographie et capitalisation) ; aucun pictogramme ajouté.
+- Le panneau d'informations s'ouvre sous le bouton et reste défilant dans la zone disponible.
+- Conservation du diagnostic complet, des informations de version et de tous les contrôles de sauvegarde.
+- Version affichée : `v2026.11.30-r4 · MAIN`.
+- Cache du service worker incrémenté de `les-ages-rouges-v23` à `les-ages-rouges-v24`.
+
+### Protection et validation
+- Branche de sauvegarde avant modification : `backup/main-before-info-menu-below-options-2026-11-30`.
+- RÉUSSI : un seul bouton « Informations du jeu », texte seul, hors de la barre de navigation.
+- RÉUSSI : bouton placé sous la barre Options avec le style de menu demandé.
+- RÉUSSI : panneau placé sous le bouton, avec défilement indépendant.
+- RÉUSSI : diagnostic, 10 emplacements manuels et autosauvegarde minute toujours présents dans le code.
+- RÉUSSI : cache service worker v24 publié sur main.
+- NON VÉRIFIÉ : affichage réel sur téléphone et propagation GitHub Pages.
