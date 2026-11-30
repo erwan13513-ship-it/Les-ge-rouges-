@@ -660,8 +660,38 @@ $('sv_box').insertAdjacentElement('afterend',box);
 const style='background:linear-gradient(#2a1d17,#100906);border:1px solid #6a4a32;color:#f0e2c4;padding:6px 10px;border-radius:6px;font-size:12px;cursor:pointer';
 function btn(label,fn){const b=document.createElement('button');b.textContent=label;b.style.cssText=style;b.onclick=fn;return b}
 function row(title,detail,actions){const r=document.createElement('div');r.style.cssText='display:flex;gap:8px;align-items:center;justify-content:space-between;padding:7px 0;border-top:1px solid #3a2616';const l=document.createElement('div');l.style.cssText='min-width:0;flex:1';const t=document.createElement('b');t.textContent=title;const d=document.createElement('div');d.style.cssText='opacity:.8;font-size:12px;overflow-wrap:anywhere';d.textContent=detail;l.append(t,d);r.append(l,actions);return r}
+function runSelfTest(){
+ const report=[],testBK=BK+'__test',testMK=MK+'__test',testSK=SK+'__test';
+ const oldChars=D.chars,oldDiff=D.diff;
+ const keys=[testBK,testMK,testSK];
+ const check=(name,ok)=>report.push({name,ok:!!ok});
+ try{
+  keys.forEach(k=>localStorage.removeItem(k));
+  D.chars=[{name:'TEST-SAVE-1',level:11},null,null,null,null,null];D.diff=1;
+  check('Stockage local accessible',write(testMK,[{t:Date.now(),chars:clone(D.chars),diff:D.diff}])&&read(testMK).length===1);
+  check('Sauvegarde manuelle : données et difficulté',read(testMK)[0]?.chars?.[0]?.name==='TEST-SAVE-1'&&read(testMK)[0]?.diff===1);
+  let autoOK=true;
+  for(let i=1;i<=7;i++){D.chars=[{name:'TEST-SAVE-'+(i+1),level:10+i},null,null,null,null,null];D.diff=i;autoOK=snap('test-auto',testBK,5)&&autoOK}
+  const autos=read(testBK);
+  check('Rotation automatique limitée à 5',autoOK&&autos.length===5);
+  check('Sauvegarde la plus récente conservée',autos[0]?.chars?.[0]?.name==='TEST-SAVE-8'&&autos[0]?.diff===7);
+  D.chars=[{name:'TEST-BOSS',level:20},null,null,null,null,null];D.diff=2;
+  check('Sauvegarde de sécurité boss',snap('test-boss',testSK,5)&&read(testSK)[0]?.chars?.[0]?.name==='TEST-BOSS');
+  check('Ancien format compatible',valid([{t:1,chars:[{name:'ANCIEN'}]}]).length===1);
+  check('Points d’entrée automatiques présents',typeof window.__AR_SAVE_AUTO__==='function'&&typeof window.__AR_SAVE_BOSS__==='function');
+ }catch(e){report.push({name:'Exception diagnostic : '+(e&&e.message||e),ok:false})}
+ finally{D.chars=oldChars;D.diff=oldDiff;keys.forEach(k=>{try{localStorage.removeItem(k)}catch(e){}})}
+ const passed=report.filter(x=>x.ok).length,total=report.length,failed=total-passed;
+ const details=report.map(x=>(x.ok?'RÉUSSI':'ÉCHOUÉ')+' — '+x.name).join('\\n');
+ const message='DIAGNOSTIC SAUVEGARDES : '+passed+'/'+total+' contrôles réussis'+(failed?' · '+failed+' échec(s)':'');
+ box.querySelectorAll('[data-save-test-result]').forEach(n=>n.remove());
+ const out=document.createElement('pre');out.dataset.saveTestResult='1';out.textContent=message+'\\n'+details;
+ out.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere;color:'+(failed?'#ff9b8e':'#a9e3ae')+';font:12px/1.5 monospace;padding:8px;background:#17100d;border:1px solid #5a3a22;border-radius:6px;margin:8px 0';
+ box.insertBefore(out,box.lastChild);
+ return {passed,total,failed};
+}
 function restore(snapshot){if(cur>=0){alert('Retourne au menu principal avant de restaurer.');return}const chars=snapshot&&Array.isArray(snapshot.chars)?snapshot.chars:null;if(!has(chars)){alert('Sauvegarde vide ou invalide.');return}snap('Avant restauration',SK,5);D.chars=clone(chars).slice(0,6);while(D.chars.length<6)D.chars.push(null);if(Object.prototype.hasOwnProperty.call(snapshot,'diff'))D.diff=snapshot.diff;persist();sel=-1;$('cf').hidden=true;rm();paint('Sauvegarde restaurée.')}
-function paint(message){box.innerHTML='';const h=document.createElement('b');h.textContent='Gestionnaire de sauvegardes';box.append(h);if(message){const m=document.createElement('p');m.textContent=message;m.style.color='#e8c27a';box.append(m)}
+function paint(message){box.innerHTML='';const h=document.createElement('b');h.textContent='Gestionnaire de sauvegardes';box.append(h);box.append(btn('Lancer le test automatique',runSelfTest));if(message){const m=document.createElement('p');m.textContent=message;m.style.color='#e8c27a';box.append(m)}
 const a=read(BK);const ah=document.createElement('div');ah.style.cssText='margin-top:8px;font-weight:bold';ah.textContent='Automatiques · '+a.length+'/5';box.append(ah);
 if(!a.length){const p=document.createElement('p');p.textContent='Aucune sauvegarde automatique pour le moment.';box.append(p)}
 a.forEach((s,i)=>box.append(row('Automatique '+(i+1),new Date(s.t).toLocaleString('fr-FR')+' · '+s.chars.filter(c=>c&&c.name).map(c=>c.name).join(', '),btn('Restaurer',()=>restore(s)))));
