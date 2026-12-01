@@ -233,3 +233,30 @@ Ce journal temporaire doit être conservé jusqu'à la validation complète des 
 - RÉUSSI : autosauvegarde minute et point d'entrée de sauvegarde avant boss conservés.
 - RÉUSSI : cache service worker v25 publié sur main.
 - NON VÉRIFIÉ : rendu réel sur téléphone et propagation effective de GitHub Pages.
+
+
+## Reprise du placement du menu Informations du jeu — 2026-12-01
+
+### Diagnostic de la capture
+- Le bouton était encore un enfant direct de `#menu`, positionné en `position:fixed` à droite.
+- Le véritable bouton « Options » est créé dans la barre supérieure `.mnt` par le script de navigation.
+- Le bouton d'informations était donc visuellement flottant et chevauchait le bandeau de statut des sauvegardes.
+
+### Correctif intégré sur main
+- Suppression du bouton flottant et de son positionnement fixe.
+- Intégration du bouton texte dans la barre réelle `.mnt`, dans une seconde ligne immédiatement sous la rangée qui contient « Options ».
+- Réutilisation du style existant des boutons `.mnt` : même typographie, bordure, fond et traitement visuel.
+- Ajustement de l'espacement supérieur de l'écran pour que la seconde ligne ne chevauche ni le titre ni le bandeau d'état.
+- Conservation du panneau unique, initialement masqué, et de son contenu : version, diagnostic extensible et gestionnaire complet des sauvegardes.
+- Version affichée : `v2026.12.01-r6 · MAIN`.
+- Cache du service worker incrémenté de `les-ages-rouges-v25` à `les-ages-rouges-v26`.
+
+### Vérifications
+- RÉUSSI : un seul bouton `sv_bk`, désormais enfant de la barre réelle `.mnt`.
+- RÉUSSI : bouton placé dans une seconde ligne sous la rangée contenant Options ; plus de positionnement fixe indépendant.
+- RÉUSSI : bouton partage les règles CSS de la barre de menu.
+- RÉUSSI : panneau d'informations unique et masqué au chargement.
+- RÉUSSI : diagnostic, 10 emplacements manuels, autosauvegarde minute et sauvegarde avant boss conservés dans le code.
+- RÉUSSI : cache service worker v26.
+- NON VÉRIFIÉ : rendu réel sur le téléphone et propagation GitHub Pages.
+- Branche de sauvegarde : `backup/main-before-info-menu-stack-and-notice-2026-12-01`.
