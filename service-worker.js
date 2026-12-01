@@ -1,4 +1,4 @@
-const CACHE = "les-ages-rouges-v25";
+const CACHE = "les-ages-rouges-v26";
 const GAME = "./Les-Ages-Rouges-Version-Confluences.html";
 const SHELL = [
   "./",
