@@ -260,3 +260,29 @@ Ce journal temporaire doit être conservé jusqu'à la validation complète des 
 - RÉUSSI : cache service worker v26.
 - NON VÉRIFIÉ : rendu réel sur le téléphone et propagation GitHub Pages.
 - Branche de sauvegarde : `backup/main-before-info-menu-stack-and-notice-2026-12-01`.
+
+
+## Correction réelle du placement Informations du jeu — 2026-12-01 (r7)
+
+### Cause vérifiée
+- Le conteneur `.game-info-menu-row` était un frère de `.mnt`, alors que la règle CSS le ciblait comme enfant de `.mnt`.
+- La barre supérieure réelle est `.mnt`. Son bouton « Options » est ajouté dynamiquement par le script de navigation.
+- Le sélecteur CSS ne pouvait donc pas appliquer la mise en page de seconde ligne à la rangée d'informations.
+
+### Modification sur main
+- Déplacement de l'unique rangée « Informations du jeu » à l'intérieur de la véritable barre `.mnt`.
+- Conservation de l'ajout dynamique du bouton « Options » ; la rangée d'informations vient désormais après les boutons de la première ligne.
+- La barre supérieure passe en disposition flexible sur deux lignes, avec la rangée d'informations alignée à droite et utilisant les mêmes styles de boutons que la barre Options.
+- Conservation de l'ouverture/fermeture du panneau unique, du diagnostic, des cinq sauvegardes automatiques, des dix emplacements manuels, de l'autosauvegarde minute et du point de sauvegarde avant boss.
+- Version affichée portée à `v2026.12.01-r7 · MAIN`.
+- Cache du service worker incrémenté de `les-ages-rouges-v26` à `les-ages-rouges-v27`.
+
+### Contrôles effectués
+- RÉUSSI : un seul bouton `sv_bk` et une seule rangée `.game-info-menu-row`.
+- RÉUSSI : la rangée d'informations est maintenant un enfant direct de la barre réelle `.mnt`.
+- RÉUSSI : le sélecteur CSS cible désormais cette structure et la rangée occupe une ligne entière.
+- RÉUSSI : l'insertion dynamique du bouton « Options » reste présente dans `.mnt`.
+- RÉUSSI : les points d'entrée des sauvegardes et la fonction de diagnostic sont toujours présents dans le fichier.
+- RÉUSSI : le cache du service worker est v27.
+- NON VÉRIFIÉ : rendu réel sur le Redmi, interaction tactile réelle et fin de déploiement GitHub Pages.
+- Branche de sauvegarde avant modification : `backup/main-before-info-menu-fix-2026-12-01`.
