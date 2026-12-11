@@ -10,7 +10,9 @@ Jeu d'action-RPG médiéval-fantastique jouable dans le navigateur (pensé pour 
 ## Contenu
 
 - Deux classes jouables : **Sorcier / Sorcière** (attaque à distance, éléments feu/givre/foudre, confluences) et **Barbare** (corps à corps, saignements).
+- Arbre de compétences du **Barbare** : arsenal d'attaque de 10 compétences (5 de base qui génèrent de la Fureur, 5 principales qui en dépensent), chacune avec 2 passifs et 3 variantes majeures (Renforcement, Transformation, Spécialisation d'archétype fixe Saignement/Physique/Feu) ; catégories Défense et Conjuration conservées.
 - Arbre de compétences du Sorcier : 30 compétences, 6 catégories, 4 voies (`sorcier-competences.js`).
+- Arbre de compétences du Barbare : 14 compétences, 4 catégories, une seule variante majeure équipée à la fois (`barbare-competences.js`, moteur partagé `arbre-competences.js`).
 - Équipement à raretés (commun → mythique) avec affixes et pouvoirs légendaires.
 
 ## Sauvegardes (stockage local)
@@ -36,4 +38,4 @@ Le workflow `.github/workflows/deploy.yml` vérifie la syntaxe JavaScript (scrip
 
 ## Version
 
-Voir `version.js` — actuellement `1.2.8` (branche `main`).
+Voir `version.js` — actuellement `1.2.9` (branche `main`).
