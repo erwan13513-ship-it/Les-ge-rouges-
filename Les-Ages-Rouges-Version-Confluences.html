@@ -289,7 +289,7 @@ setTimeout(function(){window.glHide()},20000);glp(20)})();</script></div>
 <button id="cb" aria-label="Masquer ou afficher le chat"><i class="gi gi-chat"></i></button>
 <div id="ap" hidden><i></i></div><div id="ax" hidden><i class="gi gi-close"></i></div>
 <div id="sp" hidden><div class="card"><div class="top"><b id="spt">Compétences</b><button id="sx" aria-label="Fermer"><i class="gi gi-close"></i></button></div><div id="tr"></div></div></div>
-<script src="./sorcier-competences.js"></script>
+<script src="./version.js"></script><script src="./sorcier-competences.js"></script>
 <script type="text/plain" id="aventuria-main">
 var C3={ready:0,busy:0,on:0,shown:0,K:Math.cos(.63),S:Math.sin(.63),Z:'',G:{},W:0,H:0};
 
@@ -632,7 +632,7 @@ $('ps').onclick=()=>{save();$('ps').innerHTML=saveOk?'Sauvegardé <i class="gi g
 $('pq').onclick=()=>{save();$('pm').hidden=true;cur=-1;sel=-1;$('cf').hidden=true;rm();$('menu').hidden=false};
 setInterval(save,15000);
 setInterval(()=>{if(cur>=0)save();if(typeof window.__AR_SAVE_AUTO__==='function')window.__AR_SAVE_AUTO__()},60000);
-(function(){const BK='aventuria_bk',MK='aventuria_manual_v1',SK='aventuria_boss_v1',BB='aventuria_build',BUILD='2026-11-29-save-manager-v1';
+(function(){const BK='aventuria_bk',MK='aventuria_manual_v1',SK='aventuria_boss_v1',BB='aventuria_build',BUILD=window.AR_VERSION||'dev';
 function clone(x){return JSON.parse(JSON.stringify(x))}
 function valid(a){return Array.isArray(a)?a.filter(s=>s&&Array.isArray(s.chars)):[]}
 function read(key){try{return valid(JSON.parse(localStorage.getItem(key)||'[]'))}catch(e){return[]}}
@@ -702,7 +702,7 @@ async function runSelfTest(){
 window.__AR_DIAGNOSTICS__=window.__AR_DIAGNOSTICS__||{suites:[],register:function(name,run){if(typeof name!=='string'||typeof run!=='function')return false;this.suites.push({name,run});return true},run:runSelfTest};
 function restoredData(snapshot,current){const chars=snapshot&&Array.isArray(snapshot.chars)?snapshot.chars:null;if(!has(chars))return null;const next=Object.assign({},current,{chars:clone(chars).slice(0,6).map(c=>c&&c.name?Object.assign(c,{name:String(c.name).replace(/[<>&"']/g,'').trim().slice(0,12)||'Héros'}):c)});while(next.chars.length<6)next.chars.push(null);if(Object.prototype.hasOwnProperty.call(snapshot,'diff'))next.diff=snapshot.diff;return next}
 function restore(snapshot){if(cur>=0){alert('Retourne au menu principal avant de restaurer.');return}const next=restoredData(snapshot,D);if(!next){alert('Sauvegarde vide ou invalide.');return}snap('Avant restauration',SK,5);D=next;persist();sel=-1;$('cf').hidden=true;rm();paint('Sauvegarde restaurée.')}
-function paint(message){box.innerHTML='';const h=document.createElement('b');h.textContent='Informations du jeu';box.append(h);const info=document.createElement('div');info.style.cssText='margin:8px 0 10px;padding:9px;background:#17100d;border:1px solid #5a3a22;border-radius:6px;line-height:1.55';const version=document.createElement('div');version.textContent='Version du jeu : v2026.12.01-r7 · MAIN';const branch=document.createElement('div');branch.textContent='Version officielle : branche MAIN';branch.style.color='#d9b879';info.append(version,branch);box.append(info);box.append(btn('Lancer le diagnostic complet',runSelfTest));if(message){const m=document.createElement('p');m.textContent=message;m.style.color='#e8c27a';box.append(m)}
+function paint(message){box.innerHTML='';const h=document.createElement('b');h.textContent='Informations du jeu';box.append(h);const info=document.createElement('div');info.style.cssText='margin:8px 0 10px;padding:9px;background:#17100d;border:1px solid #5a3a22;border-radius:6px;line-height:1.55';const version=document.createElement('div');version.textContent='Version du jeu : '+(window.AR_VERSION||'inconnue')+' · MAIN';const branch=document.createElement('div');branch.textContent='Version officielle : branche MAIN';branch.style.color='#d9b879';info.append(version,branch);box.append(info);box.append(btn('Lancer le diagnostic complet',runSelfTest));if(message){const m=document.createElement('p');m.textContent=message;m.style.color='#e8c27a';box.append(m)}
 const a=read(BK);const ah=document.createElement('div');ah.style.cssText='margin-top:8px;font-weight:bold';ah.textContent='Automatiques · '+a.length+'/5';box.append(ah);
 if(!a.length){const p=document.createElement('p');p.textContent='Aucune sauvegarde automatique pour le moment.';box.append(p)}
 a.forEach((s,i)=>box.append(row('Automatique '+(i+1),new Date(s.t).toLocaleString('fr-FR')+' · '+s.chars.filter(c=>c&&c.name).map(c=>c.name).join(', '),btn('Restaurer',()=>restore(s)))));
