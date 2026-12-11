@@ -16,6 +16,14 @@ jobs:
     steps:
       - name: Récupérer le référentiel
         uses: actions/checkout@v4
+      - name: Vérifier la syntaxe JavaScript
+        run: |
+          node --check service-worker.js
+          node --check sorcier-competences.js
+          node --check version.js
+          node --check vendor/three.min.js
+          node -e "const fs=require('fs');const h=fs.readFileSync('Les-Ages-Rouges-Version-Confluences.html','utf8');const m=h.match(/<script type=\"text\\/plain\" id=\"aventuria-main\">\n([\s\S]*?)\n<\\/script>/);if(!m){console.error('Bloc principal introuvable');process.exit(1)}fs.writeFileSync('/tmp/ar-main.js',m[1])"
+          node --check /tmp/ar-main.js
       - name: Configurer GitHub Pages
         uses: actions/configure-pages@v5
       - name: Préparer les fichiers du site
