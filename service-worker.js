@@ -1,10 +1,11 @@
-const CACHE = "les-ages-rouges-v28";
+const CACHE = "les-ages-rouges-v29";
 const GAME = "./Les-Ages-Rouges-Version-Confluences.html";
 const SHELL = [
   "./",
   "./index.html",
   GAME,
   "./sorcier-competences.js",
+  "./vendor/three.min.js",
   "./manifest.webmanifest",
   "./assets/panneau-competence.png",
   "./icons/icon-192.png?v=4",
