@@ -570,11 +570,8 @@ renderInv();
 const K='aventuria_v1';let D={chars:Array(6).fill(null)},cur=-1,sel=-1,menuOpen=true,conf=0,saveOk=true;
 try{const r=JSON.parse(localStorage.getItem(K));if(r&&Array.isArray(r.chars))D=r}catch(e){}
 while(D.chars.length<6)D.chars.push(null);
-let CL=null,dirty=false,lw=0;
-function flush(){if(CL&&dirty){dirty=false;lw=Date.now();CL.set({chars:D.chars,t:D.t||0}).catch(()=>{dirty=true})}}
 function cdf(c){return c.df!=null?c.df:(D.diff!=null?D.diff:1)}
-function persist(){D.t=Date.now();dirty=true;try{localStorage.setItem(K,JSON.stringify(D))}catch(e){saveOk=false;$('wn').hidden=false}if(Date.now()-lw>15000)flush()}
-setInterval(flush,20000);
+function persist(){D.t=Date.now();try{localStorage.setItem(K,JSON.stringify(D))}catch(e){saveOk=false;$('wn').hidden=false}}
 function save(){if(cur<0||!D.chars[cur])return;D.chars[cur]={name:D.chars[cur].name,cls:cls,gd:gnd,sk:SKR,pa:SKP,va:SKV,df:diff,pts:pts,act:act,actC:actC,ad:actD,aj:actJ,ver:2,cq:(typeof CQ!=='undefined'&&CQ&&CQ.u)||0,lvl:p.lvl,xp:p.xp,need:p.need,max:p.max,dmg:p.dmg,gold:p.gold,sto:sto.slice(),eq:eq.slice(),ky:KEYT?1:0,sorcererTree:D.chars[cur].sorcererTree||{path:0,passives:{},variant:{}},t:Date.now()};persist()}
 function ago(t){const m=Math.round((Date.now()-t)/60000);return m<1?'à l\u2019instant':m<60?'il y a '+m+' min':m<1440?'il y a '+Math.round(m/60)+' h':'il y a '+Math.round(m/1440)+' j'}
 function rm(){const s=$('sl');s.innerHTML=D.chars.map((c,i)=>c?'<div class="sc'+(i===sel?' on':'')+'"><div class="av">'+(c.cls==='bar'?'<svg class="ig av2" viewBox="0 0 24 24"><path d="M6 10a6 6 0 0 1 12 0v6H6zM6 10C3 9 3 5 4 3M18 10c3-1 3-5 2-7M9 14h6"/></svg>':'<svg class="ig av2" viewBox="0 0 24 24"><path d="M12 2L8 14M12 2l4 12M3 17q9 5 18 0M8 14q4 2 8 0"/></svg>')+'</div><div class="nf"><b>'+c.name+'</b><small>'+(c.cls==='bar'?'Barbare':(c.gd==='f'?'Sorcière':'Sorcier'))+' niv. '+c.lvl+' · '+['Facile','Normal','Difficile'][cdf(c)]+' · '+c.gold+' or · '+ago(c.t)+'</small></div></div>':'<div class="sc em'+(i===sel?' on':'')+'">+ Nouveau personnage</div>').join('');
@@ -719,7 +716,7 @@ const infoButton=$('sv_bk');infoButton.onclick=()=>{const opening=box.hidden;if(
 try{const old=localStorage.getItem(BB);if(old!==BUILD){snap('Avant mise à jour',SK,5);localStorage.setItem(BB,BUILD)}}catch(e){}
 })();
 
-(async()=>{try{const u=await claude.use('user'),db=await claude.use('db');if(!u||!db)return;const id=await u.id();if(!id)return;CL=db.collection('data/users/'+id).doc('chars');const sn=await CL.get(),r=sn.exists?sn.data():null,loc=D.chars.some(c=>c);if(r&&Array.isArray(r.chars)&&r.chars.some(c=>c)&&(!loc||(r.t||0)>(D.t||0))){if(cur<0){D={chars:JSON.parse(JSON.stringify(r.chars)),t:r.t||0};while(D.chars.length<6)D.chars.push(null);try{localStorage.setItem(K,JSON.stringify(D))}catch(e){}sel=-1;rm()}}else if(loc){dirty=true;flush()}}catch(e){}})();addEventListener('visibilitychange',()=>{if(document.hidden){save();flush()}});addEventListener('pagehide',()=>{save();flush()});
+addEventListener('visibilitychange',()=>{if(document.hidden){save()}});addEventListener('pagehide',()=>{save()});
 
 // === SYSTEME D'EQUIPEMENT AVANCE DES AGES ROUGES ===
 const AR_SLOTS=['Casque','Plastron','Gants','Jambières','Bottes','Amulette','Anneau I','Anneau II','Arme principale','Main secondaire'];

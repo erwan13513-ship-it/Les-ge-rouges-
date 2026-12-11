@@ -286,3 +286,14 @@ Ce journal temporaire doit être conservé jusqu'à la validation complète des 
 - RÉUSSI : le cache du service worker est v27.
 - NON VÉRIFIÉ : rendu réel sur le Redmi, interaction tactile réelle et fin de déploiement GitHub Pages.
 - Branche de sauvegarde avant modification : `backup/main-before-info-menu-fix-2026-12-01`.
+
+## Suppression du mécanisme de synchronisation cloud — 2026-12-11
+
+### Constat
+- Le bloc de synchronisation dépendait de `claude.use('user')` et `claude.use('db')`, une API jamais définie dans le jeu. Il échouait systématiquement en silence (ReferenceError capturé par un catch vide) et aucune donnée n'a jamais été synchronisée.
+
+### Corrections publiées
+- Suppression du bloc de synchronisation cloud inopérant.
+- Suppression de l'échafaudage devenu mort : variables `CL`, `dirty`, `lw`, fonction `flush()` et intervalle de synchronisation de 20 secondes.
+- Les sauvegardes sur `visibilitychange` et `pagehide` sont conservées (stockage local uniquement).
+- La sauvegarde locale reste inchangée : clé `aventuria_v1`, gestionnaire automatique/manuel/avant boss inchangé.
