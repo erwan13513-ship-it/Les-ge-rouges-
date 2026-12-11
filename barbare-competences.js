@@ -141,43 +141,69 @@ const DEF={
     [{id:'bc8n10',nom:'Perc\u00e9e',d:'\u221215 % de co\u00fbt',effets:{cost:.15}},{id:'bc8n11',nom:'Charge brutale',d:'+15 % de d\u00e9g\u00e2ts',effets:{dmg:.15}}]
    ]
   },
-  bd1:{
-   id:'bd1',nom:'Cri de guerre',cluster:'defense',niveau:3,
-   desc:'R\u00e9duit les d\u00e9g\u00e2ts des ennemis et ceux que tu subis.',
+  bd4:{
+   id:'bd4',nom:'Peau de fer',cluster:'defense',niveau:3,
+   desc:'Protection personnelle temporaire : les d\u00e9g\u00e2ts subis sont fortement r\u00e9duits pendant 6 s.',
    majeurs:[
-    {id:'bd1m0',nom:'Voix des anc\u00eatres',d:'+30 % de dur\u00e9e',effets:{dur:.3}},
-    {id:'bd1m1',nom:'Cri bref',d:'\u221215 % de recharge',effets:{cd:.15}},
-    {id:'bd1m2',nom:'Rugissement',d:'+15 col\u00e8re',effets:{res:15}}
+    {id:'bd4m0',nom:'Protection renforc\u00e9e',d:'Renforcement : r\u00e9duction des d\u00e9g\u00e2ts accrue',effets:{iron:.06}},
+    {id:'bd4m1',nom:'Armure r\u00e9active',d:'Transformation : absorbe les d\u00e9g\u00e2ts puis les restitue en onde de choc',effets:{}},
+    {id:'bd4m2',nom:'Armure ardente',d:'Sp\u00e9cialisation Feu : br\u00fble les ennemis au contact',effets:{}}
    ],
    mineures:[
-    [{id:'bd1n00',nom:'Cri prolong\u00e9',d:'+40 % de dur\u00e9e',effets:{dur:.4}},{id:'bd1n01',nom:'Cri rapide',d:'\u221225 % de recharge',effets:{cd:.25}}],
-    [{id:'bd1n10',nom:'Cri vivifiant',d:'Soigne 15 % des PV max',effets:{heal:.15}},{id:'bd1n11',nom:'Cri enivrant',d:'+20 col\u00e8re',effets:{res:20}}]
+    [{id:'bd4n00',nom:'Armure renforc\u00e9e',d:'R\u00e9duction de d\u00e9g\u00e2ts renforc\u00e9e',effets:{iron:.08}},{id:'bd4n01',nom:'Cuirasse soud\u00e9e',d:'+20 % de dur\u00e9e',effets:{dur:.2}}],
+    [{id:'bd4n10',nom:'R\u00e9sistance prolong\u00e9e',d:'+35 % de dur\u00e9e',effets:{dur:.35}},{id:'bd4n11',nom:'Peau aguerrie',d:'\u221220 % de recharge',effets:{cd:.2}}]
    ]
   },
-  bd2:{
-   id:'bd2',nom:'Peau de fer',cluster:'defense',niveau:6,
-   desc:'Durcit ta peau : les d\u00e9g\u00e2ts subis sont r\u00e9duits fortement pendant 6 s.',
+  bd5:{
+   id:'bd5',nom:'Cri de ralliement',cluster:'defense',niveau:5,
+   desc:'R\u00e9duit les d\u00e9g\u00e2ts re\u00e7us par le Barbare et ses alli\u00e9s proches.',
    majeurs:[
-    {id:'bd2m0',nom:'Cuirasse',d:'R\u00e9duction de d\u00e9g\u00e2ts renforc\u00e9e',effets:{iron:.05}},
-    {id:'bd2m1',nom:'Carapace durable',d:'+25 % de dur\u00e9e',effets:{dur:.25}},
-    {id:'bd2m2',nom:'Peau \u00e9conome',d:'\u221215 % de co\u00fbt',effets:{cost:.15}}
+    {id:'bd5m0',nom:'Cri protecteur',d:'Renforcement : protection collective accrue',effets:{dur:.2,iron:.03}},
+    {id:'bd5m1',nom:'Cri de rempart',d:'Transformation : repousse les ennemis et cr\u00e9e une zone protectrice',effets:{}},
+    {id:'bd5m2',nom:'Cri sanguinaire',d:'Sp\u00e9cialisation Saignement : affaiblit les ennemis et renforce la r\u00e9sistance',effets:{}}
    ],
    mineures:[
-    [{id:'bd2n00',nom:'Fer \u00e9pais',d:'R\u00e9duction de d\u00e9g\u00e2ts renforc\u00e9e',effets:{iron:.1}},{id:'bd2n01',nom:'Peau durable',d:'+40 % de dur\u00e9e',effets:{dur:.4}}],
-    [{id:'bd2n10',nom:'Recharge rapide',d:'\u221225 % de recharge',effets:{cd:.25}},{id:'bd2n11',nom:'Col\u00e8re ma\u00eetris\u00e9e',d:'\u221225 % de co\u00fbt',effets:{cost:.25}}]
+    [{id:'bd5n00',nom:'D\u00e9termination',d:'R\u00e9duction de d\u00e9g\u00e2ts renforc\u00e9e',effets:{iron:.05}},{id:'bd5n01',nom:'Pr\u00e9sence rassurante',d:'Soigne 5 % des PV max',effets:{heal:.05}}],
+    [{id:'bd5n10',nom:'Courage partag\u00e9',d:'+25 % de dur\u00e9e',effets:{dur:.25}},{id:'bd5n11',nom:'\u00c9cho portant',d:'\u221220 % de recharge',effets:{cd:.2}}]
    ]
   },
-  bd3:{
-   id:'bd3',nom:'Second souffle',cluster:'defense',niveau:9,
-   desc:'R\u00e9cup\u00e8re instantan\u00e9ment 30 % de tes PV maximum.',
+  bd6:{
+   id:'bd6',nom:'Repr\u00e9sailles',cluster:'defense',niveau:7,
+   desc:'Renvoie une partie des d\u00e9g\u00e2ts re\u00e7us aux ennemis proches.',
    majeurs:[
-    {id:'bd3m0',nom:'Poumon d\u2019acier',d:'+5 % de PV soign\u00e9s',effets:{heal:.05}},
-    {id:'bd3m1',nom:'Souffle bref',d:'\u221215 % de recharge',effets:{cd:.15}},
-    {id:'bd3m2',nom:'Sang neuf',d:'+15 col\u00e8re',effets:{res:15}}
+    {id:'bd6m0',nom:'Retour d\u00e9vastateur',d:'Renforcement : d\u00e9g\u00e2ts renvoy\u00e9s augment\u00e9s',effets:{iron:.05}},
+    {id:'bd6m1',nom:'Explosion vengeresse',d:'Transformation : restitue les d\u00e9g\u00e2ts absorb\u00e9s dans une explosion finale',effets:{}},
+    {id:'bd6m2',nom:'Contre-frappe',d:'Sp\u00e9cialisation Physique : contrecoups physiques \u00e9tourdissants',effets:{}}
    ],
    mineures:[
-    [{id:'bd3n00',nom:'Souffle profond',d:'+10 % de PV soign\u00e9s',effets:{heal:.1}},{id:'bd3n01',nom:'Recharge rapide',d:'\u221225 % de recharge',effets:{cd:.25}}],
-    [{id:'bd3n10',nom:'Rage purg\u00e9e',d:'+20 col\u00e8re',effets:{res:20}},{id:'bd3n11',nom:'Vigueur',d:'+15 % de dur\u00e9e des effets',effets:{dur:.15}}]
+    [{id:'bd6n00',nom:'Retour violent',d:'R\u00e9duction de d\u00e9g\u00e2ts renforc\u00e9e',effets:{iron:.05}},{id:'bd6n01',nom:'Carapace rancuni\u00e8re',d:'R\u00e9duction de d\u00e9g\u00e2ts renforc\u00e9e',effets:{iron:.08}}],
+    [{id:'bd6n10',nom:'Vengeance accumul\u00e9e',d:'+30 % de dur\u00e9e',effets:{dur:.3}},{id:'bd6n11',nom:'Fureur contenue',d:'\u221215 % de recharge',effets:{cd:.15}}]
+   ]
+  },
+  bd7:{
+   id:'bd7',nom:'Charge d\u00e9fensive',cluster:'defense',niveau:9,
+   desc:'Charge directionnelle qui repousse les ennemis et prot\u00e8ge le Barbare.',
+   majeurs:[
+    {id:'bd7m0',nom:'Charge renforc\u00e9e',d:'Renforcement : vitesse, distance et r\u00e9sistance augment\u00e9es',effets:{iron:.05,cd:.1}},
+    {id:'bd7m1',nom:'Charge d\u2019attraction',d:'Transformation : attire les ennemis puis les projette',effets:{}},
+    {id:'bd7m2',nom:'Charge incendiaire',d:'Sp\u00e9cialisation Feu : laisse une tra\u00een\u00e9e enflamm\u00e9e',effets:{}}
+   ],
+   mineures:[
+    [{id:'bd7n00',nom:'Charge r\u00e9sistante',d:'R\u00e9duction de d\u00e9g\u00e2ts renforc\u00e9e',effets:{iron:.05}},{id:'bd7n01',nom:'\u00c9lan protecteur',d:'+20 % de dur\u00e9e',effets:{dur:.2}}],
+    [{id:'bd7n10',nom:'Perc\u00e9e',d:'\u221215 % de recharge',effets:{cd:.15}},{id:'bd7n11',nom:'\u00c9paule d\u2019acier',d:'R\u00e9duction de d\u00e9g\u00e2ts renforc\u00e9e',effets:{iron:.08}}]
+   ]
+  },
+  bd8:{
+   id:'bd8',nom:'Second souffle',cluster:'defense',niveau:11,
+   desc:'R\u00e9cup\u00e9ration progressive de vie pendant 6 s.',
+   majeurs:[
+    {id:'bd8m0',nom:'R\u00e9g\u00e9n\u00e9ration profonde',d:'Renforcement : soins augment\u00e9s',effets:{heal:.05}},
+    {id:'bd8m1',nom:'Bouclier vital',d:'Transformation : convertit une partie des soins en bouclier temporaire',effets:{}},
+    {id:'bd8m2',nom:'Vitalit\u00e9 sanguinaire',d:'Sp\u00e9cialisation Saignement : convertit une partie des d\u00e9g\u00e2ts inflig\u00e9s en r\u00e9cup\u00e9ration de vie',effets:{}}
+   ],
+   mineures:[
+    [{id:'bd8n00',nom:'R\u00e9cup\u00e9ration profonde',d:'+8 % de PV soign\u00e9s',effets:{heal:.08}},{id:'bd8n01',nom:'Souffle continu',d:'+4 % de PV soign\u00e9s',effets:{heal:.04}}],
+    [{id:'bd8n10',nom:'Instinct de survie',d:'+25 % de dur\u00e9e',effets:{dur:.25}},{id:'bd8n11',nom:'Recharge du c\u0153ur',d:'\u221220 % de recharge',effets:{cd:.2}}]
    ]
   },
   bj1:{
