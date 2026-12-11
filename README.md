@@ -1,3 +1,39 @@
 # Les Âges Rouges
 
-Application web du jeu Les Âges Rouges.
+Jeu d'action-RPG médiéval-fantastique jouable dans le navigateur (pensé pour le mobile), installable en application (PWA).
+
+## Jouer
+
+- **En ligne** : https://erwan13513-ship-it.github.io/Les-ge-rouges-/ — page d'accueil `index.html`, bouton « LANCER LE JEU ».
+- **Hors ligne** : dès la première visite, le service worker met le jeu en cache ; le mode 3D utilise la copie locale de three.js (`vendor/three.min.js`).
+
+## Contenu
+
+- Deux classes jouables : **Sorcier / Sorcière** (attaque à distance, éléments feu/givre/foudre, confluences) et **Barbare** (corps à corps, saignements).
+- Arbre de compétences du Sorcier : 30 compétences, 6 catégories, 4 voies (`sorcier-competences.js`).
+- Équipement à raretés (commun → mythique) avec affixes et pouvoirs légendaires.
+
+## Sauvegardes (stockage local)
+
+- État du personnage enregistré toutes les 15 s, capture automatique toutes les minutes (`aventuria_bk`, rotation de 5).
+- 10 emplacements manuels (`aventuria_manual_v1`), 5 captures de sécurité avant boss (`aventuria_boss_v1`).
+- Export/import par code ou fichier ; snapshot de sécurité créé avant toute restauration.
+- Diagnostic complet intégré : menu « Informations du jeu » → « Lancer le diagnostic complet ».
+
+## Structure
+
+- `index.html` — page d'accueil et enregistrement du service worker.
+- `Les-Ages-Rouges-Version-Confluences.html` — le jeu (styles, script principal, données graphiques embarquées).
+- `version.js` — numéro de version unique (nom du cache du service worker, menu « Informations du jeu », déclencheur de snapshot « Avant mise à jour »).
+- `service-worker.js`, `manifest.webmanifest`, `icons/` — coquille PWA.
+- `vendor/three.min.js` — three.js r128 auto-hébergé (mode 3D).
+- `assets/` — illustrations de l'arbre de compétences.
+- `MIGRATION-SORCIER-2026-11-30.md` — journal des migrations et audits.
+
+## Déploiement
+
+Le workflow `.github/workflows/deploy.yml` vérifie la syntaxe JavaScript (script principal, service worker, modules, three.js) puis publie sur GitHub Pages à chaque push sur `main`.
+
+## Version
+
+Voir `version.js` — actuellement `v2026.12.11-r1` (branche `main`).
