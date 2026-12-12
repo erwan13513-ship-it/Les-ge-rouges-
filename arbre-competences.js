@@ -4,18 +4,22 @@ const CFG_DEFAUT={rangMax:5,rangMajeur:2,rangMineure:5,majeursParCompetence:3,pa
 const reg={};
 function cfg(def){return Object.assign({},CFG_DEFAUT,(def&&def.config)||{})}
 function clusters(def){return ((def&&def.clusters)||[]).slice()}
+function horsCategories(def){return ((def&&def.horsCategories)||{})}
+function toutes(def){return Object.assign({},(def&&def.competences)||{},horsCategories(def))}
+function paireUneOption(cd){return !!cd.mineures&&cd.mineures.length>0&&cd.mineures.every(function(p){return Array.isArray(p)&&p.length===1})}
 function clefsOk(effets,clefs){for(const k in effets||{})if(clefs.indexOf(k)<0)return false;return true}
 window.ArbreCompetences={
  config:cfg,
  clusters:clusters,
  competences:function(def){const out=[],o=(def&&def.competences)||{};for(const id in o)out.push(o[id]);return out},
- competence:function(def,id){return ((def&&def.competences)||{})[id]||null},
+ competence:function(def,id){return ((def&&def.competences)||{})[id]||horsCategories(def)[id]||null},
+ horsCategorie:horsCategories,
  cluster:function(def,cid){return clusters(def).find(function(c){return c.id===cid})||null},
  nouveauState:function(){return{rangs:{},majeur:{},mineur:{}}},
  normaliserState:function(def,st){
   const c=cfg(def),s=this.nouveauState();
   if(!st||typeof st!=='object')return s;
-  const o=(def&&def.competences)||{};
+  const o=toutes(def);
   for(const id in o){
    const r=Math.max(0,Math.min(c.rangMax,(st.rangs&&st.rangs[id]|0)||0));
    if(r)s.rangs[id]=r;
@@ -23,14 +27,14 @@ window.ArbreCompetences={
   for(const id in s.rangs){
    const cd=o[id];
    if(s.rangs[id]>=c.rangMajeur){const m=(st.majeur||{})[id];if(m!=null&&cd.majeurs[m])s.majeur[id]=m}
-   if(s.rangs[id]>=c.rangMineure){const mn=(st.mineur||{})[id];if(Array.isArray(mn)&&mn.length>=c.pairesMineures){const out=[];let any=false;for(let p=0;p<c.pairesMineures;p++){const v=mn[p];const ok=v!=null&&v>=0&&v<c.optionsParPaire&&cd.mineures[p]&&cd.mineures[p][v];out.push(ok?v:null);if(ok)any=true}if(any)s.mineur[id]=out}}
+   if(s.rangs[id]>=c.rangMineure&&cd.mineures){const np=Math.min(c.pairesMineures,cd.mineures.length);const mn=(st.mineur||{})[id];if(mn==null||Array.isArray(mn)){const out=[];let any=false;for(let p=0;p<np;p++){const pair=cd.mineures[p]||[];let v=Array.isArray(mn)?mn[p]:null;const ok=v!=null&&v>=0&&v<pair.length&&pair[v];if(ok)v=v;else if(pair.length===1&&paireUneOption(cd)){v=0;any=true}else{v=null}out.push(v);if(v!=null)any=true}if(any)s.mineur[id]=out}}
   }
   return s;
  },
  rang:function(def,st,id){return (st&&st.rangs&&st.rangs[id])||0},
  rangMax:function(def){return cfg(def).rangMax},
  pointsDans:function(def,st,cat){let n=0;const o=(def&&def.competences)||{};for(const id in o)if(o[id].cluster===cat)n+=this.rang(def,st,id);return n},
- pointsTotaux:function(def,st){let n=0;const o=(def&&def.competences)||{};for(const id in o)n+=this.rang(def,st,id);return n},
+ pointsTotaux:function(def,st){let n=0;const o=toutes(def);for(const id in o)n+=this.rang(def,st,id);return n},
  statutCluster:function(def,st,ctx,cl){
   if(!cl)return'indisponible';
   const lv=(ctx&&ctx.niveau)||1;
@@ -61,6 +65,7 @@ window.ArbreCompetences={
   const c=cfg(def),r=this.rang(def,st,cd.id);
   if(r>=c.rangMax)return 0;
   st.rangs[cd.id]=r+1;
+  if(r+1>=c.rangMineure&&paireUneOption(cd))st.mineur[cd.id]=cd.mineures.map(function(){return 0});
   return 1;
  },
  oublier:function(def,st,ctx,cd){
@@ -95,7 +100,7 @@ window.ArbreCompetences={
  effets:function(def,st){
   const c=cfg(def),out={};
   if(!st)return out;
-  const o=(def&&def.competences)||{};
+  const o=toutes(def);
   for(const id in o){
    const cd=o[id],r=this.rang(def,st,id);
    if(!r)continue;
@@ -152,6 +157,12 @@ window.ArbreCompetences={
      if(!clefsOk(m.effets,cl.clefs))errs.push(id+': mineure '+p+'/'+i+' clefs invalides');
     });
    });
+  }
+  const ho=horsCategories(def);
+  for(const id in ho){
+   const cd=ho[id];
+   if(!cd.nom||!cd.desc)errs.push(id+': hors-cat\u00e9gorie incompl\u00e8te');
+   if(!Array.isArray(cd.majeurs)||!Array.isArray(cd.mineures))errs.push(id+': hors-cat\u00e9gorie sans structure');
   }
   return errs;
  },
