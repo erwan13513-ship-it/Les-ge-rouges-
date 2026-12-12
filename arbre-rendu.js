@@ -20,6 +20,50 @@ window.ArbreRendu={
   const sel=opts.selection&&M.competence(def,opts.selection)?opts.selection:null;
   const pts=opts.points?opts.points():null;
   const disp=pts?Math.max(0,pts.max-pts.depenses):null;
+  let detailH='';
+  if(sel){
+   const cd=M.competence(def,sel);
+   const r=M.rang(def,st,cd.id);
+   const verr=M.raisonVerrou(def,st,ctx,cd);
+   const eq=opts.equipInfo?opts.equipInfo(cd.id):null;
+   detailH+='<div class="arb-detail" id="arbDetail">';
+   detailH+='<div class="arb-dhead"><h4>'+esc(cd.nom)+' <span class="arb-rk2">'+r+'/'+c.rangMax+'</span></h4>'+(eq?'<span class="arb-badge">'+(eq.actif?'équipée · ':'')+esc(eq.label)+'</span>':'')+'</div>';
+   detailH+='<p class="arb-dd">'+esc(cd.desc||'')+'</p>';
+   const mjOk=M.peutChoisirMajeur(def,st,cd);
+   detailH+='<div class="arb-dsec"><b>Variantes majeures <span class="arb-badge">rang 5 requis · une seule équipée</span></b><div class="arb-optrow">';
+   (cd.majeurs||[]).forEach(function(o,i){
+    const act=st.majeur&&st.majeur[cd.id]===i;
+    const ty=o.type?o.type+(o.archetype?' '+o.archetype:''):null;
+    detailH+='<button type="button" class="arb-opt maj'+(act?' on':'')+(mjOk?'':' off')+'" data-id="'+esc(cd.id)+'" data-i="'+i+'" title="'+esc((ty?'['+ty+'] ':'')+o.d)+'">'+esc((ty?ty+' : ':'')+o.nom)+'</button>';
+   });
+   detailH+='</div>';
+   const mj=st.majeur&&st.majeur[cd.id];
+   if(mj!=null&&cd.majeurs&&cd.majeurs[mj])detailH+='<p class="arb-de">✔ '+esc(cd.majeurs[mj].nom)+' — '+esc(cd.majeurs[mj].d)+'</p>';
+   detailH+='</div>';
+   const mnOk=M.peutChoisirMineure(def,st,cd);
+   detailH+='<div class="arb-dsec"><b>Améliorations passives <span class="arb-badge">activées au rang '+c.rangMineure+'</span></b>';
+   (cd.mineures||[]).forEach(function(pair,p2){
+    detailH+='<div class="arb-optrow">';
+    pair.forEach(function(o,i){
+     const cur=(st.mineur&&st.mineur[cd.id]||[])[p2];
+     const act=cur===i;
+     detailH+='<button type="button" class="arb-opt min'+(act?' on':'')+(mnOk?'':' off')+'" data-id="'+esc(cd.id)+'" data-p="'+p2+'" data-i="'+i+'" title="'+esc(o.d)+'">'+esc(o.nom)+'</button>';
+    });
+    detailH+='</div>';
+   });
+   const mn=(st.mineur&&st.mineur[cd.id])||[];
+   (cd.mineures||[]).forEach(function(pair,p2){
+    if(mn[p2]!=null&&pair[mn[p2]])detailH+='<p class="arb-de">✔ '+esc(pair[mn[p2]].nom)+' — '+esc(pair[mn[p2]].d)+'</p>';
+   });
+   detailH+='</div>';
+   detailH+='<div class="arb-dbtns">';
+   const bloq=!!verr||r>=c.rangMax||(disp!=null&&disp<1);
+   detailH+='<button type="button" id="arbApp"'+(bloq?' disabled':'')+'>'+(r>0?'Améliorer':'Apprendre')+' · 1 pt</button>';
+   detailH+='<button type="button" id="arbOub"'+(r<1?' disabled':'')+'>Oublier</button>';
+   if(eq)detailH+='<button type="button" id="arbEq"'+(eq.actif||r<1?' disabled':'')+'>Équiper en '+esc(eq.label)+'</button>';
+   detailH+='</div>';
+   detailH+='</div>';
+  }
   let h='<div class="arb-bar"><span class="arb-pts">Points disponibles : <b>'+(disp==null?'—':disp)+'</b></span><button type="button" id="arbReset" class="arb-rst">Réinitialiser</button></div>';
   h+='<div class="arb-shell">';
   plan.forEach(function(sec){
@@ -37,50 +81,9 @@ window.ArbreRendu={
     h+='</div>';
    });
    h+='</div></section>';
+   if(sel&&sec.competences.some(function(x){return x.id===sel}))h+=detailH;
   });
   h+='</div>';
-  if(sel){
-   const cd=M.competence(def,sel);
-   const r=M.rang(def,st,cd.id);
-   const verr=M.raisonVerrou(def,st,ctx,cd);
-   const eq=opts.equipInfo?opts.equipInfo(cd.id):null;
-   h+='<div class="arb-detail" id="arbDetail">';
-   h+='<div class="arb-dhead"><h4>'+esc(cd.nom)+' <span class="arb-rk2">'+r+'/'+c.rangMax+'</span></h4>'+(eq?'<span class="arb-badge">'+(eq.actif?'équipée · ':'')+esc(eq.label)+'</span>':'')+'</div>';
-   h+='<p class="arb-dd">'+esc(cd.desc||'')+'</p>';
-   const mjOk=M.peutChoisirMajeur(def,st,cd);
-   h+='<div class="arb-dsec"><b>Variantes majeures <span class="arb-badge">rang 5 requis · une seule équipée</span></b><div class="arb-optrow">';
-   (cd.majeurs||[]).forEach(function(o,i){
-    const act=st.majeur&&st.majeur[cd.id]===i;
-    const ty=o.type?o.type+(o.archetype?' '+o.archetype:''):null;
-    h+='<button type="button" class="arb-opt maj'+(act?' on':'')+(mjOk?'':' off')+'" data-id="'+esc(cd.id)+'" data-i="'+i+'" title="'+esc((ty?'['+ty+'] ':'')+o.d)+'">'+esc((ty?ty+' : ':'')+o.nom)+'</button>';
-   });
-   h+='</div>';
-   const mj=st.majeur&&st.majeur[cd.id];
-   if(mj!=null&&cd.majeurs&&cd.majeurs[mj])h+='<p class="arb-de">✔ '+esc(cd.majeurs[mj].nom)+' — '+esc(cd.majeurs[mj].d)+'</p>';
-   h+='</div>';
-   const mnOk=M.peutChoisirMineure(def,st,cd);
-   h+='<div class="arb-dsec"><b>Améliorations passives <span class="arb-badge">activées au rang '+c.rangMajeur+'</span></b>';
-   (cd.mineures||[]).forEach(function(pair,p2){
-    h+='<div class="arb-optrow">';
-    pair.forEach(function(o,i){
-     const cur=(st.mineur&&st.mineur[cd.id]||[])[p2];
-     const act=cur===i;
-     h+='<button type="button" class="arb-opt min'+(act?' on':'')+(mnOk?'':' off')+'" data-id="'+esc(cd.id)+'" data-p="'+p2+'" data-i="'+i+'" title="'+esc(o.d)+'">'+esc(o.nom)+'</button>';
-    });
-    h+='</div>';
-   });
-   const mn=(st.mineur&&st.mineur[cd.id])||[];
-   (cd.mineures||[]).forEach(function(pair,p2){
-    if(mn[p2]!=null&&pair[mn[p2]])h+='<p class="arb-de">✔ '+esc(pair[mn[p2]].nom)+' — '+esc(pair[mn[p2]].d)+'</p>';
-   });
-   h+='</div>';
-   h+='<div class="arb-dbtns">';
-   const bloq=!!verr||r>=c.rangMax||(disp!=null&&disp<1);
-   h+='<button type="button" id="arbApp"'+(bloq?' disabled':'')+'>'+(r>0?'Améliorer':'Apprendre')+' · 1 pt</button>';
-   h+='<button type="button" id="arbOub"'+(r<1?' disabled':'')+'>Oublier</button>';
-   if(eq)h+='<button type="button" id="arbEq"'+(eq.actif||r<1?' disabled':'')+'>Équiper en '+esc(eq.label)+'</button>';
-   h+='</div>';
-  }
   host.innerHTML=h;
   host.onclick=function(ev){
    let el=ev.target;
