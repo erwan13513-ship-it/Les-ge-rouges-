@@ -10,6 +10,7 @@ const DEF={
   {id:'defense',nom:'D\u00e9fense',niveau:3,gate:{pointsTotaux:2},clefs:['dur','cd','heal','res','iron','cost'],desc:'Protection, contr\u00f4le et survie.'},
   {id:'maitrise',nom:'Ma\u00eetrise',niveau:5,gate:{pointsTotaux:3},clefs:['dmg','area','dur','cost','cd','fur'],desc:'Comp\u00e9tences physiques spectaculaires : bonds, crochets, perc\u00e9es et projections. Co\u00fbtent de la Fureur.'},
   {id:'execution',nom:'Ex\u00e9cution',niveau:6,gate:{pointsTotaux:4},clefs:['dmg','area','dur','cd'],desc:'Comp\u00e9tences d\u2019ex\u00e9cution : peu de d\u00e9g\u00e2ts ordinaires, mais abattent directement les ennemis sous un seuil de vie (15 % normaux, 10 % \u00e9lites, 5 % boss). Co\u00fbt nul, recharge tr\u00e8s courte.'},
+  {id:'ultime',nom:'Ultime',niveau:8,gate:{pointsTotaux:5},clefs:['dmg','area','dur','cd'],desc:'Capacit\u00e9s exceptionnelles \u00e0 recharge importante : transformations, armeries et s\u00e9ismes d\u00e9vastateurs.'},
   {id:'conjuration',nom:'Conjuration',niveau:4,gate:{pointsTotaux:4},clefs:['dmg','dur','cost','cd'],desc:'Invoque des entit\u00e9s de guerre.'}
  ],
  competences:{
@@ -336,6 +337,71 @@ const DEF={
    mineures:[
     [{id:'be5n00',nom:'Salve \u00e9largie',d:'+25 % de zone',effets:{area:.25}},{id:'be5n01',nom:'Fer lourd',d:'+15 % de d\u00e9g\u00e2ts',effets:{dmg:.15}}],
     [{id:'be5n10',nom:'Chute perforante',d:'+15 % de d\u00e9g\u00e2ts',effets:{dmg:.15}},{id:'be5n11',nom:'Tambour de guerre',d:'\u221220 % de recharge',effets:{cd:.2}}]
+   ]
+  },
+  bu1:{
+   id:'bu1',nom:'Avatar de guerre',cluster:'ultime',niveau:26,
+   desc:'Transformation temporaire : d\u00e9g\u00e2ts physiques, r\u00e9sistance et attaques de base augment\u00e9s ; intimidation des ennemis proches.',
+   majeurs:[
+    {id:'bu1m0',nom:'Avatar supr\u00eame',d:'Renforcement : puissance et r\u00e9sistance augment\u00e9es (+35 % de d\u00e9g\u00e2ts, +15 % de r\u00e9duction, dur\u00e9e +25 %)',effets:{dmg:.25,dur:.25}},
+    {id:'bu1m1',nom:'G\u00e9ant de guerre',d:'Transformation : le Barbare grandit \u00e9norm\u00e9ment et ses ondulations frappent de vastes zones',effets:{}},
+    {id:'bu1m2',nom:'Incarnation destructrice',d:'Sp\u00e9cialisation Physique : impacts suppl\u00e9mentaires qui fracassent les d\u00e9fenses',effets:{dmg:.15}}
+   ],
+   mineures:[
+    [{id:'bu1n00',nom:'Puissance incarn\u00e9e',d:'+20 % de d\u00e9g\u00e2ts',effets:{dmg:.2}},{id:'bu1n01',nom:'Fureur de combat',d:'+15 % de zone',effets:{area:.15}}],
+    [{id:'bu1n10',nom:'Invuln\u00e9rabilit\u00e9 guerri\u00e8re',d:'+30 % de dur\u00e9e',effets:{dur:.3}},{id:'bu1n11',nom:'Cri de bataille',d:'\u221220 % de recharge',effets:{cd:.2}}]
+   ]
+  },
+  bu2:{
+   id:'bu2',nom:'Arsenal apocalyptique',cluster:'ultime',niveau:28,
+   desc:'Invoque des armes flottantes qui attaquent automatiquement pendant que le Barbare combat.',
+   majeurs:[
+    {id:'bu2m0',nom:'Arsenal l\u00e9gendaire',d:'Renforcement : nombre et puissance augment\u00e9s (double arsenal, +40 % de d\u00e9g\u00e2ts)',effets:{dmg:.2,area:.2}},
+    {id:'bu2m1',nom:'Temp\u00eate d\u2019acier',d:'Transformation : les armes bombardent continuellement une grande zone cibl\u00e9e',effets:{}},
+    {id:'bu2m2',nom:'Arsenal sanguinaire',d:'Sp\u00e9cialisation Saignement : armes de sang infligeant des blessures persistantes',effets:{dmg:.1}}
+   ],
+   mineures:[
+    [{id:'bu2n00',nom:'Arsenal \u00e9tendu',d:'+25 % de zone',effets:{area:.25}},{id:'bu2n01',nom:'Fl\u00e9au d\u2019armes',d:'+15 % de d\u00e9g\u00e2ts',effets:{dmg:.15}}],
+    [{id:'bu2n10',nom:'Armes destructrices',d:'+15 % de d\u00e9g\u00e2ts',effets:{dmg:.15}},{id:'bu2n11',nom:'Armurerie vivante',d:'+30 % de dur\u00e9e',effets:{dur:.3}}]
+   ]
+  },
+  bu3:{
+   id:'bu3',nom:'S\u00e9isme primordial',cluster:'ultime',niveau:30,
+   desc:'D\u00e9clenche un s\u00e9isme gigantesque, des fissures et des explosions successives.',
+   majeurs:[
+    {id:'bu3m0',nom:'Cataclysme primordial',d:'Renforcement : puissance et \u00e9tendue augment\u00e9es (rayon +17 %, 6 fissures, 5 explosions)',effets:{dmg:.2,area:.25}},
+    {id:'bu3m1',nom:'\u00c9ruption terrestre',d:'Transformation : colonnes de roche jaillissant sous les ennemis',effets:{}},
+    {id:'bu3m2',nom:'Fournaise terrestre',d:'Sp\u00e9cialisation Feu : fissures br\u00fblantes et explosions de feu',effets:{dmg:.15}}
+   ],
+   mineures:[
+    [{id:'bu3n00',nom:'Faille gigantesque',d:'+25 % de zone',effets:{area:.25}},{id:'bu3n01',nom:'Ondes convergentes',d:'+15 % de d\u00e9g\u00e2ts',effets:{dmg:.15}}],
+    [{id:'bu3n10',nom:'S\u00e9isme persistant',d:'+30 % de dur\u00e9e',effets:{dur:.3}},{id:'bu3n11',nom:'Sol meurtri',d:'\u221220 % de recharge',effets:{cd:.2}}]
+   ]
+  },
+  bu4:{
+   id:'bu4',nom:'Carnage absolu',cluster:'ultime',niveau:32,
+   desc:'Fr\u00e9n\u00e9sie temporaire : attaques plus rapides, d\u00e9g\u00e2ts croissants, \u00e9liminations prolongeant l\u2019effet.',
+   majeurs:[
+    {id:'bu4m0',nom:'Fr\u00e9n\u00e9sie absolue',d:'Renforcement : d\u00e9g\u00e2ts et vitesse d\u2019attaque augment\u00e9s (mont\u00e9e \u00e0 +90 %, dur\u00e9e +25 %)',effets:{dmg:.25}},
+    {id:'bu4m1',nom:'Berserker d\u00e9cha\u00een\u00e9',d:'Transformation : combat aux poings et aux griffes avec encha\u00eenements rapides',effets:{}},
+    {id:'bu4m2',nom:'Bain de sang',d:'Sp\u00e9cialisation Saignement : blessures persistantes et saignements renforc\u00e9s',effets:{dmg:.15}}
+   ],
+   mineures:[
+    [{id:'bu4n00',nom:'Fr\u00e9n\u00e9sie grandissante',d:'+15 % de d\u00e9g\u00e2ts',effets:{dmg:.15}},{id:'bu4n01',nom:'\u00c9lan meurtrier',d:'+15 % de zone',effets:{area:.15}}],
+    [{id:'bu4n10',nom:'Carnage prolong\u00e9',d:'+30 % de dur\u00e9e',effets:{dur:.3}},{id:'bu4n11',nom:'Sang vif',d:'\u221220 % de recharge',effets:{cd:.2}}]
+   ]
+  },
+  bu5:{
+   id:'bu5',nom:'Roi des batailles',cluster:'ultime',niveau:34,
+   desc:'Invoque des guerriers spectraux qui attaquent et prot\u00e8gent le Barbare avant de dispara\u00eetre.',
+   majeurs:[
+    {id:'bu5m0',nom:'Roi immortel',d:'Renforcement : nombre et puissance des guerriers augment\u00e9s (5 guerriers, +25 % de d\u00e9g\u00e2ts)',effets:{dmg:.2,area:.2}},
+    {id:'bu5m1',nom:'Champion ancestral',d:'Transformation : fusionne avec un guerrier ancestral au lieu d\u2019invoquer une arm\u00e9e',effets:{}},
+    {id:'bu5m2',nom:'L\u00e9gion destructrice',d:'Sp\u00e9cialisation Physique : guerriers sp\u00e9cialis\u00e9s dans les impacts et la destruction d\u2019armure',effets:{dmg:.15}}
+   ],
+   mineures:[
+    [{id:'bu5n00',nom:'Arm\u00e9e ancestrale',d:'+25 % de zone',effets:{area:.25}},{id:'bu5n01',nom:'\u00c9tendards anciens',d:'+15 % de d\u00e9g\u00e2ts',effets:{dmg:.15}}],
+    [{id:'bu5n10',nom:'Champions \u00e9ternels',d:'+30 % de dur\u00e9e',effets:{dur:.3}},{id:'bu5n11',nom:'Cor de guerre',d:'\u221220 % de recharge',effets:{cd:.2}}]
    ]
   },
   bj1:{
