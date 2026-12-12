@@ -17,8 +17,7 @@ window.ArbreRendu={
  rendre:function(def,st,ctx,host,opts){
   opts=opts||{};
   const M=window.ArbreCompetences,c=M.config(def),plan=this.planifier(def);
-  const all=[];plan.forEach(function(s){s.competences.forEach(function(cd){all.push(cd)})});
-  let sel=opts.selection&&M.competence(def,opts.selection)?opts.selection:((all[0]&&all[0].id)||null);
+  const sel=opts.selection&&M.competence(def,opts.selection)?opts.selection:null;
   const pts=opts.points?opts.points():null;
   const disp=pts?Math.max(0,pts.max-pts.depenses):null;
   let h='<div class="arb-bar"><span class="arb-pts">Points disponibles : <b>'+(disp==null?'—':disp)+'</b></span><button type="button" id="arbReset" class="arb-rst">Réinitialiser</button></div>';
@@ -32,56 +31,56 @@ window.ArbreRendu={
     const r=M.rang(def,st,cd.id);
     const verr=M.raisonVerrou(def,st,ctx,cd);
     const eq=opts.equipInfo?opts.equipInfo(cd.id):null;
-    h+='<div class="arb-col'+(r>0?' arb-on':'')+(cd.id===sel?' arb-sel':'')+'" data-col="'+esc(cd.id)+'">';
-    h+='<div class="arb-noeud" data-id="'+esc(cd.id)+'">'+(opts.icone?opts.icone(cd.id):'')+'<span class="arb-rk">'+r+'/'+c.rangMax+'</span>'+(verr?'<span class="arb-lock">🔒</span>':'')+(eq&&eq.actif?'<span class="arb-eq">✓</span>':'')+'</div>';
-    h+='<div class="arb-opts">';
-    const mjOk=M.peutChoisirMajeur(def,st,cd);
-    h+='<div class="arb-optrow">';
-    (cd.majeurs||[]).forEach(function(o,i){
-     const act=st.majeur&&st.majeur[cd.id]===i;
-     const ty=o.type?o.type+(o.archetype?' '+o.archetype:''):null;
-     h+='<button type="button" class="arb-opt maj'+(act?' on':'')+(mjOk?'':' off')+'" data-id="'+esc(cd.id)+'" data-i="'+i+'" title="'+esc((ty?'['+ty+'] ':'')+o.d)+'">'+esc((ty?ty+' : ':'')+o.nom)+'</button>';
-    });
+    h+='<div class="arb-col'+(r>0?' arb-on':'')+(cd.id===sel?' arb-sel':'')+(verr?' arb-loc':'')+'" data-col="'+esc(cd.id)+'">';
+    h+='<div class="arb-noeud" data-id="'+esc(cd.id)+'">'+(opts.icone?opts.icone(cd.id):'')+(verr?'<span class="arb-lock">🔒</span>':'')+(eq&&eq.actif?'<span class="arb-eq">✓</span>':'')+'<span class="arb-rk">'+r+'/'+c.rangMax+'</span></div>';
+    h+='<span class="arb-nom">'+esc(cd.nom)+'</span>';
     h+='</div>';
-    const mnOk=M.peutChoisirMineure(def,st,cd);
-    (cd.mineures||[]).forEach(function(pair,p2){
-     h+='<div class="arb-optrow">';
-     pair.forEach(function(o,i){
-      const cur=(st.mineur&&st.mineur[cd.id]||[])[p2];
-      const act=cur===i;
-      h+='<button type="button" class="arb-opt min'+(act?' on':'')+(mnOk?'':' off')+'" data-id="'+esc(cd.id)+'" data-p="'+p2+'" data-i="'+i+'" title="'+esc(o.d)+'">'+esc(o.nom)+'</button>';
-     });
-     h+='</div>';
-    });
-    h+='</div></div>';
    });
    h+='</div></section>';
   });
   h+='</div>';
-  h+='<div class="arb-detail" id="arbDetail">';
-  const cd=sel&&M.competence(def,sel);
-  if(cd){
+  if(sel){
+   const cd=M.competence(def,sel);
    const r=M.rang(def,st,cd.id);
    const verr=M.raisonVerrou(def,st,ctx,cd);
    const eq=opts.equipInfo?opts.equipInfo(cd.id):null;
-   h+='<h4>'+esc(cd.nom)+' <span class="arb-rk2">'+r+'/'+c.rangMax+'</span></h4>';
+   h+='<div class="arb-detail" id="arbDetail">';
+   h+='<div class="arb-dhead"><h4>'+esc(cd.nom)+' <span class="arb-rk2">'+r+'/'+c.rangMax+'</span></h4>'+(eq?'<span class="arb-badge">'+(eq.actif?'équipée · ':'')+esc(eq.label)+'</span>':'')+'</div>';
    h+='<p class="arb-dd">'+esc(cd.desc||'')+'</p>';
+   const mjOk=M.peutChoisirMajeur(def,st,cd);
+   h+='<div class="arb-dsec"><b>Variantes majeures <span class="arb-badge">rang 5 requis · une seule équipée</span></b><div class="arb-optrow">';
+   (cd.majeurs||[]).forEach(function(o,i){
+    const act=st.majeur&&st.majeur[cd.id]===i;
+    const ty=o.type?o.type+(o.archetype?' '+o.archetype:''):null;
+    h+='<button type="button" class="arb-opt maj'+(act?' on':'')+(mjOk?'':' off')+'" data-id="'+esc(cd.id)+'" data-i="'+i+'" title="'+esc((ty?'['+ty+'] ':'')+o.d)+'">'+esc((ty?ty+' : ':'')+o.nom)+'</button>';
+   });
+   h+='</div>';
    const mj=st.majeur&&st.majeur[cd.id];
-   if(mj!=null&&cd.majeurs&&cd.majeurs[mj]){const om=cd.majeurs[mj];h+='<p class="arb-de">✔ '+(om.type?esc(om.type+(om.archetype?' '+om.archetype:''))+' — ':'')+esc(om.nom)+' — '+esc(om.d)+'</p>'}
+   if(mj!=null&&cd.majeurs&&cd.majeurs[mj])h+='<p class="arb-de">✔ '+esc(cd.majeurs[mj].nom)+' — '+esc(cd.majeurs[mj].d)+'</p>';
+   h+='</div>';
+   const mnOk=M.peutChoisirMineure(def,st,cd);
+   h+='<div class="arb-dsec"><b>Améliorations passives <span class="arb-badge">activées au rang '+c.rangMajeur+'</span></b>';
+   (cd.mineures||[]).forEach(function(pair,p2){
+    h+='<div class="arb-optrow">';
+    pair.forEach(function(o,i){
+     const cur=(st.mineur&&st.mineur[cd.id]||[])[p2];
+     const act=cur===i;
+     h+='<button type="button" class="arb-opt min'+(act?' on':'')+(mnOk?'':' off')+'" data-id="'+esc(cd.id)+'" data-p="'+p2+'" data-i="'+i+'" title="'+esc(o.d)+'">'+esc(o.nom)+'</button>';
+    });
+    h+='</div>';
+   });
    const mn=(st.mineur&&st.mineur[cd.id])||[];
    (cd.mineures||[]).forEach(function(pair,p2){
     if(mn[p2]!=null&&pair[mn[p2]])h+='<p class="arb-de">✔ '+esc(pair[mn[p2]].nom)+' — '+esc(pair[mn[p2]].d)+'</p>';
    });
+   h+='</div>';
    h+='<div class="arb-dbtns">';
    const bloq=!!verr||r>=c.rangMax||(disp!=null&&disp<1);
    h+='<button type="button" id="arbApp"'+(bloq?' disabled':'')+'>'+(r>0?'Améliorer':'Apprendre')+' · 1 pt</button>';
    h+='<button type="button" id="arbOub"'+(r<1?' disabled':'')+'>Oublier</button>';
    if(eq)h+='<button type="button" id="arbEq"'+(eq.actif||r<1?' disabled':'')+'>Équiper en '+esc(eq.label)+'</button>';
    h+='</div>';
-  }else{
-   h+='<p class="arb-dd">Sélectionne une compétence.</p>';
   }
-  h+='</div>';
   host.innerHTML=h;
   host.onclick=function(ev){
    let el=ev.target;
@@ -96,6 +95,11 @@ window.ArbreRendu={
     if(el.classList&&el.classList.contains('arb-noeud')){
      ev.preventDefault();
      if(opts.onSelection)opts.onSelection(el.getAttribute('data-id'));
+     return;
+    }
+    if(el.classList&&el.classList.contains('arb-col')&&el.getAttribute('data-col')){
+     ev.preventDefault();
+     if(opts.onSelection)opts.onSelection(el.getAttribute('data-col'));
      return;
     }
     if(el.id==='arbApp'){if(!el.disabled&&opts.actions&&opts.actions.apprendre){ev.preventDefault();opts.actions.apprendre(sel)}return}

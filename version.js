@@ -1,2 +1,2 @@
-const AR_VERSION = "1.2.15";
+const AR_VERSION = "1.2.16";
 if (typeof window !== "undefined") window.AR_VERSION = AR_VERSION;

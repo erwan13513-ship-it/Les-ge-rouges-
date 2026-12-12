@@ -289,37 +289,42 @@ setTimeout(function(){window.glHide()},20000);glp(20)})();</script></div>
 <button id="cb" aria-label="Masquer ou afficher le chat"><i class="gi gi-chat"></i></button>
 <div id="ap" hidden><i></i></div><div id="ax" hidden><i class="gi gi-close"></i></div>
 <div id="sp" hidden><div class="card"><div class="top"><b id="spt">Compétences</b><button id="sx" aria-label="Fermer"><i class="gi gi-close"></i></button></div><div id="tr"></div></div></div>
-<style id="arb">
-#sp .card.tree-full .arb-shell{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;gap:10px;padding:2px 2px 14px}
-.arb-bar{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;background:#17110a;border:1px solid #5a4630;border-radius:8px;font-size:13px;color:#e3d3b0}
+<style id="arb">#sp .card.tree-full .arb-shell{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;gap:12px;padding:2px 2px 14px}
+.arb-bar{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 12px;background:#17110a;border:1px solid #5a4630;border-radius:8px;font-size:13px;color:#e3d3b0}
 .arb-rst{padding:6px 10px;font:inherit;font-size:12px;color:#e3d3b0;background:#2a1d12;border:1px solid #6b5130;border-radius:7px}
-.arb-sec{border:1px solid #4a3a32;border-radius:10px;padding:8px;background:rgba(0,0,0,.28)}
-.arb-sec.arb-loc{opacity:.6}
-.arb-chead{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:13px;margin-bottom:6px;color:#e9bf62}
-.arb-badge{font-size:11px;opacity:.85;border:1px solid #6b5130;border-radius:6px;padding:1px 6px;color:#e3d3b0}
-.arb-cols{display:flex;flex-wrap:wrap;gap:8px}
-.arb-col{flex:1 1 150px;min-width:150px;max-width:210px;display:flex;flex-direction:column;align-items:center;gap:4px}
-.arb-noeud{position:relative;width:52px;height:52px;border-radius:50%;border:2px solid #6b5130;background:#141008;cursor:pointer;display:flex;align-items:center;justify-content:center;margin-bottom:10px}
+.arb-sec{border:1px solid #4a3a32;border-radius:12px;padding:10px;background:rgba(0,0,0,.28)}
+.arb-sec.arb-loc{opacity:.55}
+.arb-chead{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:13.5px;margin-bottom:8px;color:#e9bf62}
+.arb-badge{font-size:11px;opacity:.9;border:1px solid #6b5130;border-radius:6px;padding:1px 6px;color:#e3d3b0;font-weight:400}
+.arb-cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(116px,1fr));gap:9px}
+.arb-col{display:flex;flex-direction:column;align-items:center;gap:7px;padding:10px 6px 8px;border:1px solid #3a2e26;border-radius:12px;background:rgba(23,17,10,.6);cursor:pointer;transition:border-color .15s}
+.arb-col:hover{border-color:#6b5130}
+.arb-col.arb-on{border-color:#8a6a35;background:rgba(58,42,18,.55)}
+.arb-col.arb-sel{border-color:#ffd77a;box-shadow:0 0 10px rgba(217,164,65,.35)}
+.arb-col.arb-loc{opacity:.5}
+.arb-noeud{position:relative;width:64px;height:64px;border-radius:16px;border:2px solid #6b5130;background:#141008;display:flex;align-items:center;justify-content:center}
+.arb-noeud svg{width:56px;height:56px;border-radius:14px}
 .arb-col.arb-on .arb-noeud{border-color:#d9a441;box-shadow:0 0 10px rgba(217,164,65,.5)}
-.arb-col.arb-sel .arb-noeud{outline:2px solid #ffd77a;outline-offset:1px}
-.arb-noeud svg{width:44px;height:44px;border-radius:50%}
-.arb-rk{position:absolute;bottom:-8px;left:50%;transform:translateX(-50%);font-size:10px;background:#000;border:1px solid #6b5130;border-radius:6px;padding:0 4px;color:#e3d3b0;white-space:nowrap}
-.arb-lock{position:absolute;top:-4px;right:-4px;font-size:11px}
-.arb-eq{position:absolute;top:-6px;left:-6px;font-size:10px;background:#7a150c;color:#ffe9c9;border:1px solid #d9a441;border-radius:6px;padding:0 4px}
-.arb-opts{display:flex;flex-direction:column;gap:4px;width:100%}
-.arb-optrow{display:flex;gap:4px;justify-content:center}
-.arb-opt{flex:1;font:inherit;font-size:10.5px;padding:4px 3px;border-radius:7px;border:1px solid #5a4630;background:#17110a;color:#e3d3b0;text-align:center;line-height:1.25;min-height:36px;cursor:pointer}
+.arb-rk{position:absolute;bottom:-8px;left:50%;transform:translateX(-50%);font-size:10px;background:#000;border:1px solid #6b5130;border-radius:6px;padding:0 5px;color:#e3d3b0;white-space:nowrap}
+.arb-lock{position:absolute;top:-7px;right:-7px;font-size:12px}
+.arb-eq{position:absolute;top:-8px;left:-8px;font-size:10px;background:#7a150c;color:#ffe9c9;border:1px solid #d9a441;border-radius:6px;padding:1px 4px}
+.arb-nom{font-size:11px;color:#f0e2c0;text-align:center;line-height:1.25;min-height:28px}
+.arb-detail{position:sticky;bottom:0;margin-top:auto;border:1px solid #6b5130;border-radius:10px;background:#17110a;padding:10px 12px;font-size:12.5px;color:#e3d3b0;box-shadow:0 -6px 18px rgba(0,0,0,.5)}
+.arb-dhead{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.arb-detail h4{margin:0;font-size:15px;color:#e9bf62}
+.arb-rk2{font-size:11px;opacity:.8}
+.arb-dd{margin:4px 0 2px;font-size:12.5px;opacity:.9}
+.arb-dsec{margin-top:9px}
+.arb-dsec>b{font-size:12px;color:#e9bf62;display:block;margin-bottom:2px}
+.arb-optrow{display:flex;gap:6px;margin-top:5px;flex-wrap:wrap}
+.arb-opt{flex:1;min-width:150px;font:inherit;font-size:11.5px;padding:7px 9px;border-radius:8px;border:1px solid #5a4630;background:#17110a;color:#e3d3b0;text-align:left;line-height:1.3;cursor:pointer}
 .arb-opt.on{border-color:#d9a441;background:#3a2a12;box-shadow:inset 0 0 8px rgba(217,164,65,.35)}
 .arb-opt.off{opacity:.42}
-.arb-detail{position:sticky;bottom:0;margin-top:auto;border:1px solid #6b5130;border-radius:10px;background:#17110a;padding:8px 10px;font-size:12.5px;color:#e3d3b0}
-.arb-detail h4{margin:0 0 2px;font-size:14px;color:#e9bf62}
-.arb-rk2{font-size:11px;opacity:.8}
-.arb-dd{margin:2px 0;font-size:12px;opacity:.85}
-.arb-de{margin:2px 0;font-size:11.5px;color:#a8d8a0}
-.arb-dbtns{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
-.arb-dbtns button{flex:1;min-width:96px;padding:8px 6px;font:inherit;font-size:12.5px;color:#ecdcb2;background:linear-gradient(#6a5236,#3d2d1d 46%,#1f150d 50%,#2f2115);border:1px solid #000;border-radius:5px;box-shadow:inset 0 1px 0 rgba(255,228,170,.4),0 0 0 1px #6b5130}
+.arb-de{margin:4px 0 0;font-size:11.5px;color:#a8d8a0}
+.arb-dbtns{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.arb-dbtns button{flex:1;min-width:96px;padding:9px 8px;font:inherit;font-size:12.5px;color:#ecdcb2;background:linear-gradient(#6a5236,#3d2d1d 46%,#1f150d 50%,#2f2115);border:1px solid #000;border-radius:5px;box-shadow:inset 0 1px 0 rgba(255,228,170,.4),0 0 0 1px #6b5130;cursor:pointer}
 .arb-dbtns button:disabled{opacity:.45}
-@media(max-width:760px){.arb-col{flex:1 1 132px;min-width:132px}}
+@media(max-width:760px){.arb-cols{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}.arb-noeud{width:56px;height:56px}.arb-noeud svg{width:48px;height:48px}.arb-opt{min-width:120px}}
 </style>
 <script src="./version.js"></script><script src="./sorcier-competences.js"></script><script src="./arbre-competences.js"></script><script src="./barbare-competences.js"></script><script src="./arbre-rendu.js"></script>
 <script type="text/plain" id="aventuria-main">
@@ -2232,6 +2237,41 @@ if(typeof SK!=='undefined'&&SK.sor){
   extraSor.forEach(d=>{if(!SK.sor.c.some(x=>x.id===d.id))SK.sor.c.push(d)});
   const addIcon=(id,col)=>{if(!IC[id])IC[id]=[col,'#100a08','#fff5dc',col,`<path d='M25 4L11 26H22L18 44L38 17H27Z' fill='@' stroke='#fff' stroke-opacity='.45' stroke-width='1'/>`]};
   addIcon('sc4','#f07827');addIcon('sc5','#65cfff');addIcon('sc6','#b98cff');
+  /* === ICÔNES BARBARE (SVG réels par compétence) === */
+  const BIC={
+   bb4:['#4a3510','#1c1305','#ffe9a8','#d9a441',`<path d='M13 7h13v9h-4l7 25-4.5 1.5L17 17h-4z' fill='@'/><path d='M27 10h8v4h-8z' fill='@' opacity='.55'/>`],
+   bb5:['#4a3510','#1c1305','#ffe9a8','#d9a441',`<path d='M10 38L30 8l4 3L14 41z' fill='@'/><path d='M18 41L38 11l4 3L22 44z' fill='@' opacity='.7'/><path d='M26 44L44 20l3 4L29 47z' fill='@' opacity='.45'/>`],
+   bb6:['#4a3510','#1c1305','#ffe9a8','#d9a441',`<path d='M6 34h36v6H6z' fill='@'/><path d='M22 34l3-12 2 6 4-9 1 15z' fill='@' opacity='.8'/><path d='M10 28c3-3 6-3 9 0M29 28c3-3 6-3 9 0' stroke='@' stroke-width='2.5' fill='none' stroke-linecap='round'/>`],
+   bb7:['#4a3510','#1c1305','#ffe9a8','#d9a441',`<path d='M12 6l24 30-5 4L7 10z' fill='@'/><path d='M36 6L12 36l5 4L41 10z' fill='@' opacity='.6'/>`],
+   bb8:['#4a3510','#1c1305','#ffe9a8','#d9a441',`<circle cx='15' cy='24' r='6' fill='@'/><path d='M25 18c6 3 6 9 0 12M31 14c9 5 9 15 0 20' stroke='@' stroke-width='3' fill='none' stroke-linecap='round'/>`],
+   bc4:['#4a1c08','#190a03','#ffd9a0','#e05a1a',`<path d='M24 8a16 16 0 1 1-11.3 27.3' stroke='@' stroke-width='5' fill='none' stroke-linecap='round'/><path d='M24 17a7 7 0 1 0 5 12' stroke='@' stroke-width='4' fill='none' stroke-linecap='round'/>`],
+   bc5:['#4a1c08','#190a03','#ffd9a0','#e05a1a',`<path d='M17 6h14v10h-5v10h-4V16h-5z' fill='@'/><path d='M10 40h28v4H10z' fill='@' opacity='.65'/><path d='M14 34l-5 3M34 34l5 3M24 32v6' stroke='@' stroke-width='2.5' stroke-linecap='round'/>`],
+   bc6:['#4a1c08','#190a03','#ffd9a0','#e05a1a',`<path d='M12 8l4 2-2 20-3 3-3-3z' fill='@'/><path d='M24 6l4 2-2 24-3 3-3-3z' fill='@' opacity='.8'/><path d='M36 8l4 2-2 20-3 3-3-3z' fill='@' opacity='.6'/>`],
+   bc7:['#4a1c08','#190a03','#ffd9a0','#e05a1a',`<path d='M6 36h36v6H6z' fill='@'/><path d='M14 36l4-10 5 4 4-8 5 6 2 8z' fill='@' opacity='.85'/><path d='M20 14l3-8 3 8-3 4z' fill='@' opacity='.6'/>`],
+   bc8:['#4a1c08','#190a03','#ffd9a0','#e05a1a',`<path d='M24 4l4 12 12-6-7 11 11 3-11 4 7 10-12-6-4 12-4-12-12 6 7-10-11-4 11-3-7-11 12 6z' fill='@'/>`],
+   bd4:['#16283a','#0a121c','#d6ecff','#5d8ab0',`<path d='M24 4l16 6v12c0 10-7 17-16 22C15 39 8 32 8 22V10z' fill='@'/><path d='M24 10l10 4v8c0 7-4 12-10 15z' fill='#fff' opacity='.16'/>`],
+   bd5:['#16283a','#0a121c','#d6ecff','#5d8ab0',`<path d='M12 4h4v40h-4z' fill='@'/><path d='M16 8h24l-6 8 6 8H16z' fill='@' opacity='.85'/>`],
+   bd6:['#16283a','#0a121c','#d6ecff','#5d8ab0',`<path d='M14 40V16l-5 5-2-3 11-11 11 11-2 3-5-5v24z' fill='@'/><path d='M34 8v24l5-5 2 3-11 11-11-11 2-3 5 5V8z' fill='@' opacity='.65'/>`],
+   bd7:['#16283a','#0a121c','#d6ecff','#5d8ab0',`<path d='M26 8l13 5v10c0 8-5 14-13 18-8-4-13-10-13-18V13z' fill='@'/><path d='M4 16h8v3H4zM4 23h6v3H4zM4 30h8v3H4z' fill='@' opacity='.65'/>`],
+   bd8:['#16283a','#0a121c','#d6ecff','#5d8ab0',`<path d='M24 42C14 34 8 28 8 20a8 8 0 0 1 16-2 8 8 0 0 1 16 2c0 8-6 14-16 22z' fill='@'/><path d='M14 12c2-4 7-4 8 0' stroke='#fff' stroke-opacity='.3' stroke-width='2' fill='none'/>`],
+   be1:['#3a0c0a','#170404','#ffb0a0','#c22a1e',`<path d='M22 8l4-2 14 30-5 2z' fill='@' opacity='.55'/><path d='M12 14c8-8 20-6 24 2-6 8-16 10-22 6z' fill='@'/>`],
+   be2:['#3a0c0a','#170404','#ffb0a0','#c22a1e',`<path d='M14 6h20v12H14z' fill='@'/><path d='M21 18h6v20h-6z' fill='@' opacity='.8'/><path d='M10 42h28v3H10z' fill='@' opacity='.5'/>`],
+   be3:['#3a0c0a','#170404','#ffb0a0','#c22a1e',`<path d='M24 4l6 14-6 26-6-26z' fill='@'/><path d='M24 10l3 8-3 16-3-16z' fill='#fff' opacity='.22'/>`],
+   be4:['#3a0c0a','#170404','#ffb0a0','#c22a1e',`<path d='M4 30h40v5H4z' fill='@' opacity='.45'/><path d='M20 30l4-16 3 9 5-13 2 20z' fill='@'/><path d='M22 30l2-8 2 8z' fill='#fff' opacity='.28'/>`],
+   be5:['#3a0c0a','#170404','#ffb0a0','#c22a1e',`<path d='M10 6l8 14-3 2-8-14z' fill='@'/><path d='M24 4l8 14-3 2-8-14z' fill='@' opacity='.75'/><path d='M18 26l8 14-3 2-8-14z' fill='@' opacity='.5'/>`],
+   bm1:['#3a2810','#150d04','#f0d9a8','#a06a30',`<path d='M6 38c6-14 18-24 34-26-10 6-16 14-18 24z' fill='@'/><path d='M8 42h12l-3 4zM28 42h12l-3 4z' fill='@' opacity='.6'/>`],
+   bm2:['#3a2810','#150d04','#f0d9a8','#a06a30',`<path d='M12 6v18a6 6 0 0 0 12 0v-4h-4v4a2 2 0 0 1-4 0V6z' fill='@'/><path d='M28 6v12a5 5 0 0 0 10 0v-3h-4v3a1 1 0 0 1-2 0V6z' fill='@' opacity='.7'/><path d='M30 28v8a5 5 0 0 0 10 0v-3h-4v3a1 1 0 0 1-2 0v-8z' fill='@' opacity='.45'/>`],
+   bm3:['#3a2810','#150d04','#f0d9a8','#a06a30',`<path d='M4 24l26-12-6 9h16v6H24l6 9z' fill='@'/><path d='M6 12l8 4-2 3zM6 36l8-4-2-3z' fill='@' opacity='.6'/>`],
+   bm4:['#3a2810','#150d04','#f0d9a8','#a06a30',`<circle cx='30' cy='14' r='8' fill='@'/><path d='M6 40c6-10 14-16 22-18l2 4C22 28 14 33 10 42z' fill='@' opacity='.6'/>`],
+   bm5:['#3a2810','#150d04','#f0d9a8','#a06a30',`<path d='M4 36h40v5H4z' fill='@'/><path d='M8 30c4-4 8-4 12 0s8 4 12 0 6-3 8-1' stroke='@' stroke-width='3' fill='none' stroke-linecap='round'/><path d='M14 22c3-3 6-3 9 0M25 22c3-3 6-3 9 0' stroke='@' stroke-width='2.5' fill='none' stroke-linecap='round' opacity='.65'/>`],
+   bu1:['#2a1240','#0e0618','#f0dcff','#9a5ae8',`<path d='M24 10c7 0 12 5 12 12v10l-5 8H17l-5-8V22c0-7 5-12 12-12z' fill='@'/><path d='M12 14C8 10 6 6 8 2c4 2 7 5 8 10zM36 14c4-4 6-8 4-12-4 2-7 5-8 10z' fill='@' opacity='.75'/><path d='M19 26h10v3H19z' fill='#100a08' opacity='.65'/>`],
+   bu2:['#2a1240','#0e0618','#f0dcff','#9a5ae8',`<circle cx='24' cy='24' r='15' stroke='@' stroke-width='3.5' fill='none'/><path d='M24 12l3 5-3 19-3-19z' fill='@'/><path d='M12 24l5-3 19 3-19 3z' fill='@' opacity='.7'/>`],
+   bu3:['#2a1240','#0e0618','#f0dcff','#9a5ae8',`<path d='M4 38h40v6H4z' fill='@'/><path d='M12 38l6-16 4 7 5-12 5 12 4-7 2 16z' fill='@' opacity='.9'/><path d='M23 12l3-8 3 8-3 5z' fill='@' opacity='.65'/>`],
+   bu4:['#2a1240','#0e0618','#f0dcff','#9a5ae8',`<path d='M8 42L36 6l4 3L12 45z' fill='@'/><path d='M16 44L44 12l3 4L20 47z' fill='@' opacity='.65'/><path d='M6 30L26 4l4 3L9 33z' fill='@' opacity='.45'/>`],
+   bu5:['#2a1240','#0e0618','#f0dcff','#9a5ae8',`<path d='M8 36L5 16l10 8 9-14 9 14 10-8-3 20z' fill='@'/><path d='M8 38h32v5H8z' fill='@' opacity='.75'/><circle cx='24' cy='30' r='3' fill='#fff' opacity='.35'/>`]
+  };
+  for(const k in BIC)if(!IC[k])IC[k]=BIC[k];
+
   // Les trois nouvelles compétences principales disposent chacune de leur nœud dédié.
   const _rspSorExtra=rsp;
   rsp=function(){
@@ -2301,7 +2341,7 @@ const _onHit=onHit;onHit=function(s,m){_onHit(s,m);try{if(s.el===1&&arLegPower()
 function arbInitBarbare(c){try{const def=window.ARBRE_BARBARE_DEF,M=window.ArbreCompetences;if(!def||!M)return null;let st=null;if(c&&c.barArbre){try{st=M.normaliserState(def,c.barArbre)}catch(e){st=null}}if(!st)st=M.nouveauState(def);const cf=M.config(def);const allt=Object.assign({},def.competences,def.horsCategories);for(const id in allt){const r=SKR[id]||0;if(r)st.rangs[id]=Math.min(r,cf.rangMax);else delete st.rangs[id];if(SKP[id]!==undefined){const mp={1:[0,0],2:[0,0],3:[0,0],4:[0,0]}[SKP[id]];if(mp&&st.rangs[id]>=cf.rangMineure&&!st.mineur[id])st.mineur[id]=mp;delete SKP[id]}}st=M.normaliserState(def,st);return st}catch(e){return null}}
 let arbBarbareSel=null;
 function arbFixSlotsBar(){try{const def=window.ARBRE_BARBARE_DEF,M=window.ArbreCompetences;if(!def||!M||!ARB_STATE)return;if(act&&!SKR[act]){const o=SK.bar.b.find(x=>rk(x.id));if(o)act=o.id}if(actC&&!SKR[actC]){const o=SK.bar.c.find(x=>rk(x.id));actC=o?o.id:''}if(actD&&!SKR[actD]){const o=SK.bar.d.find(x=>rk(x.id));actD=o?o.id:''}if(actJ&&!SKR[actJ]){const o=SK.bar.j.find(x=>rk(x.id));actJ=o?o.id:''}if(actM&&!SKR[actM]){const o=(SK.bar.m||[]).find(x=>rk(x.id));actM=o?o.id:''}if(actX&&!SKR[actX]){const o=(SK.bar.x||[]).find(x=>rk(x.id));actX=o?o.id:''}if(actU&&!SKR[actU]){const o=(SK.bar.u||[]).find(x=>rk(x.id));actU=o?o.id:''}}catch(e){}}
-function rspBarbareArbre(){try{const def=window.ARBRE_BARBARE_DEF,M=window.ArbreCompetences,RD=window.ArbreRendu;if(!def||!M||!RD||!ARB_STATE)return;$('sp').querySelector('.card').classList.add('tree-full');$('spt').textContent='Arbre du Barbare';const ctx={niveau:p.lvl};const host=$('tr');RD.rendre(def,ARB_STATE,ctx,host,{icone:id=>ico(id),selection:arbBarbareSel,onSelection:id=>{arbBarbareSel=arbBarbareSel===id?null:id;rspBarbareArbre()},equipInfo:id=>{const c=M.competence(def,id);if(!c)return null;if(c.cluster==='basique')return{label:'attaque de base',actif:act===id};if(c.cluster==='principal')return{label:'compétence principale',actif:actC===id};if(c.cluster==='defense')return{label:'défense',actif:actD===id};if(c.cluster==='conjuration')return{label:'invocation',actif:actJ===id};if(c.cluster==='maitrise')return{label:'ma\u00eetrise',actif:actM===id};if(c.cluster==='execution')return{label:'ex\u00e9cution',actif:actX===id};if(c.cluster==='ultime')return{label:'ultime',actif:actU===id};return null},points:()=>({depenses:M.pointsTotaux(def,ARB_STATE),max:M.pointsTotaux(def,ARB_STATE)+pts}),actions:{apprendre:id=>{if(pts<1)return;const cd=M.competence(def,id);if(!M.apprendre(def,ARB_STATE,ctx,cd))return;SKR[id]=M.rang(def,ARB_STATE,id);rs();save();rspBarbareArbre()},oublier:id=>{const cd=M.competence(def,id);const r=M.oublier(def,ARB_STATE,ctx,cd);if(!r)return;if(M.rang(def,ARB_STATE,id))SKR[id]=M.rang(def,ARB_STATE,id);else delete SKR[id];arbFixSlotsBar();rs();save();rspBarbareArbre()},majeur:(id,i)=>{const cd=M.competence(def,id);if(!M.choisirMajeur(def,ARB_STATE,ctx,cd,i))return;save();rspBarbareArbre()},mineure:(id,p2,i)=>{const cd=M.competence(def,id);if(!M.choisirMineure(def,ARB_STATE,ctx,cd,p2,i))return;save();rspBarbareArbre()},equiper:id=>{const c=M.competence(def,id);if(!c||!M.rang(def,ARB_STATE,id))return;if(c.cluster==='basique')act=id;else if(c.cluster==='principal')actC=id;else if(c.cluster==='defense')actD=id;else if(c.cluster==='conjuration')actJ=id;else if(c.cluster==='maitrise')actM=id;else if(c.cluster==='execution')actX=id;else if(c.cluster==='ultime')actU=id;else return;rs();save();rspBarbareArbre()},reset:()=>{if(!confirm("Récupérer tous les points dépensés dans l'arbre du Barbare ? Les compétences équipées seront déséquipées si nécessaire."))return;let back=0;const allt2=Object.assign({},def.competences,def.horsCategories);for(const id in allt2){back+=M.rang(def,ARB_STATE,id);delete SKR[id]}ARB_STATE=M.nouveauState(def);pts+=back;arbBarbareSel=null;arbFixSlotsBar();rs();save();rspBarbareArbre()}}})}catch(e){}}
+function rspBarbareArbre(){try{const def=window.ARBRE_BARBARE_DEF,M=window.ArbreCompetences,RD=window.ArbreRendu;if(!def||!M||!RD||!ARB_STATE)return;$('sp').querySelector('.card').classList.add('tree-full');$('spt').textContent='Arbre du Barbare';const ctx={niveau:p.lvl};const host=$('tr');RD.rendre(def,ARB_STATE,ctx,host,{icone:id=>{try{return ico(id)}catch(e){return ''}},selection:arbBarbareSel,onSelection:id=>{arbBarbareSel=arbBarbareSel===id?null:id;rspBarbareArbre()},equipInfo:id=>{const c=M.competence(def,id);if(!c)return null;if(c.cluster==='basique')return{label:'attaque de base',actif:act===id};if(c.cluster==='principal')return{label:'compétence principale',actif:actC===id};if(c.cluster==='defense')return{label:'défense',actif:actD===id};if(c.cluster==='conjuration')return{label:'invocation',actif:actJ===id};if(c.cluster==='maitrise')return{label:'ma\u00eetrise',actif:actM===id};if(c.cluster==='execution')return{label:'ex\u00e9cution',actif:actX===id};if(c.cluster==='ultime')return{label:'ultime',actif:actU===id};return null},points:()=>({depenses:M.pointsTotaux(def,ARB_STATE),max:M.pointsTotaux(def,ARB_STATE)+pts}),actions:{apprendre:id=>{if(pts<1)return;const cd=M.competence(def,id);if(!M.apprendre(def,ARB_STATE,ctx,cd))return;SKR[id]=M.rang(def,ARB_STATE,id);rs();save();rspBarbareArbre()},oublier:id=>{const cd=M.competence(def,id);const r=M.oublier(def,ARB_STATE,ctx,cd);if(!r)return;if(M.rang(def,ARB_STATE,id))SKR[id]=M.rang(def,ARB_STATE,id);else delete SKR[id];arbFixSlotsBar();rs();save();rspBarbareArbre()},majeur:(id,i)=>{const cd=M.competence(def,id);if(!M.choisirMajeur(def,ARB_STATE,ctx,cd,i))return;save();rspBarbareArbre()},mineure:(id,p2,i)=>{const cd=M.competence(def,id);if(!M.choisirMineure(def,ARB_STATE,ctx,cd,p2,i))return;save();rspBarbareArbre()},equiper:id=>{const c=M.competence(def,id);if(!c||!M.rang(def,ARB_STATE,id))return;if(c.cluster==='basique')act=id;else if(c.cluster==='principal')actC=id;else if(c.cluster==='defense')actD=id;else if(c.cluster==='conjuration')actJ=id;else if(c.cluster==='maitrise')actM=id;else if(c.cluster==='execution')actX=id;else if(c.cluster==='ultime')actU=id;else return;rs();save();rspBarbareArbre()},reset:()=>{if(!confirm("Récupérer tous les points dépensés dans l'arbre du Barbare ? Les compétences équipées seront déséquipées si nécessaire."))return;let back=0;const allt2=Object.assign({},def.competences,def.horsCategories);for(const id in allt2){back+=M.rang(def,ARB_STATE,id);delete SKR[id]}ARB_STATE=M.nouveauState(def);pts+=back;arbBarbareSel=null;arbFixSlotsBar();rs();save();rspBarbareArbre()}}})}catch(e){}}
 const _pvArb=pv;pv=function(id,k){let v=_pvArb(id,k);try{if(cls==='bar'&&ARB_STATE&&window.ARBRE_BARBARE_DEF&&window.ArbreCompetences)v+=window.ArbreCompetences.bonus(window.ARBRE_BARBARE_DEF,ARB_STATE,id,k)}catch(e){}return v};function barMaj(id){try{if(cls==='bar'&&ARB_STATE&&ARB_STATE.majeur&&ARB_STATE.majeur[id]!=null)return ARB_STATE.majeur[id]}catch(e){}return -1}
 function barVuln(m,t,inc){if(!m||m.hp<=0)return;m.vuln=Math.max(m.vuln||0,t);m.vulnV=Math.min(1.2,(m.vulnV||0)+(inc==null?.15:inc))}
 function barArc(x,y,a,z,len,ha){const dx=z.x-x,dy=z.y-y,l=Math.hypot(dx,dy);if(l>len)return false;let da=Math.atan2(dy,dx)-a;da=Math.atan2(Math.sin(da),Math.cos(da));return Math.abs(da)<ha}
