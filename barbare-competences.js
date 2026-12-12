@@ -8,6 +8,7 @@ const DEF={
   {id:'basique',nom:'Basique',niveau:1,gate:null,clefs:['dmg','crit','heal','res','dur','area'],desc:'Attaques de base : ne co\u00fbtent pas de Fureur et en g\u00e9n\u00e8rent en attaquant.'},
   {id:'principal',nom:'Principal',niveau:3,gate:{pointsTotaux:1},clefs:['dmg','cost','area','dur'],desc:'Comp\u00e9tences principales : consomment de la Fureur, principales sources de d\u00e9g\u00e2ts.'},
   {id:'defense',nom:'D\u00e9fense',niveau:3,gate:{pointsTotaux:2},clefs:['dur','cd','heal','res','iron','cost'],desc:'Protection, contr\u00f4le et survie.'},
+  {id:'maitrise',nom:'Ma\u00eetrise',niveau:5,gate:{pointsTotaux:3},clefs:['dmg','area','dur','cost','cd','fur'],desc:'Comp\u00e9tences physiques spectaculaires : bonds, crochets, perc\u00e9es et projections. Co\u00fbtent de la Fureur.'},
   {id:'conjuration',nom:'Conjuration',niveau:4,gate:{pointsTotaux:4},clefs:['dmg','dur','cost','cd'],desc:'Invoque des entit\u00e9s de guerre.'}
  ],
  competences:{
@@ -204,6 +205,71 @@ const DEF={
    mineures:[
     [{id:'bd8n00',nom:'R\u00e9cup\u00e9ration profonde',d:'+8 % de PV soign\u00e9s',effets:{heal:.08}},{id:'bd8n01',nom:'Souffle continu',d:'+4 % de PV soign\u00e9s',effets:{heal:.04}}],
     [{id:'bd8n10',nom:'Instinct de survie',d:'+25 % de dur\u00e9e',effets:{dur:.25}},{id:'bd8n11',nom:'Recharge du c\u0153ur',d:'\u221220 % de recharge',effets:{cd:.2}}]
+   ]
+  },
+  bm1:{
+   id:'bm1',nom:'Bond ravageur',cluster:'maitrise',niveau:6,
+   desc:'Bondit vers une zone et retombe violemment, repoussant les ennemis.',
+   majeurs:[
+    {id:'bm1m0',nom:'Impact colossal',d:'Renforcement : d\u00e9g\u00e2ts et repoussement augment\u00e9s (+25 % de d\u00e9g\u00e2ts, repoussement accru)',effets:{dmg:.25}},
+    {id:'bm1m1',nom:'Double impact',d:'Transformation : second bond automatique vers une zone proche',effets:{}},
+    {id:'bm1m2',nom:'Fracture',d:'Sp\u00e9cialisation Physique : brise l\u2019armure des ennemis touch\u00e9s',effets:{}}
+   ],
+   mineures:[
+    [{id:'bm1n00',nom:'Zone d\u2019impact \u00e9largie',d:'+25 % de zone d\u2019impact',effets:{area:.25}},{id:'bm1n01',nom:'Onde de choc',d:'+15 % de d\u00e9g\u00e2ts',effets:{dmg:.15}}],
+    [{id:'bm1n10',nom:'Retomb\u00e9e \u00e9nergisante',d:'+12 Fureur \u00e0 chaque retomb\u00e9e',effets:{fur:12}},{id:'bm1n11',nom:'Atterrissage lourd',d:'+10 % de d\u00e9g\u00e2ts',effets:{dmg:.1}}]
+   ]
+  },
+  bm2:{
+   id:'bm2',nom:'Triple crochet',cluster:'maitrise',niveau:8,
+   desc:'Lance trois crochets qui attirent les ennemis vers le Barbare.',
+   majeurs:[
+    {id:'bm2m0',nom:'Triple traction',d:'Renforcement : port\u00e9e et attraction augment\u00e9es (+20 % de d\u00e9g\u00e2ts)',effets:{dmg:.2}},
+    {id:'bm2m1',nom:'Ancrage brutal',d:'Transformation : les crochets s\u2019ancrent dans le terrain et tirent le Barbare vers la zone cibl\u00e9e',effets:{}},
+    {id:'bm2m2',nom:'Crochets d\u00e9chirants',d:'Sp\u00e9cialisation Saignement : blessures persistantes',effets:{}}
+   ],
+   mineures:[
+    [{id:'bm2n00',nom:'Crochet perforant',d:'+20 % de d\u00e9g\u00e2ts',effets:{dmg:.2}},{id:'bm2n01',nom:'Pointes ac\u00e9r\u00e9es',d:'+15 % de d\u00e9g\u00e2ts',effets:{dmg:.15}}],
+    [{id:'bm2n10',nom:'Prise multiple',d:'+20 % de zone d\u2019accroche',effets:{area:.2}},{id:'bm2n11',nom:'Recharge tendue',d:'\u221215 % de recharge',effets:{cd:.15}}]
+   ]
+  },
+  bm3:{
+   id:'bm3',nom:'Perc\u00e9e sauvage',cluster:'maitrise',niveau:10,
+   desc:'Charge en ligne droite, traverse et projette les ennemis.',
+   majeurs:[
+    {id:'bm3m0',nom:'Perc\u00e9e d\u00e9vastatrice',d:'Renforcement : distance, d\u00e9g\u00e2ts et projection augment\u00e9s (+20 % de d\u00e9g\u00e2ts, \u221210 % de recharge)',effets:{dmg:.2,cd:.1}},
+    {id:'bm3m1',nom:'Encha\u00eenement sauvage',d:'Transformation : rebondit d\u2019une cible \u00e0 l\u2019autre',effets:{}},
+    {id:'bm3m2',nom:'Charge incendiaire',d:'Sp\u00e9cialisation Feu : laisse une tra\u00een\u00e9e br\u00fblante',effets:{}}
+   ],
+   mineures:[
+    [{id:'bm3n00',nom:'Perc\u00e9e prolong\u00e9e',d:'+20 % de distance de charge',effets:{area:.2}},{id:'bm3n01',nom:'Trajectoire nette',d:'+15 % de d\u00e9g\u00e2ts',effets:{dmg:.15}}],
+    [{id:'bm3n10',nom:'\u00c9lan destructeur',d:'+20 % de d\u00e9g\u00e2ts',effets:{dmg:.2}},{id:'bm3n11',nom:'Souffle du titan',d:'\u221220 % de recharge',effets:{cd:.2}}]
+   ]
+  },
+  bm4:{
+   id:'bm4',nom:'Projection brutale',cluster:'maitrise',niveau:12,
+   desc:'Saisit un ennemi et le projette : il peut percuter d\u2019autres ennemis.',
+   majeurs:[
+    {id:'bm4m0',nom:'Lancer colossal',d:'Renforcement : puissance et collisions augment\u00e9es (+25 % de d\u00e9g\u00e2ts)',effets:{dmg:.25}},
+    {id:'bm4m1',nom:'Projection collective',d:'Transformation : saisit plusieurs ennemis et les projette ensemble',effets:{}},
+    {id:'bm4m2',nom:'Brise-d\u00e9fense',d:'Sp\u00e9cialisation Physique : d\u00e9truit l\u2019armure des ennemis projet\u00e9s',effets:{}}
+   ],
+   mineures:[
+    [{id:'bm4n00',nom:'Prise solide',d:'+15 % de port\u00e9e de saisie',effets:{area:.15}},{id:'bm4n01',nom:'Poigne de fer',d:'+15 % de d\u00e9g\u00e2ts',effets:{dmg:.15}}],
+    [{id:'bm4n10',nom:'Collision d\u00e9vastatrice',d:'+20 % de d\u00e9g\u00e2ts',effets:{dmg:.2}},{id:'bm4n11',nom:'\u00c9lan du lanceur',d:'\u221215 % de recharge',effets:{cd:.15}}]
+   ]
+  },
+  bm5:{
+   id:'bm5',nom:'\u00c9branlement',cluster:'maitrise',niveau:14,
+   desc:'Frappe le sol : secousse circulaire qui d\u00e9s\u00e9quilibre et soul\u00e8ve l\u00e9g\u00e8rement les ennemis.',
+   majeurs:[
+    {id:'bm5m0',nom:'S\u00e9isme majeur',d:'Renforcement : puissance et rayon augment\u00e9s (+20 % de d\u00e9g\u00e2ts, +25 % de rayon)',effets:{dmg:.2,area:.25}},
+    {id:'bm5m1',nom:'Fissure d\u00e9vastatrice',d:'Transformation : transforme la secousse en longue fissure dirig\u00e9e',effets:{}},
+    {id:'bm5m2',nom:'Terre d\u00e9chirante',d:'Sp\u00e9cialisation Saignement : blessures persistantes',effets:{}}
+   ],
+   mineures:[
+    [{id:'bm5n00',nom:'Onde \u00e9tendue',d:'+25 % de rayon',effets:{area:.25}},{id:'bm5n01',nom:'Impact sourd',d:'+15 % de d\u00e9g\u00e2ts',effets:{dmg:.15}}],
+    [{id:'bm5n10',nom:'D\u00e9s\u00e9quilibre prolong\u00e9',d:'+30 % de dur\u00e9e d\u2019\u00e9tourdissement',effets:{dur:.3}},{id:'bm5n11',nom:'Repli tactique',d:'\u221220 % de recharge',effets:{cd:.2}}]
    ]
   },
   bj1:{
