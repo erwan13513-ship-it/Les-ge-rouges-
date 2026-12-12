@@ -1,6 +1,19 @@
 (function(){
 'use strict';
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+var CEMO={basique:'⚔️',principal:'🔥',defense:'🛡️',conjuration:'🗿',maitrise:'🪓',execution:'☠️',ultime:'👑',horscat:'🌟'};
+function tyInfo(o){
+ var t=(o&&o.type?String(o.type):'').toLowerCase();
+ if(t.indexOf('renf')===0)return['Renforcement','mt0'];
+ if(t.indexOf('trans')===0)return['Transformation','mt1'];
+ if(t.indexOf('sp')===0)return['Spécialisation'+(o.archetype?' · '+o.archetype:''),'mt2'];
+ return[o&&o.type?String(o.type):'Variante','mt0'];
+}
+function pips(r,max){
+ var h='',k;
+ for(k=1;k<=max;k++)h+='<i'+(k<=r?' class="f"':'')+'></i>';
+ return h;
+}
 window.ArbreRendu={
  planifier:function(def){
   const M=window.ArbreCompetences;
@@ -26,34 +39,28 @@ window.ArbreRendu={
    const r=M.rang(def,st,cd.id);
    const verr=M.raisonVerrou(def,st,ctx,cd);
    const eq=opts.equipInfo?opts.equipInfo(cd.id):null;
+   const emo=opts.icone?opts.icone(cd.id):'';
    detailH+='<div class="arb-detail" id="arbDetail">';
-   detailH+='<div class="arb-dhead"><h4>'+esc(cd.nom)+' <span class="arb-rk2">'+r+'/'+c.rangMax+'</span></h4>'+(eq?'<span class="arb-badge">'+(eq.actif?'équipée · ':'')+esc(eq.label)+'</span>':'')+'</div>';
+   detailH+='<div class="arb-dtop"><span class="arb-dico">'+emo+'</span><div class="arb-dhead"><h4>'+esc(cd.nom)+'</h4><span class="arb-rk2">Rang <b>'+r+'/'+c.rangMax+'</b></span><span class="arb-pips">'+pips(r,c.rangMax)+'</span></div>'+(eq?'<span class="arb-badge arb-deq">'+(eq.actif?'✔ équipée · ':'')+esc(eq.label)+'</span>':'')+'</div>';
    detailH+='<p class="arb-dd">'+esc(cd.desc||'')+'</p>';
    const mjOk=M.peutChoisirMajeur(def,st,cd);
-   detailH+='<div class="arb-dsec"><b>Variantes majeures <span class="arb-badge">rang 5 requis · une seule équipée</span></b><div class="arb-optrow">';
+   detailH+='<div class="arb-dsec"><b>Variantes majeures <span class="arb-badge">une seule équipée</span></b><div class="arb-optrow">';
    (cd.majeurs||[]).forEach(function(o,i){
     const act=st.majeur&&st.majeur[cd.id]===i;
-    const ty=o.type?o.type+(o.archetype?' '+o.archetype:''):null;
-    detailH+='<button type="button" class="arb-opt maj'+(act?' on':'')+(mjOk?'':' off')+'" data-id="'+esc(cd.id)+'" data-i="'+i+'" title="'+esc((ty?'['+ty+'] ':'')+o.d)+'">'+esc((ty?ty+' : ':'')+o.nom)+'</button>';
+    const ty=tyInfo(o);
+    detailH+='<button type="button" class="arb-opt maj '+ty[1]+(act?' on':'')+(mjOk?'':' off')+'" data-id="'+esc(cd.id)+'" data-i="'+i+'" title="'+esc(o.d)+'"><span class="arb-ty">'+esc(ty[0])+'</span><b>'+esc(o.nom)+'</b><small>'+esc(o.d)+'</small>'+(act?'<span class="arb-st">✔ Équipée</span>':'')+'</button>';
    });
-   detailH+='</div>';
-   const mj=st.majeur&&st.majeur[cd.id];
-   if(mj!=null&&cd.majeurs&&cd.majeurs[mj])detailH+='<p class="arb-de">✔ '+esc(cd.majeurs[mj].nom)+' — '+esc(cd.majeurs[mj].d)+'</p>';
-   detailH+='</div>';
+   detailH+='</div></div>';
    const mnOk=M.peutChoisirMineure(def,st,cd);
-   detailH+='<div class="arb-dsec"><b>Améliorations passives <span class="arb-badge">activées au rang '+c.rangMineure+'</span></b>';
+   const mn=(st.mineur&&st.mineur[cd.id])||[];
+   detailH+='<div class="arb-dsec"><b>Améliorations passives <span class="arb-badge">actives au rang '+c.rangMineure+'</span></b>';
    (cd.mineures||[]).forEach(function(pair,p2){
     detailH+='<div class="arb-optrow">';
     pair.forEach(function(o,i){
-     const cur=(st.mineur&&st.mineur[cd.id]||[])[p2];
-     const act=cur===i;
-     detailH+='<button type="button" class="arb-opt min'+(act?' on':'')+(mnOk?'':' off')+'" data-id="'+esc(cd.id)+'" data-p="'+p2+'" data-i="'+i+'" title="'+esc(o.d)+'">'+esc(o.nom)+'</button>';
+     const act=mn[p2]===i;
+     detailH+='<button type="button" class="arb-opt min'+(act?' on':'')+(mnOk?'':' off')+'" data-id="'+esc(cd.id)+'" data-p="'+p2+'" data-i="'+i+'" title="'+esc(o.d)+'"><b>'+esc(o.nom)+'</b><small>'+esc(o.d)+'</small>'+(act?'<span class="arb-st">✔ Activée</span>':'')+'</button>';
     });
     detailH+='</div>';
-   });
-   const mn=(st.mineur&&st.mineur[cd.id])||[];
-   (cd.mineures||[]).forEach(function(pair,p2){
-    if(mn[p2]!=null&&pair[mn[p2]])detailH+='<p class="arb-de">✔ '+esc(pair[mn[p2]].nom)+' — '+esc(pair[mn[p2]].d)+'</p>';
    });
    detailH+='</div>';
    detailH+='<div class="arb-dbtns">';
@@ -69,15 +76,17 @@ window.ArbreRendu={
   plan.forEach(function(sec){
    const statut=M.statutCluster(def,st,ctx,sec.cluster);
    h+='<section class="arb-sec'+(statut==='ok'?'':' arb-loc')+'" data-cluster="'+esc(sec.cluster.id)+'">';
-   h+='<div class="arb-chead"><b>'+esc(sec.cluster.nom)+(sec.hors?' <span class="arb-badge">capacité conservée</span>':'')+'</b><span class="arb-badge">'+(sec.cluster.niveau>1?'Niv. '+sec.cluster.niveau:'Niv. 1')+(sec.cluster.gate&&sec.cluster.gate.pointsTotaux?' · '+sec.cluster.gate.pointsTotaux+' pt(s)':'')+'</span></div>';
+   h+='<div class="arb-chead"><span class="arb-cemo">'+(CEMO[sec.cluster.id]||'⭐')+'</span><b>'+esc(sec.cluster.nom)+'</b><span class="arb-badge">'+(sec.cluster.niveau>1?'Niveau '+sec.cluster.niveau:'Niveau 1')+(sec.cluster.gate&&sec.cluster.gate.pointsTotaux?' · '+sec.cluster.gate.pointsTotaux+' pt(s) au total':'')+'</span><span class="arb-cnum">'+sec.competences.length+' compétence'+(sec.competences.length>1?'s':'')+'</span>'+(statut!=='ok'?'<span class="arb-clocked">🔒 Niveau '+sec.cluster.niveau+' requis</span>':'')+'</div>';
    h+='<div class="arb-cols">';
    sec.competences.forEach(function(cd){
     const r=M.rang(def,st,cd.id);
     const verr=M.raisonVerrou(def,st,ctx,cd);
     const eq=opts.equipInfo?opts.equipInfo(cd.id):null;
     h+='<div class="arb-col'+(r>0?' arb-on':'')+(cd.id===sel?' arb-sel':'')+(verr?' arb-loc':'')+'" data-col="'+esc(cd.id)+'">';
-    h+='<div class="arb-noeud" data-id="'+esc(cd.id)+'">'+(opts.icone?opts.icone(cd.id):'')+(verr?'<span class="arb-lock">🔒</span>':'')+(eq&&eq.actif?'<span class="arb-eq">✓</span>':'')+'<span class="arb-rk">'+r+'/'+c.rangMax+'</span></div>';
+    h+='<div class="arb-noeud" data-id="'+esc(cd.id)+'">'+(opts.icone?opts.icone(cd.id):'')+(verr?'<span class="arb-lock">🔒</span>':'')+(eq&&eq.actif?'<span class="arb-eq">✔</span>':'')+'</div>';
+    h+='<span class="arb-pips">'+pips(r,c.rangMax)+'</span>';
     h+='<span class="arb-nom">'+esc(cd.nom)+'</span>';
+    if(verr)h+='<span class="arb-nlv">Niveau '+sec.cluster.niveau+' requis</span>';
     h+='</div>';
    });
    h+='</div></section>';
