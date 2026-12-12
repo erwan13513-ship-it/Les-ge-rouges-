@@ -1218,22 +1218,15 @@ function rspSorcererTree(){
  const spent=Object.values(SKR).reduce((a,b)=>a+(Number(b)||0),0);
  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const statLabel=p=>p.name||p.label;
- let nodes='',lines='';
- const center=310, radii=[86,128,170,212,254,286];
+ let cols='';
  groups.forEach((list,ri)=>{
-   const radius=radii[ri];
-   const count=list.length;
-   list.forEach((s,j)=>{
-     const angle=(-90+(count===1?0:j*360/count)+(ri%2?18:0))*Math.PI/180;
-     const x=center+Math.cos(angle)*radius, y=center+Math.sin(angle)*radius;
-     const r=rank(s.id), locked=p.lvl<req[ri], color=colors[pathIndex];
-     lines+=`<line x1="${center}" y1="${center}" x2="${x}" y2="${y}" class="skill-link ${r?'learned':''}" style="--path-color:${color}"/>`;
-     nodes+=`<button class="skill-node ${locked?'locked':r?'learned':'available'} ${s.id===selId?'selected':''}" data-skill="${s.id}" style="left:${(x/620*100).toFixed(4)}%;top:${(y/620*100).toFixed(4)}%;--path-color:${color}" aria-label="${esc(s.name)}">
-       <span class="node-glyph">${icons[s.category]||'✦'}</span><small>${esc(s.name)}</small><i>${r?'Rang '+r:locked?'Niv. '+req[ri]:'À apprendre'}</i>
-     </button>`;
-   });
+   const locked=p.lvl<req[ri], color=colors[pathIndex];
+   const items=list.map(s=>{
+     const r=rank(s.id);
+     return `<button class="skill-node ${locked?'locked':r?'learned':'available'} ${s.id===selId?'selected':''}" data-skill="${s.id}" style="--path-color:${color}" aria-label="${esc(s.name)}"><span class="node-img">${IC[s.id]?ico(s.id):(icons[s.category]||'✦')}</span><span class="node-txt"><small>${esc(s.name)}</small><i>${r?'Rang '+r:locked?'Niv. '+req[ri]:'À apprendre'}</i></span></button>`;
+   }).join('');
+   cols+=`<div class="skill-col ${locked?'col-locked':''}"><div class="skill-col-head"><i>${ri+1}</i><div class="skill-col-title"><span>${esc(cats[ri].label)}</span><em>Niveau ${req[ri]}</em></div></div><div class="skill-col-list">${items}</div></div>`;
  });
- const rings=radii.map((r,i)=>`<circle cx="${center}" cy="${center}" r="${r}" class="tree-ring ring-${i}"/>`).join('');
  const pathTabs=paths.map((p,i)=>`<button class="path-tab ${i===pathIndex?'active':''}" data-path="${i}" style="--path-color:${colors[i]}"><span>${['🔥','❄','ϟ','✧'][i]}</span>${esc(p.label)}</button>`).join('');
  let detail='<div class="skill-empty">Sélectionne un nœud pour découvrir sa compétence.</div>';
  if(current){
@@ -1258,12 +1251,10 @@ function rspSorcererTree(){
    <div class="tree-toolbar"><div><b>LES ÂGES ROUGES</b><small>Arbre des compétences du Sorcier</small></div><div class="tree-points"><span>Compétences : ${learned}/30</span><b>Points disponibles : ${pts}</b><button id="treeReset" type="button">Réinitialiser les points</button></div></div>
    <div class="tree-path-tabs">${pathTabs}</div>
    <div class="tree-main">
-    <div class="tree-stage"><div class="tree-orbit"><svg viewBox="0 0 620 620" class="tree-svg"><defs><radialGradient id="treeCore"><stop stop-color="#f8e6ff"/><stop offset=".18" stop-color="#a97be2"/><stop offset=".48" stop-color="#39244f"/><stop offset="1" stop-color="#100b1b"/></radialGradient><filter id="treeGlow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>${rings}${lines}<circle cx="310" cy="310" r="44" class="core-halo"/><circle cx="310" cy="310" r="35" fill="url(#treeCore)" stroke="#e6c991" stroke-width="2"/><path d="M310 282 L319 301 L338 310 L319 319 L310 338 L301 319 L282 310 L301 301Z" fill="#f3dfb2" stroke="#fff0d0" stroke-width="1.5"/><circle cx="310" cy="310" r="7" fill="#6d42a0"/></svg>${nodes}</div>
-     <div class="ring-legend">${cats.map((c,i)=>`<span><i>${i+1}</i>${esc(c.label)}${p.lvl<req[i]?' · Niv. '+req[i]:''}</span>`).join('')}</div>
-    </div>
+    <div class="tree-stage"><div class="tree-columns">${cols}</div>
     <aside class="tree-detail-panel">${detail}</aside>
    </div>
-   <div class="tree-footer"><span>Les anneaux représentent les six catégories de compétences.</span><span>Les variantes majeures se débloquent au rang 5.</span></div>
+   <div class="tree-footer"><span>Chaque colonne regroupe une catégorie de compétences.</span><span>Les variantes majeures se débloquent au rang 5.</span></div>
   </div>`;
  const rerender=()=>{rsp();};
  const rst=$('treeReset');if(rst)rst.onclick=()=>{if(!confirm("Récupérer tous les points dépensés dans l'arbre du Sorcier ? Les compétences équipées seront déséquipées si nécessaire."))return;const ids=new Set(skills.map(s=>s.id));let back=0;for(const id in SKR)if(ids.has(id)){back+=SKR[id];delete SKR[id]}for(const id in state.passives){const a=state.passives[id]||[];back+=a.filter(Boolean).length}state.passives={};state.variant={};pts+=back;if(act&&!SKR[act])act='';if(actC&&!SKR[actC])actC='';if(actM&&!SKR[actM])actM='';if(actU&&!SKR[actU])actU='';if(actD&&!SKR[actD])actD='';if(actJ&&!SKR[actJ])actJ='';rs();save();rsp()};
@@ -2418,23 +2409,24 @@ function barVar(d,dd,L,ma,mp,r){const id=d.id,v=barMaj(id);if(v<0)return;const a
 .path-tab span{margin-right:7px;color:var(--path-color);font-size:16px}
 .path-tab.active{border-color:var(--path-color);box-shadow:0 0 15px color-mix(in srgb,var(--path-color) 45%,transparent),inset 0 0 12px rgba(255,255,255,.08);color:#fff}
 .tree-main{display:grid;grid-template-columns:minmax(360px,1.15fr) minmax(280px,.85fr);gap:14px;flex:1;min-height:0}
-.tree-stage{position:relative;display:flex;align-items:center;justify-content:center;min-height:0;overflow:hidden;border:1px solid rgba(177,143,224,.22);border-radius:16px;background:radial-gradient(ellipse at 50% 47%,rgba(98,66,144,.25),rgba(14,10,26,.96) 68%),repeating-radial-gradient(circle at center,transparent 0 58px,rgba(209,185,239,.035) 59px 60px)}
-.tree-orbit{position:relative;width:min(100%,620px);aspect-ratio:1;max-height:100%;flex:none}
-.tree-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.tree-ring{fill:none;stroke:rgba(196,166,232,.23);stroke-width:1.2;stroke-dasharray:2 8}
-.ring-0{stroke:rgba(237,213,167,.52);stroke-width:2}.ring-5{stroke:rgba(197,164,244,.36);stroke-width:2}
-.skill-link{stroke:rgba(174,142,213,.24);stroke-width:1.5;stroke-dasharray:3 7}.skill-link.learned{stroke:var(--path-color);stroke-width:2.5;filter:url(#treeGlow);stroke-dasharray:none}
-.core-halo{fill:rgba(179,133,236,.08);stroke:rgba(227,199,255,.65);stroke-width:1.4;filter:url(#treeGlow)}
-.skill-node{position:absolute;transform:translate(-50%,-50%);width:clamp(34px,8.5%,58px);height:clamp(34px,8.5%,58px);border-radius:50%;border:1px solid rgba(226,205,248,.7);background:radial-gradient(circle at 35% 25%,#57476f,#211831 68%,#0a0712);color:#f7ecff;box-shadow:0 0 0 3px rgba(9,6,17,.92),0 4px 12px #000,0 0 14px color-mix(in srgb,var(--path-color) 35%,transparent);display:flex;align-items:center;justify-content:center;flex-direction:column;padding:3px;z-index:2}
-.skill-node .node-glyph{font-size:clamp(13px,3vw,20px);text-shadow:0 0 10px var(--path-color)}
-.skill-node small{position:absolute;top:calc(100% + 5px);width:clamp(66px,17%,104px);text-align:center;font:700 10px system-ui;color:#f2e9ff;text-shadow:0 2px 4px #000;pointer-events:none}
-.skill-node i{position:absolute;top:100%;margin-top:clamp(14px,3.2vw,20px);font:9px system-ui;color:#d4c2ed;white-space:nowrap;font-style:normal}
-.skill-node.learned{border:2px solid #f3d9a5;background:radial-gradient(circle at 35% 25%,#8667a9,#302043 72%);box-shadow:0 0 0 3px #100a1b,0 0 18px var(--path-color)}
-.skill-node.selected{outline:2px solid #fff0c8;outline-offset:5px;z-index:5}
-.skill-node.locked{filter:grayscale(.8);opacity:.5}
-.ring-legend{position:absolute;left:8px;bottom:8px;display:flex;flex-wrap:wrap;gap:5px;max-width:230px;pointer-events:none}
-.ring-legend span{font:9px system-ui;color:#c8b9dd;background:rgba(10,7,18,.78);border:1px solid rgba(191,165,227,.2);padding:3px 6px;border-radius:8px}
-.ring-legend i{font-style:normal;color:#f1d49a;margin-right:4px}
+.tree-stage{position:relative;min-height:0;overflow:auto;border:1px solid rgba(177,143,224,.22);border-radius:16px;background:radial-gradient(ellipse at 50% 0%,rgba(98,66,144,.18),rgba(14,10,26,.96) 70%)}
+.tree-columns{display:grid;grid-template-columns:repeat(6,minmax(150px,1fr));gap:10px;min-width:930px;padding:12px;align-items:stretch}
+.skill-col{display:flex;flex-direction:column;min-width:0;border:1px solid rgba(191,165,227,.16);border-radius:14px;background:rgba(16,11,27,.55);overflow:hidden}
+.skill-col.col-locked{opacity:.55}
+.skill-col-head{display:flex;align-items:center;gap:8px;padding:9px 10px;border-bottom:1px solid rgba(191,165,227,.16);background:linear-gradient(180deg,rgba(103,71,150,.28),rgba(23,16,38,.4))}
+.skill-col-head i{flex:none;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 11px system-ui;font-style:normal;color:#1b1030;background:linear-gradient(135deg,#f3dfb2,#c9a86a)}
+.skill-col-title span{display:block;font:700 11px system-ui;color:#f2e9ff;letter-spacing:.4px;text-transform:uppercase}
+.skill-col-title em{display:block;font:10px system-ui;font-style:normal;color:#c9b6e4}
+.skill-col-list{display:flex;flex-direction:column;gap:7px;padding:10px}
+.skill-node{position:relative;display:flex;align-items:center;gap:9px;width:100%;text-align:left;border:1px solid rgba(226,205,248,.5);border-radius:12px;background:linear-gradient(135deg,rgba(87,71,111,.85),rgba(33,24,49,.92));color:#f7ecff;box-shadow:0 3px 10px rgba(0,0,0,.5);padding:7px 9px;cursor:pointer;z-index:2}
+.skill-node .node-img{flex:none;width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:10px;background:rgba(10,7,18,.6);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.skill-node .node-img svg{width:36px;height:36px;display:block}
+.skill-node .node-txt{display:flex;flex-direction:column;min-width:0}
+.skill-node small{font:700 11px system-ui;color:#f2e9ff;line-height:1.25}
+.skill-node i{font:10px system-ui;color:#d4c2ed;font-style:normal;margin-top:2px}
+.skill-node.learned{border-color:#f3d9a5;background:linear-gradient(135deg,rgba(134,103,169,.9),rgba(48,32,67,.95));box-shadow:0 0 12px color-mix(in srgb,var(--path-color) 45%,transparent)}
+.skill-node.selected{outline:2px solid #fff0c8;outline-offset:2px}
+.skill-node.locked{filter:grayscale(.8);opacity:.55}
 .tree-detail-panel{min-width:0;overflow:auto;border:1px solid rgba(191,161,229,.32);border-radius:14px;background:linear-gradient(145deg,rgba(39,29,57,.95),rgba(13,10,23,.98));padding:16px;box-shadow:inset 0 0 35px rgba(128,87,177,.12)}
 .skill-detail h2{font-size:25px;margin:6px 0;color:#f3dfb8;text-shadow:0 0 16px rgba(221,185,255,.24)}
 .detail-eyebrow{font:11px system-ui;text-transform:uppercase;letter-spacing:1.5px;color:#c1a8e4}
@@ -2455,20 +2447,16 @@ function barVar(d,dd,L,ma,mp,r){const id=d.id,v=barMaj(id);if(v<0)return;const a
 .major-variant{display:block}.major-variant em{display:block;margin-top:6px}
 .skill-empty{color:#c8badb;font:14px system-ui;padding:20px}
 .tree-footer{display:flex;justify-content:space-between;color:#9e8cb9;font:10px system-ui;padding:0 6px}
-@media(max-width:900px) and (orientation:landscape){.tree-orbit{width:min(100%,620px);max-height:100%}.tree-stage{min-width:0}.skill-node small{font-size:clamp(7px,1.2vw,10px)}.skill-node i{font-size:clamp(7px,1vw,9px)}.tree-detail-panel{font-size:12px}.skill-detail h2{font-size:clamp(16px,2.4vw,23px)}.tree-footer{font-size:9px}}
-@media(max-width:760px){#sp .card{padding:8px!important;width:98vw!important;height:96vh!important}.tree-main{grid-template-columns:minmax(0,1fr) minmax(250px,.85fr);gap:7px}.tree-detail-panel{padding:9px}.skill-node{width:48px;height:48px}.skill-node small{font-size:8px;width:78px}.skill-node i{font-size:8px}.tree-points{gap:7px;font-size:10px}.path-tab{padding:6px 10px;font-size:11px}.skill-detail h2{font-size:18px}}
+@media(max-width:900px) and (orientation:landscape){.tree-columns{min-width:820px;gap:8px;padding:9px}.skill-node{padding:5px 8px;gap:7px}.skill-node .node-img{width:32px;height:32px}.skill-node .node-img svg{width:28px;height:28px}.tree-detail-panel{font-size:12px}.skill-detail h2{font-size:clamp(16px,2.4vw,23px)}.tree-footer{font-size:9px}}
+@media(max-width:760px){#sp .card{padding:8px!important;width:98vw!important;height:96vh!important}.tree-main{grid-template-columns:minmax(0,1fr) minmax(250px,.85fr);gap:7px}.tree-detail-panel{padding:9px}.skill-node{padding:5px 7px;gap:7px}.skill-node .node-img{width:32px;height:32px}.skill-node .node-img svg{width:28px;height:28px}.skill-node small{font-size:10px}.skill-node i{font-size:9px}.tree-points{gap:7px;font-size:10px}.path-tab{padding:6px 10px;font-size:11px}.skill-detail h2{font-size:18px}}
 @media(max-height:460px){.tree-toolbar{display:none}.tree-path-tabs{gap:4px}.path-tab{padding:4px 8px}.tree-footer{display:none}.tree-main{grid-template-columns:minmax(0,1fr) minmax(240px,.8fr)}}
 /* Arbre des compétences plein écran */
 #sp .card.tree-full{display:flex;flex-direction:column;width:100vw;height:100vh;height:100dvh;max-height:100vh!important;max-height:100dvh!important;border-radius:0;padding:8px 12px 10px;overflow:hidden}
 #sp .card.tree-full>.top{flex:none}
 #sp .card.tree-full #tr{flex:1;min-height:0;display:flex;overflow:hidden}
 #sp .card.tree-full .sorcerer-tree-shell{flex:1;min-height:0}
-#sp .card.tree-full .tree-orbit{width:min(100cqw,100cqh,900px)}
 @media(max-width:760px){#sp .card.tree-full{width:100vw!important;height:100vh!important;height:100dvh!important;padding:6px 8px 8px}}
-@media(max-width:640px){#sp .card.tree-full .tree-main{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1.15fr) minmax(0,1fr);gap:8px}#sp .card.tree-full .tree-orbit{width:min(100cqw,100cqh)}}
-/* Roue toujours ronde, dimensionnée par la zone réellement disponible */
-#sp .card.tree-full .tree-stage,#sp:has(.sorcerer-tree-shell) .tree-stage{container-type:size}
-#sp .card.tree-full .tree-orbit,#sp:has(.sorcerer-tree-shell) .tree-orbit{width:min(100cqw,100cqh,900px)}
+@media(max-width:640px){#sp .card.tree-full .tree-main{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1.15fr) minmax(0,1fr);gap:8px}.tree-columns{min-width:700px}}
 /* Plein écran de secours si la classe JS manque */
 @supports selector(:has(*)){#sp:has(.sorcerer-tree-shell)>.card{display:flex;flex-direction:column;width:100vw;height:100vh;height:100dvh;max-height:100vh!important;max-height:100dvh!important;border-radius:0;padding:8px 12px 10px;overflow:hidden}#sp:has(.sorcerer-tree-shell)>.card>.top{flex:none}#sp:has(.sorcerer-tree-shell)>.card #tr{flex:1;min-height:0;display:flex;overflow:hidden}#sp:has(.sorcerer-tree-shell)>.card .sorcerer-tree-shell{flex:1;min-height:0}}
 </style>
