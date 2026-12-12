@@ -303,6 +303,16 @@ setTimeout(function(){window.glHide()},20000);glp(20)})();</script></div>
 .arb-sec[data-cluster="ultime"]{--acc:#a86ae8}
 .arb-sec[data-cluster="horscat"]{--acc:#7fb069}
 .arb-sec.arb-loc{opacity:.55}
+.arb-tabs{display:flex;flex-wrap:wrap;gap:7px}
+.arb-tab{--acc:#d9a441;display:flex;flex-direction:column;align-items:center;gap:1px;flex:1 1 96px;min-width:92px;padding:7px 6px 6px;border:1px solid #4a3a32;border-bottom:3px solid #4a3a32;border-radius:11px;background:linear-gradient(180deg,rgba(35,26,14,.6),rgba(12,9,5,.7));color:#e3d3b0;font:inherit;font-size:12px;cursor:pointer}
+.arb-tab .arb-tabo{font-size:16px;line-height:1.2}
+.arb-tab .arb-tabn{font-weight:700;letter-spacing:.4px;text-transform:uppercase;font-size:11px;color:inherit}
+.arb-tab .arb-tabl{font-size:10px;color:#a08c68}
+.arb-tab.on{border-color:var(--acc);border-bottom-color:var(--acc);background:linear-gradient(180deg,rgba(66,48,20,.75),rgba(24,17,8,.9));color:#ffd77a;box-shadow:0 0 12px color-mix(in srgb,var(--acc) 35%,transparent)}
+.arb-tab.on .arb-tabl{color:#e3d3b0}
+.arb-tab.loc{opacity:.6}
+.arb-tab.loc .arb-tabn{color:#c9a99a}
+@media (max-width:560px){.arb-tab{flex:1 1 44%;min-width:44%}}
 .arb-chead{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin-bottom:10px}
 .arb-cemo{font-size:20px;filter:drop-shadow(0 0 6px var(--acc))}
 .arb-chead b{color:var(--acc);letter-spacing:.5px;text-transform:uppercase;font-size:13.5px}
@@ -1224,7 +1234,7 @@ function shp(d){const r=d.rad;return d.sh==='rect'?{len:r*1.8,w:r*.75}:d.sh==='c
 function inShape(d,a,m){const S=shp(d),dx=m.x-p.x,dy=m.y-p.y,c=Math.cos(a),n=Math.sin(a),u=dx*c+dy*n,v=-dx*n+dy*c;if(d.sh==='rect')return u>-10&&u<S.len&&Math.abs(v)<S.w/2+10;const l=Math.hypot(dx,dy);if(l>S.len)return false;if(l<20)return true;let da=Math.atan2(dy,dx)-a;da=Math.atan2(Math.sin(da),Math.cos(da));return Math.abs(da)<S.ha}
 function pd(d){const o=Object.assign({},d);o.mult=(d.mult||1)*(1+pv(d.id,'dmg'));o.rad=d.rad*(1+pv(d.id,'area'));o.cost=Math.round(d.cost*(1-pv(d.id,'cost')));o.sd=1+pv(d.id,'dur');o.ch=1+pv(d.id,'chill');return o}
 function pHtml(id,r){const P=PASS[id];if(!P)return'';const c=SKP[id]||0;return "<div class='pbs'><div class='ph'>Passif"+(r<5?' (rang 5 requis)':' : un seul à la fois')+"</div>"+P.map((q,i)=>"<button class='pb"+(c===i+1?" on":"")+"' data-p='"+(i+1)+"'"+(r<5?" disabled":"")+"><b>"+q.n+"</b>"+q.d+"</button>").join('')+"</div>"}
-let selId=null,tabC=0;let VPS={l:0,t:null,go:1};function vps(){const v=$('tr').querySelector('.vp');if(!v||!v.clientWidth)return;if(VPS.go||VPS.t==null){const h=[[220,400],[590,400],[960,400],[1330,400],[1700,400],[2070,400],[2440,400]][tabC]||[220,400];VPS.l=Math.max(0,h[0]-v.clientWidth/2);VPS.t=Math.max(0,h[1]-v.clientHeight/2);VPS.go=0}v.scrollLeft=VPS.l;v.scrollTop=VPS.t;v.onscroll=()=>{VPS.l=v.scrollLeft;VPS.t=v.scrollTop}}
+let selId=null,tabC=0,sorTab=null;let VPS={l:0,t:null,go:1};function vps(){const v=$('tr').querySelector('.vp');if(!v||!v.clientWidth)return;if(VPS.go||VPS.t==null){const h=[[220,400],[590,400],[960,400],[1330,400],[1700,400],[2070,400],[2440,400]][tabC]||[220,400];VPS.l=Math.max(0,h[0]-v.clientWidth/2);VPS.t=Math.max(0,h[1]-v.clientHeight/2);VPS.go=0}v.scrollLeft=VPS.l;v.scrollTop=VPS.t;v.onscroll=()=>{VPS.l=v.scrollLeft;VPS.t=v.scrollTop}}
 function rspSorcererTree(){
  $('sp').querySelector('.card').classList.add('tree-full');
  const skills=window.SORCERER_SKILLS||[];
@@ -1237,24 +1247,23 @@ function rspSorcererTree(){
  const req=[1,2,3,7,14,20];
  const catIndex=id=>Math.max(0,cats.findIndex(c=>c.id===id));
  const pathIndex=Number(state.path)||0;
- const pathSkills=skills.filter(s=>s.path===pathIndex);
- const groups=cats.map((c,i)=>pathSkills.filter(s=>s.category===c.id));
- const current=selId&&pathSkills.some(s=>s.id===selId)?skills.find(s=>s.id===selId):null;
+ const current=selId&&skills.some(s=>s.id===selId)?skills.find(s=>s.id===selId):null;
  const rank=id=>SKR[id]||0;
  const learned=skills.filter(s=>rank(s.id)>0).length;
  const spent=Object.values(SKR).reduce((a,b)=>a+(Number(b)||0),0);
  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const statLabel=p=>p.name||p.label;
- let cols='';
- groups.forEach((list,ri)=>{
-   const locked=p.lvl<req[ri], color=colors[pathIndex];
-   const items=list.map(s=>{
-     const r=rank(s.id);
-     return `<button class="skill-node ${locked?'locked':r?'learned':'available'} ${s.id===selId?'selected':''}" data-skill="${s.id}" style="--path-color:${color}" aria-label="${esc(s.name)}"><span class="node-img">${arbIconHtml(s.id)||icons[s.category]||'✦'}</span><span class="node-txt"><small>${esc(s.name)}</small><i>${r?'Rang '+r:locked?'Niv. '+req[ri]:'À apprendre'}</i></span></button>`;
+ const allSkills=cats.map((c,ci)=>skills.filter(s=>s.category===c.id));
+ if(sorTab==null||sorTab<0||sorTab>=cats.length)sorTab=Math.max(0,cats.findIndex((c,ci)=>p.lvl>=req[ci]));
+ let items='';
+ {
+   const ri=sorTab,locked=p.lvl<req[ri];
+   items=allSkills[ri].map(s=>{
+     const r=rank(s.id),pi=(s.path==null?0:Number(s.path)||0),color=colors[pi];
+     return `<button class="skill-node ${locked?'locked':r?'learned':'available'} ${s.id===selId?'selected':''}" data-skill="${s.id}" style="--path-color:${color}" aria-label="${esc(s.name)}"><span class="node-img">${arbIconHtml(s.id)||icons[s.category]||'\u2726'}</span><span class="node-txt"><small>${esc(s.name)}</small><em class="node-path">${esc(paths[pi]?.label||'')}</em><i>${r?'Rang '+r:locked?'Niv. '+req[ri]:'\u00c0 apprendre'}</i></span></button>`;
    }).join('');
-   cols+=`<div class="skill-col ${locked?'col-locked':''}"><div class="skill-col-head"><i>${ri+1}</i><div class="skill-col-title"><span>${esc(cats[ri].label)}</span><em>Niveau ${req[ri]}</em></div></div><div class="skill-col-list">${items}</div></div>`;
- });
- const pathTabs=paths.map((p,i)=>`<button class="path-tab ${i===pathIndex?'active':''}" data-path="${i}" style="--path-color:${colors[i]}"><span>${['🔥','❄','ϟ','✧'][i]}</span>${esc(p.label)}</button>`).join('');
+ }
+ const catTabs=cats.map((c,ri)=>`<button type="button" class="tree-cat-tab ${ri===sorTab?'active':''} ${p.lvl<req[ri]?'col-locked':''}" data-cat="${ri}" style="--cat-color:${colors[Math.min(3,ri)]}" aria-selected="${ri===sorTab}"><i>${ri+1}</i><span class="tree-cat-name">${esc(c.label)}</span><span class="tree-cat-lvl">${p.lvl<req[ri]?'\ud83d\udd12 ':''}Niveau ${req[ri]}</span></button>`).join('');
  let detail='';
  if(current){
    const r=rank(current.id),ri=catIndex(current.category),locked=p.lvl<req[ri];
@@ -1263,27 +1272,27 @@ function rspSorcererTree(){
    const v=current.variants||{};
    const vlist=[['ascension',v.ascension],['transmutation',v.transmutation],['mutation',v.mutation]];
    const passiveHtml=(current.passives||[]).map((p,i)=>`<button class="passive-option ${pass[i]?'chosen':''}" data-passive="${i}" ${!r||pass[i]||pts<1?'disabled':''}><span class="passive-check">${pass[i]?'✓':'+'}</span><span><b>${esc(statLabel(p))}</b><small>${esc(p.value)} ${esc(p.label||'')}</small></span><em>${pass[i]?'Activé':'1 point'}</em></button>`).join('');
-   const variantHtml=vlist.map(([key,item])=>`<button class="major-variant ${variant===key?'chosen':''}" data-variant="${key}" ${r<5||variant?'disabled':''}><b>${esc(item?.name||key)}</b><small>${esc(item?.description||'')}</small><em>${variant===key?'Choisie':r<5?'Rang 5 requis':'Choisir cette variante'}</em></button>`).join('');
+   const variantHtml=vlist.map(([key,item])=>`<button class="major-variant ${variant===key?'chosen':''}" data-variant="${key}" ${r<5?'disabled':''}><b>${esc(item?.name||key)}</b><small>${esc(item?.description||'')}</small><em>${variant===key?'\u2713 \u00c9quip\u00e9e \u2014 re-cliquer pour retirer':r<5?'Rang 5 requis':'\u00c9quiper cette variante'}</em></button>`).join('');
    detail=`<div class="skill-detail">
     <div class="detail-eyebrow">${esc(cats[ri]?.label||current.category)} · ${esc(paths[pathIndex]?.label||'')}</div>
     <h2>${esc(current.name)}</h2><p class="skill-desc">${esc(current.description)}</p>
     <div class="detail-progress"><span>Rang ${r}/5</span><span>Niveau requis : ${req[ri]}</span></div>
     <button class="learn-skill" id="learnSkill" ${locked||pts<1||r>=5?'disabled':''}>${r?'Améliorer la compétence':'Débloquer la compétence'} · 1 point</button>${current.category==='base'&&r?`<button class="learn-skill" id="equipBase" ${act===current.id?'disabled':''} style="margin-top:6px">${act===current.id?'✓ Équipée en attaque de base':'Équiper en attaque de base'}</button>`:(current.category==='core'||current.category==='mastery'||current.category==='ultimate')&&r?`<button class="learn-skill" id="equipCore" ${(()=>{const cu=current.category==='core'?actC:current.category==='mastery'?actM:actU,lb=current.category==='core'?'compétence principale':current.category==='mastery'?'maîtrise':'ultime';return cu===current.id?'disabled':''})()} style="margin-top:6px">${(()=>{const cu=current.category==='core'?actC:current.category==='mastery'?actM:actU,lb=current.category==='core'?'compétence principale':current.category==='mastery'?'maîtrise':'ultime';return cu===current.id?'✓ Équipée en '+lb:'Équiper en '+lb})()}</button>`:current.category==='defense'&&r?`<button class="learn-skill" id="equipDef" ${actD===current.id?'disabled':''} style="margin-top:6px">${actD===current.id?'\u2713 Équipée en défense':'Équiper en défense'}</button>`:current.category==='conjuration'&&r?`<button class="learn-skill" id="equipSum" ${actJ===current.id?'disabled':''} style="margin-top:6px">${actJ===current.id?'\u2713 Équipée en invocation':'Équiper en invocation'}</button>`:''}
     <h3>Petits bonus passifs</h3><div class="passive-list">${passiveHtml}</div>
-    <h3>Spécialisation majeure</h3><p class="variant-note">Une seule variante peut être choisie pour cette compétence.</p><div class="variant-list">${variantHtml}</div>
+    <h3>Spécialisation majeure</h3><p class="variant-note">Une seule variante équipée à la fois ; tu peux la changer (ou la retirer) une fois le rang 5 atteint.</p><div class="variant-list">${variantHtml}</div>
    </div>`;
  }
  $('spt').textContent='Arbre des compétences · Sorcier';
  $('tr').innerHTML=`<div class="sorcerer-tree-shell">
    <div class="tree-toolbar"><div><b>LES ÂGES ROUGES</b><small>Arbre des compétences du Sorcier</small></div><div class="tree-points"><span>Compétences : ${learned}/30</span><b>Points disponibles : ${pts}</b><button id="treeReset" type="button">Réinitialiser les points</button></div></div>
-   <div class="tree-path-tabs">${pathTabs}</div>
+   <div class="tree-cat-tabs" role="tablist">${catTabs}</div>
    <div class="tree-main">
-    <div class="tree-stage"><div class="tree-columns">${cols}</div>${detail?'<div class="tree-detail-panel">'+detail+'</div>':''}</div>
-   <div class="tree-footer"><span>Chaque colonne regroupe une catégorie de compétences.</span><span>Les variantes majeures se débloquent au rang 5.</span></div>
+    <div class="tree-stage"><div class="tree-cat-panel" data-cat-panel="${sorTab}">${items}</div>${detail?'<div class="tree-detail-panel">'+detail+'</div>':''}</div>
+   <div class="tree-footer"><span>Chaque onglet regroupe une catégorie de compétences, débloquée par niveau.</span><span>Les variantes majeures se débloquent au rang 5 et restent modifiables.</span></div>
   </div>`;
  const rerender=()=>{rsp();};
  const rst=$('treeReset');if(rst)rst.onclick=()=>{if(!confirm("Récupérer tous les points dépensés dans l'arbre du Sorcier ? Les compétences équipées seront déséquipées si nécessaire."))return;const ids=new Set(skills.map(s=>s.id));let back=0;for(const id in SKR)if(ids.has(id)){back+=SKR[id];delete SKR[id]}for(const id in state.passives){const a=state.passives[id]||[];back+=a.filter(Boolean).length}state.passives={};state.variant={};pts+=back;if(act&&!SKR[act])act='';if(actC&&!SKR[actC])actC='';if(actM&&!SKR[actM])actM='';if(actU&&!SKR[actU])actU='';if(actD&&!SKR[actD])actD='';if(actJ&&!SKR[actJ])actJ='';rs();save();rsp()};
-$('tr').querySelectorAll('[data-path]').forEach(b=>b.onclick=()=>{state.path=Number(b.dataset.path);selId=null;rsp();});
+$('tr').querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{sorTab=Number(b.dataset.cat);selId=null;rsp();});
  $('tr').querySelectorAll('[data-skill]').forEach(b=>b.onclick=()=>{selId=selId===b.dataset.skill?null:b.dataset.skill;rsp();});
  const learn=$('learnSkill');if(learn)learn.onclick=()=>{if(!current||pts<1||p.lvl<req[catIndex(current.category)]||rank(current.id)>=5)return;pts--;SKR[current.id]=rank(current.id)+1;rsp();save();};
 const eq=$('equipBase');if(eq)eq.onclick=()=>{if(!current||!rank(current.id)||current.category!=='base')return;act=current.id;rs();save();rsp();};
@@ -1291,7 +1300,7 @@ const eqc=$('equipCore');if(eqc)eqc.onclick=()=>{if(!current||!rank(current.id))
 const eqd=$('equipDef');if(eqd)eqd.onclick=()=>{if(!current||!rank(current.id)||current.category!=='defense')return;actD=current.id;rs();save();rsp();};
 const eqs=$('equipSum');if(eqs)eqs.onclick=()=>{if(!current||!rank(current.id)||current.category!=='conjuration')return;actJ=current.id;rs();save();rsp();};
  $('tr').querySelectorAll('[data-passive]').forEach(b=>b.onclick=()=>{const i=Number(b.dataset.passive),a=state.passives[current.id]||[];if(!rank(current.id)||a[i]||pts<1)return;pts--;a[i]=true;state.passives[current.id]=a;rsp();save();});
- $('tr').querySelectorAll('[data-variant]').forEach(b=>b.onclick=()=>{if(rank(current.id)<5||state.variant[current.id])return;state.variant[current.id]=b.dataset.variant;rsp();save();});
+ $('tr').querySelectorAll('[data-variant]').forEach(b=>b.onclick=()=>{if(rank(current.id)<5)return;const k=b.dataset.variant;if(state.variant[current.id]===k)delete state.variant[current.id];else state.variant[current.id]=k;rsp();save();});
  skillTreeWarm=true;
 }
 
@@ -2330,7 +2339,7 @@ const _onHit=onHit;onHit=function(s,m){_onHit(s,m);try{if(s.el===1&&arLegPower()
 function arbInitBarbare(c){try{const def=window.ARBRE_BARBARE_DEF,M=window.ArbreCompetences;if(!def||!M)return null;let st=null;if(c&&c.barArbre){try{st=M.normaliserState(def,c.barArbre)}catch(e){st=null}}if(!st)st=M.nouveauState(def);const cf=M.config(def);const allt=Object.assign({},def.competences,def.horsCategories);for(const id in allt){const r=SKR[id]||0;if(r)st.rangs[id]=Math.min(r,cf.rangMax);else delete st.rangs[id];if(SKP[id]!==undefined){const mp={1:[0,0],2:[0,0],3:[0,0],4:[0,0]}[SKP[id]];if(mp&&st.rangs[id]>=cf.rangMineure&&!st.mineur[id])st.mineur[id]=mp;delete SKP[id]}}st=M.normaliserState(def,st);return st}catch(e){return null}}
 let arbBarbareSel=null;
 function arbFixSlotsBar(){try{const def=window.ARBRE_BARBARE_DEF,M=window.ArbreCompetences;if(!def||!M||!ARB_STATE)return;if(act&&!SKR[act]){const o=SK.bar.b.find(x=>rk(x.id));if(o)act=o.id}if(actC&&!SKR[actC]){const o=SK.bar.c.find(x=>rk(x.id));actC=o?o.id:''}if(actD&&!SKR[actD]){const o=SK.bar.d.find(x=>rk(x.id));actD=o?o.id:''}if(actJ&&!SKR[actJ]){const o=SK.bar.j.find(x=>rk(x.id));actJ=o?o.id:''}if(actM&&!SKR[actM]){const o=(SK.bar.m||[]).find(x=>rk(x.id));actM=o?o.id:''}if(actX&&!SKR[actX]){const o=(SK.bar.x||[]).find(x=>rk(x.id));actX=o?o.id:''}if(actU&&!SKR[actU]){const o=(SK.bar.u||[]).find(x=>rk(x.id));actU=o?o.id:''}}catch(e){}}
-function rspBarbareArbre(){try{const def=window.ARBRE_BARBARE_DEF,M=window.ArbreCompetences,RD=window.ArbreRendu;if(!def||!M||!RD||!ARB_STATE)return;$('sp').querySelector('.card').classList.add('tree-full');$('spt').textContent='Arbre du Barbare';const ctx={niveau:p.lvl};const host=$('tr');RD.rendre(def,ARB_STATE,ctx,host,{icone:id=>arbIconHtml(id)||'',selection:arbBarbareSel,onSelection:id=>{arbBarbareSel=arbBarbareSel===id?null:id;rspBarbareArbre()},equipInfo:id=>{const c=M.competence(def,id);if(!c)return null;if(c.cluster==='basique')return{label:'attaque de base',actif:act===id};if(c.cluster==='principal')return{label:'compétence principale',actif:actC===id};if(c.cluster==='defense')return{label:'défense',actif:actD===id};if(c.cluster==='conjuration')return{label:'invocation',actif:actJ===id};if(c.cluster==='maitrise')return{label:'ma\u00eetrise',actif:actM===id};if(c.cluster==='execution')return{label:'ex\u00e9cution',actif:actX===id};if(c.cluster==='ultime')return{label:'ultime',actif:actU===id};return null},points:()=>({depenses:M.pointsTotaux(def,ARB_STATE),max:M.pointsTotaux(def,ARB_STATE)+pts}),actions:{apprendre:id=>{if(pts<1)return;const cd=M.competence(def,id);if(!M.apprendre(def,ARB_STATE,ctx,cd))return;SKR[id]=M.rang(def,ARB_STATE,id);rs();save();rspBarbareArbre()},oublier:id=>{const cd=M.competence(def,id);const r=M.oublier(def,ARB_STATE,ctx,cd);if(!r)return;if(M.rang(def,ARB_STATE,id))SKR[id]=M.rang(def,ARB_STATE,id);else delete SKR[id];arbFixSlotsBar();rs();save();rspBarbareArbre()},majeur:(id,i)=>{const cd=M.competence(def,id);if(!M.choisirMajeur(def,ARB_STATE,ctx,cd,i))return;save();rspBarbareArbre()},mineure:(id,p2,i)=>{const cd=M.competence(def,id);if(!M.choisirMineure(def,ARB_STATE,ctx,cd,p2,i))return;save();rspBarbareArbre()},equiper:id=>{const c=M.competence(def,id);if(!c||!M.rang(def,ARB_STATE,id))return;if(c.cluster==='basique')act=id;else if(c.cluster==='principal')actC=id;else if(c.cluster==='defense')actD=id;else if(c.cluster==='conjuration')actJ=id;else if(c.cluster==='maitrise')actM=id;else if(c.cluster==='execution')actX=id;else if(c.cluster==='ultime')actU=id;else return;rs();save();rspBarbareArbre()},reset:()=>{if(!confirm("Récupérer tous les points dépensés dans l'arbre du Barbare ? Les compétences équipées seront déséquipées si nécessaire."))return;let back=0;const allt2=Object.assign({},def.competences,def.horsCategories);for(const id in allt2){back+=M.rang(def,ARB_STATE,id);delete SKR[id]}ARB_STATE=M.nouveauState(def);pts+=back;arbBarbareSel=null;arbFixSlotsBar();rs();save();rspBarbareArbre()}}})}catch(e){}}
+function rspBarbareArbre(){try{const def=window.ARBRE_BARBARE_DEF,M=window.ArbreCompetences,RD=window.ArbreRendu;if(!def||!M||!RD||!ARB_STATE)return;$('sp').querySelector('.card').classList.add('tree-full');$('spt').textContent='Arbre du Barbare';const ctx={niveau:p.lvl};const host=$('tr');RD.rendre(def,ARB_STATE,ctx,host,{icone:id=>arbIconHtml(id)||'',selection:arbBarbareSel,onSelection:id=>{arbBarbareSel=arbBarbareSel===id?null:id;rspBarbareArbre()},onOnglet:()=>{rspBarbareArbre()},equipInfo:id=>{const c=M.competence(def,id);if(!c)return null;if(c.cluster==='basique')return{label:'attaque de base',actif:act===id};if(c.cluster==='principal')return{label:'compétence principale',actif:actC===id};if(c.cluster==='defense')return{label:'défense',actif:actD===id};if(c.cluster==='conjuration')return{label:'invocation',actif:actJ===id};if(c.cluster==='maitrise')return{label:'ma\u00eetrise',actif:actM===id};if(c.cluster==='execution')return{label:'ex\u00e9cution',actif:actX===id};if(c.cluster==='ultime')return{label:'ultime',actif:actU===id};return null},points:()=>({depenses:M.pointsTotaux(def,ARB_STATE),max:M.pointsTotaux(def,ARB_STATE)+pts}),actions:{apprendre:id=>{if(pts<1)return;const cd=M.competence(def,id);if(!M.apprendre(def,ARB_STATE,ctx,cd))return;SKR[id]=M.rang(def,ARB_STATE,id);rs();save();rspBarbareArbre()},oublier:id=>{const cd=M.competence(def,id);const r=M.oublier(def,ARB_STATE,ctx,cd);if(!r)return;if(M.rang(def,ARB_STATE,id))SKR[id]=M.rang(def,ARB_STATE,id);else delete SKR[id];arbFixSlotsBar();rs();save();rspBarbareArbre()},majeur:(id,i)=>{const cd=M.competence(def,id);if(!M.choisirMajeur(def,ARB_STATE,ctx,cd,i))return;save();rspBarbareArbre()},mineure:(id,p2,i)=>{const cd=M.competence(def,id);if(!M.choisirMineure(def,ARB_STATE,ctx,cd,p2,i))return;save();rspBarbareArbre()},equiper:id=>{const c=M.competence(def,id);if(!c||!M.rang(def,ARB_STATE,id))return;if(c.cluster==='basique')act=id;else if(c.cluster==='principal')actC=id;else if(c.cluster==='defense')actD=id;else if(c.cluster==='conjuration')actJ=id;else if(c.cluster==='maitrise')actM=id;else if(c.cluster==='execution')actX=id;else if(c.cluster==='ultime')actU=id;else return;rs();save();rspBarbareArbre()},reset:()=>{if(!confirm("Récupérer tous les points dépensés dans l'arbre du Barbare ? Les compétences équipées seront déséquipées si nécessaire."))return;let back=0;const allt2=Object.assign({},def.competences,def.horsCategories);for(const id in allt2){back+=M.rang(def,ARB_STATE,id);delete SKR[id]}ARB_STATE=M.nouveauState(def);pts+=back;arbBarbareSel=null;arbFixSlotsBar();rs();save();rspBarbareArbre()}}})}catch(e){}}
 const _pvArb=pv;pv=function(id,k){let v=_pvArb(id,k);try{if(cls==='bar'&&ARB_STATE&&window.ARBRE_BARBARE_DEF&&window.ArbreCompetences)v+=window.ArbreCompetences.bonus(window.ARBRE_BARBARE_DEF,ARB_STATE,id,k)}catch(e){}return v};function barMaj(id){try{if(cls==='bar'&&ARB_STATE&&ARB_STATE.majeur&&ARB_STATE.majeur[id]!=null)return ARB_STATE.majeur[id]}catch(e){}return -1}
 function barVuln(m,t,inc){if(!m||m.hp<=0)return;m.vuln=Math.max(m.vuln||0,t);m.vulnV=Math.min(1.2,(m.vulnV||0)+(inc==null?.15:inc))}
 function barArc(x,y,a,z,len,ha){const dx=z.x-x,dy=z.y-y,l=Math.hypot(dx,dy);if(l>len)return false;let da=Math.atan2(dy,dx)-a;da=Math.atan2(Math.sin(da),Math.cos(da));return Math.abs(da)<ha}
@@ -2440,6 +2449,15 @@ function barVar(d,dd,L,ma,mp,r){const id=d.id,v=barMaj(id);if(v<0)return;const a
 .tree-main{display:flex;flex-direction:column;gap:0;flex:1;min-height:0}
 .tree-stage{position:relative;min-height:0;overflow:auto;border:1px solid rgba(177,143,224,.22);border-radius:16px;background:radial-gradient(ellipse at 50% 0%,rgba(98,66,144,.18),rgba(14,10,26,.96) 70%)}
 .tree-columns{display:grid;grid-template-columns:repeat(6,minmax(150px,1fr));gap:10px;min-width:930px;padding:12px;align-items:stretch}
+.tree-cat-tabs{display:flex;flex-wrap:wrap;gap:7px;padding:2px 4px}
+.tree-cat-tab{--cat-color:#bb9aff;display:flex;flex-direction:column;align-items:center;gap:2px;flex:1 1 118px;min-width:108px;padding:8px 6px;border:1px solid rgba(196,164,231,.28);border-bottom:3px solid rgba(196,164,231,.28);border-radius:11px;background:linear-gradient(#2c2140,#171124);color:#e8ddf5;font:12px system-ui;cursor:pointer}
+.tree-cat-tab i{flex:none;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 10px system-ui;font-style:normal;color:#1b1030;background:linear-gradient(135deg,#f3dfb2,#c9a86a)}
+.tree-cat-tab .tree-cat-name{font-weight:700;font-size:10.5px;letter-spacing:.4px;text-transform:uppercase;text-align:center}
+.tree-cat-tab .tree-cat-lvl{font-size:9.5px;color:#c9b6e4}
+.tree-cat-tab.active{border-color:var(--cat-color);border-bottom-color:var(--cat-color);box-shadow:0 0 15px color-mix(in srgb,var(--cat-color) 40%,transparent);color:#fff}
+.tree-cat-tab.col-locked{opacity:.6}
+.tree-cat-panel{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:9px;padding:12px;min-width:0}
+.skill-node .node-path{font:9.5px system-ui;font-style:normal;color:var(--path-color);letter-spacing:.5px;text-transform:uppercase;margin-top:1px}
 .skill-col{display:flex;flex-direction:column;min-width:0;border:1px solid rgba(191,165,227,.16);border-radius:14px;background:rgba(16,11,27,.55);overflow:hidden}
 .skill-col.col-locked{opacity:.55}
 .skill-col-head{display:flex;align-items:center;gap:8px;padding:9px 10px;border-bottom:1px solid rgba(191,165,227,.16);background:linear-gradient(180deg,rgba(103,71,150,.28),rgba(23,16,38,.4))}
@@ -2476,16 +2494,16 @@ function barVar(d,dd,L,ma,mp,r){const id=d.id,v=barMaj(id);if(v<0)return;const a
 .major-variant{display:block}.major-variant em{display:block;margin-top:6px}
 .skill-empty{color:#c8badb;font:14px system-ui;padding:20px}
 .tree-footer{display:flex;justify-content:space-between;color:#9e8cb9;font:10px system-ui;padding:0 6px}
-@media(max-width:900px) and (orientation:landscape){.tree-columns{min-width:820px;gap:8px;padding:9px}.skill-node{padding:5px 8px;gap:7px}.skill-node .node-img{width:32px;height:32px}.skill-node .node-img svg{width:28px;height:28px}.tree-detail-panel{font-size:12px}.skill-detail h2{font-size:clamp(16px,2.4vw,23px)}.tree-footer{font-size:9px}}
-@media(max-width:760px){#sp .card{padding:8px!important;width:98vw!important;height:96vh!important}.tree-main{gap:7px}.tree-detail-panel{padding:9px}.skill-node{padding:5px 7px;gap:7px}.skill-node .node-img{width:32px;height:32px}.skill-node .node-img svg{width:28px;height:28px}.skill-node small{font-size:10px}.skill-node i{font-size:9px}.tree-points{gap:7px;font-size:10px}.path-tab{padding:6px 10px;font-size:11px}.skill-detail h2{font-size:18px}}
-@media(max-height:460px){.tree-toolbar{display:none}.tree-path-tabs{gap:4px}.path-tab{padding:4px 8px}.tree-footer{display:none}.tree-main{gap:6px}}
+@media(max-width:900px) and (orientation:landscape){.tree-columns{min-width:820px;gap:8px;padding:9px}.tree-cat-panel{grid-template-columns:repeat(auto-fill,minmax(180px,1fr));padding:9px}.tree-cat-tab{flex:1 1 96px;min-width:92px;padding:6px 4px}.skill-node{padding:5px 8px;gap:7px}.skill-node .node-img{width:32px;height:32px}.skill-node .node-img svg{width:28px;height:28px}.tree-detail-panel{font-size:12px}.skill-detail h2{font-size:clamp(16px,2.4vw,23px)}.tree-footer{font-size:9px}}
+@media(max-width:760px){#sp .card{padding:8px!important;width:98vw!important;height:96vh!important}.tree-main{gap:7px}.tree-detail-panel{padding:9px}.skill-node{padding:5px 7px;gap:7px}.skill-node .node-img{width:32px;height:32px}.skill-node .node-img svg{width:28px;height:28px}.skill-node small{font-size:10px}.skill-node i{font-size:9px}.tree-points{gap:7px;font-size:10px}.tree-cat-tab{padding:6px 4px;font-size:11px}.skill-detail h2{font-size:18px}}
+@media(max-height:460px){.tree-toolbar{display:none}.tree-cat-tabs{gap:4px}.tree-cat-tab{padding:4px 4px}.tree-footer{display:none}.tree-main{gap:6px}}
 /* Arbre des compétences plein écran */
 #sp .card.tree-full{display:flex;flex-direction:column;width:100vw;height:100vh;height:100dvh;max-height:100vh!important;max-height:100dvh!important;border-radius:0;padding:8px 12px 10px;overflow:hidden}
 #sp .card.tree-full>.top{flex:none}
 #sp .card.tree-full #tr{flex:1;min-height:0;display:flex;overflow:hidden}
 #sp .card.tree-full .sorcerer-tree-shell{flex:1;min-height:0}
 @media(max-width:760px){#sp .card.tree-full{width:100vw!important;height:100vh!important;height:100dvh!important;padding:6px 8px 8px}}
-@media(max-width:640px){#sp .card.tree-full .tree-main{gap:8px}.tree-columns{min-width:700px}}
+@media(max-width:640px){#sp .card.tree-full .tree-main{gap:8px}.tree-columns{min-width:700px}.tree-cat-tab{flex:1 1 44%;min-width:44%}.tree-cat-panel{grid-template-columns:1fr;padding:9px}}
 /* Plein écran de secours si la classe JS manque */
 @supports selector(:has(*)){#sp:has(.sorcerer-tree-shell)>.card{display:flex;flex-direction:column;width:100vw;height:100vh;height:100dvh;max-height:100vh!important;max-height:100dvh!important;border-radius:0;padding:8px 12px 10px;overflow:hidden}#sp:has(.sorcerer-tree-shell)>.card>.top{flex:none}#sp:has(.sorcerer-tree-shell)>.card #tr{flex:1;min-height:0;display:flex;overflow:hidden}#sp:has(.sorcerer-tree-shell)>.card .sorcerer-tree-shell{flex:1;min-height:0}}
 </style>

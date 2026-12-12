@@ -14,7 +14,22 @@ function pips(r,max){
  for(k=1;k<=max;k++)h+='<i'+(k<=r?' class="f"':'')+'></i>';
  return h;
 }
+var ACC={basique:'#d9a441',principal:'#e0642a',defense:'#7fa6c9',conjuration:'#7fb069',maitrise:'#b07a3f',execution:'#d0342c',ultime:'#a86ae8',horscat:'#7fb069'};
+var onglets={};
 window.ArbreRendu={
+ ongletActif:function(def,plan,ctx){
+  const M=window.ArbreCompetences;
+  const key=def&&def.cls||'arbre';
+  const ids=plan.map(function(s){return s.cluster.id});
+  let cur=onglets[key];
+  if(!cur||ids.indexOf(cur)<0){
+   cur=null;
+   for(let i=0;i<plan.length;i++)if(M.statutCluster(def,null,ctx,plan[i].cluster)==='ok'){cur=plan[i].cluster.id;break}
+   if(!cur)cur=ids[0];
+   onglets[key]=cur;
+  }
+  return cur;
+ },
  planifier:function(def){
   const M=window.ArbreCompetences;
   const plan=[],cs=(def&&def.competences)||{};
@@ -73,7 +88,16 @@ window.ArbreRendu={
   }
   let h='<div class="arb-bar"><span class="arb-pts">Points disponibles : <b>'+(disp==null?'—':disp)+'</b></span><button type="button" id="arbReset" class="arb-rst">Réinitialiser</button></div>';
   h+='<div class="arb-shell">';
+  const actif=this.ongletActif(def,plan,ctx);
+  h+='<div class="arb-tabs" role="tablist">';
   plan.forEach(function(sec){
+   const statut=M.statutCluster(def,st,ctx,sec.cluster);
+   h+='<button type="button" role="tab" class="arb-tab'+(sec.cluster.id===actif?' on':'')+(statut==='ok'?'':' loc')+'" data-tab="'+esc(sec.cluster.id)+'" style="--acc:'+(ACC[sec.cluster.id]||'#d9a441')+'" aria-selected="'+(sec.cluster.id===actif)+'"><span class="arb-tabo">'+(CEMO[sec.cluster.id]||'⭐')+'</span><span class="arb-tabn">'+esc(sec.cluster.nom)+'</span><span class="arb-tabl">'+(statut==='ok'?'Niv. '+sec.cluster.niveau:'🔒 Niv. '+sec.cluster.niveau)+'</span></button>';
+  });
+  h+='</div>';
+  const secActif=plan.filter(function(sec){return sec.cluster.id===actif})[0];
+  if(secActif){
+   const sec=secActif;
    const statut=M.statutCluster(def,st,ctx,sec.cluster);
    h+='<section class="arb-sec'+(statut==='ok'?'':' arb-loc')+'" data-cluster="'+esc(sec.cluster.id)+'">';
    h+='<div class="arb-chead"><span class="arb-cemo">'+(CEMO[sec.cluster.id]||'⭐')+'</span><b>'+esc(sec.cluster.nom)+'</b><span class="arb-badge">'+(sec.cluster.niveau>1?'Niveau '+sec.cluster.niveau:'Niveau 1')+(sec.cluster.gate&&sec.cluster.gate.pointsTotaux?' · '+sec.cluster.gate.pointsTotaux+' pt(s) au total':'')+'</span><span class="arb-cnum">'+sec.competences.length+' compétence'+(sec.competences.length>1?'s':'')+'</span>'+(statut!=='ok'?'<span class="arb-clocked">🔒 Niveau '+sec.cluster.niveau+' requis</span>':'')+'</div>';
@@ -91,12 +115,19 @@ window.ArbreRendu={
    });
    h+='</div></section>';
    if(sel&&sec.competences.some(function(x){return x.id===sel}))h+=detailH;
-  });
+  }
   h+='</div>';
   host.innerHTML=h;
   host.onclick=function(ev){
    let el=ev.target;
    while(el&&el!==host){
+    if(el.classList&&el.classList.contains('arb-tab')){
+     ev.preventDefault();
+     const key=def&&def.cls||'arbre';
+     onglets[key]=el.getAttribute('data-tab');
+     if(opts.onOnglet)opts.onOnglet(onglets[key]);else opts.rerender&&opts.rerender();
+     return;
+    }
     if(el.classList&&el.classList.contains('arb-opt')){
      ev.preventDefault();
      const id=el.getAttribute('data-id'),i=+el.getAttribute('data-i');
