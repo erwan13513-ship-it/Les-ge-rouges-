@@ -10,7 +10,9 @@ Jeu d'action-RPG médiéval-fantastique jouable dans le navigateur (pensé pour 
 ## Contenu
 
 - Deux classes jouables : **Sorcier / Sorcière** (attaque à distance, éléments feu/givre/foudre, confluences) et **Barbare** (corps à corps, saignements).
+- Arbre de compétences du **Barbare** : 30 compétences en 6 catégories de 5 — arsenal d'attaque de 10 compétences (5 de base qui génèrent de la Fureur, 5 principales qui en dépensent) + 5 compétences de maîtrise spectaculaires coûtant de la Fureur (Bond ravageur, Triple crochet, Percée sauvage, Projection brutale, Ébranlement : bonds, attractions, projections et collisions physiques) + 5 compétences d'exécution (Hache du bourreau, Sentence du colosse, Lame funeste, Jugement terrestre, Pluie de fer : abattent directement les ennemis sous un seuil de vie — 15 % normaux, 10 % élites, 5 % boss) + 5 compétences défensives (Peau de fer, Cri de ralliement, Représailles, Charge défensive, Second souffle, sans coût de Fureur) + 5 compétences ultimes (Avatar de guerre, Arsenal apocalyptique, Séisme primordial, Carnage absolu, Roi des batailles, très longues recharges), chacune avec 2 passifs et 3 variantes majeures typées (Renforcement, Transformation, Spécialisation d'archétype fixe Saignement/Physique/Feu) ; le Totem de guerre est conservé hors catégories (mécanique intacte).
 - Arbre de compétences du Sorcier : 30 compétences, 6 catégories, 4 voies (`sorcier-competences.js`).
+- Arbre de compétences du Barbare : 30 compétences en 6 catégories de 5 (+ Totem de guerre conservé hors catégories), 2 passifs et 3 variantes majeures typées par compétence, une seule variante équipée à la fois (`barbare-competences.js`, moteur partagé `arbre-competences.js`).
 - Équipement à raretés (commun → mythique) avec affixes et pouvoirs légendaires.
 
 ## Sauvegardes (stockage local)
@@ -36,4 +38,4 @@ Le workflow `.github/workflows/deploy.yml` vérifie la syntaxe JavaScript (scrip
 
 ## Version
 
-Voir `version.js` — actuellement `1.2.8` (branche `main`).
+Voir `version.js` — actuellement `1.2.15` (branche `main`).

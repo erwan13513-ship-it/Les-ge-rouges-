@@ -9,6 +9,9 @@ window.ArbreRendu={
    const ids=Object.keys(cs).filter(function(id){return cs[id].cluster===cl.id});
    plan.push({cluster:{id:cl.id,nom:cl.nom,niveau:cl.niveau||1,gate:cl.gate||null,clefs:(cl.clefs||[]).slice()},competences:ids.map(function(id){return cs[id]})});
   });
+  const ho=(def&&def.horsCategories)||{};
+  const hids=Object.keys(ho);
+  if(hids.length)plan.push({cluster:{id:'horscat',nom:'Hors catégories',niveau:1,gate:null,clefs:[]},competences:hids.map(function(id){return ho[id]}),hors:true});
   return plan;
  },
  rendre:function(def,st,ctx,host,opts){
@@ -23,7 +26,7 @@ window.ArbreRendu={
   plan.forEach(function(sec){
    const statut=M.statutCluster(def,st,ctx,sec.cluster);
    h+='<section class="arb-sec'+(statut==='ok'?'':' arb-loc')+'" data-cluster="'+esc(sec.cluster.id)+'">';
-   h+='<div class="arb-chead"><b>'+esc(sec.cluster.nom)+'</b><span class="arb-badge">'+(sec.cluster.niveau>1?'Niv. '+sec.cluster.niveau:'Niv. 1')+(sec.cluster.gate&&sec.cluster.gate.pointsTotaux?' · '+sec.cluster.gate.pointsTotaux+' pt(s)':'')+'</span></div>';
+   h+='<div class="arb-chead"><b>'+esc(sec.cluster.nom)+(sec.hors?' <span class="arb-badge">capacité conservée</span>':'')+'</b><span class="arb-badge">'+(sec.cluster.niveau>1?'Niv. '+sec.cluster.niveau:'Niv. 1')+(sec.cluster.gate&&sec.cluster.gate.pointsTotaux?' · '+sec.cluster.gate.pointsTotaux+' pt(s)':'')+'</span></div>';
    h+='<div class="arb-cols">';
    sec.competences.forEach(function(cd){
     const r=M.rang(def,st,cd.id);
@@ -36,7 +39,8 @@ window.ArbreRendu={
     h+='<div class="arb-optrow">';
     (cd.majeurs||[]).forEach(function(o,i){
      const act=st.majeur&&st.majeur[cd.id]===i;
-     h+='<button type="button" class="arb-opt maj'+(act?' on':'')+(mjOk?'':' off')+'" data-id="'+esc(cd.id)+'" data-i="'+i+'" title="'+esc(o.d)+'">'+esc(o.nom)+'</button>';
+     const ty=o.type?o.type+(o.archetype?' '+o.archetype:''):null;
+     h+='<button type="button" class="arb-opt maj'+(act?' on':'')+(mjOk?'':' off')+'" data-id="'+esc(cd.id)+'" data-i="'+i+'" title="'+esc((ty?'['+ty+'] ':'')+o.d)+'">'+esc((ty?ty+' : ':'')+o.nom)+'</button>';
     });
     h+='</div>';
     const mnOk=M.peutChoisirMineure(def,st,cd);
@@ -63,7 +67,7 @@ window.ArbreRendu={
    h+='<h4>'+esc(cd.nom)+' <span class="arb-rk2">'+r+'/'+c.rangMax+'</span></h4>';
    h+='<p class="arb-dd">'+esc(cd.desc||'')+'</p>';
    const mj=st.majeur&&st.majeur[cd.id];
-   if(mj!=null&&cd.majeurs&&cd.majeurs[mj])h+='<p class="arb-de">✔ '+esc(cd.majeurs[mj].nom)+' — '+esc(cd.majeurs[mj].d)+'</p>';
+   if(mj!=null&&cd.majeurs&&cd.majeurs[mj]){const om=cd.majeurs[mj];h+='<p class="arb-de">✔ '+(om.type?esc(om.type+(om.archetype?' '+om.archetype:''))+' — ':'')+esc(om.nom)+' — '+esc(om.d)+'</p>'}
    const mn=(st.mineur&&st.mineur[cd.id])||[];
    (cd.mineures||[]).forEach(function(pair,p2){
     if(mn[p2]!=null&&pair[mn[p2]])h+='<p class="arb-de">✔ '+esc(pair[mn[p2]].nom)+' — '+esc(pair[mn[p2]].d)+'</p>';

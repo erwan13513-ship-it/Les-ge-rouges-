@@ -4,142 +4,419 @@ if(!window.ArbreCompetences)return;
 const DEF={
  cls:'bar',
  titre:'Arbre du Barbare',
- config:{},
- clusters:[
-  {id:'basique',nom:'Basique',niveau:1,gate:null,clefs:['dmg','crit','heal','res','dur'],desc:'Attaques de base : infligent des dégâts et génèrent de la colère.'},
-  {id:'principal',nom:'Principal',niveau:3,gate:{pointsTotaux:1},clefs:['dmg','cost','area','dur'],desc:'Compétences principales : coûtent de la colère.'},
-  {id:'defense',nom:'Défense',niveau:3,gate:{pointsTotaux:2},clefs:['dur','cd','heal','res','iron','cost'],desc:'Protection, contrôle et survie.'},
-  {id:'conjuration',nom:'Conjuration',niveau:4,gate:{pointsTotaux:4},clefs:['dmg','dur','cost','cd'],desc:'Invoque des entités de guerre.'}
+ config:{optionsParPaire:1},
+  clusters:[
+  {id:'basique',nom:'Basique',niveau:1,gate:null,clefs:['dmg','crit','heal','res','dur','area'],desc:'Attaques de base : ne co\u00fbtent pas de Fureur et en g\u00e9n\u00e8rent en attaquant.'},
+  {id:'principal',nom:'Principal',niveau:3,gate:{pointsTotaux:1},clefs:['dmg','cost','area','dur'],desc:'Comp\u00e9tences principales : consomment de la Fureur, principales sources de d\u00e9g\u00e2ts.'},
+  {id:'defense',nom:'D\u00e9fense',niveau:3,gate:{pointsTotaux:2},clefs:['dur','cd','heal','res','iron','cost'],desc:'Protection, contr\u00f4le et survie.'},
+  {id:'maitrise',nom:'Ma\u00eetrise',niveau:5,gate:{pointsTotaux:3},clefs:['dmg','area','dur','cost','cd','fur'],desc:'Comp\u00e9tences physiques spectaculaires : bonds, crochets, perc\u00e9es et projections. Co\u00fbtent de la Fureur.'},
+  {id:'execution',nom:'Ex\u00e9cution',niveau:6,gate:{pointsTotaux:4},clefs:['dmg','area','dur','cd'],desc:'Comp\u00e9tences d\u2019ex\u00e9cution : peu de d\u00e9g\u00e2ts ordinaires, mais abattent directement les ennemis sous un seuil de vie (15 % normaux, 10 % \u00e9lites, 5 % boss). Co\u00fbt nul, recharge tr\u00e8s courte.'},
+  {id:'ultime',nom:'Ultime',niveau:8,gate:{pointsTotaux:5},clefs:['dmg','area','dur','cd'],desc:'Capacit\u00e9s exceptionnelles \u00e0 recharge importante : transformations, armeries et s\u00e9ismes d\u00e9vastateurs.'}
  ],
  competences:{
-  bb1:{
-   id:'bb1',nom:'Coup brutal',cluster:'basique',niveau:1,
-   desc:'Saignement 5 s. Génère de la colère.',
+  bb4:{
+   id:'bb4',nom:'Frappe brutale',cluster:'basique',niveau:1,
+   desc:'Coup violent qui \u00e9branle la cible. G\u00e9n\u00e8re de la Fureur.',
    majeurs:[
-    {id:'bb1m0',nom:'Frappe pesante',d:'+15 % de dégâts',effets:{dmg:.15}},
-    {id:'bb1m1',nom:'Coup lucide',d:'+8 % de critique',effets:{crit:.08}},
-    {id:'bb1m2',nom:'Bête affamée',d:'+3 colère par coup',effets:{res:3}}
+    {id:'bb4m0',nom:'Frappe \u00e9crasante',d:'Renforcement : d\u00e9g\u00e2ts et impact augment\u00e9s (+25 % de d\u00e9g\u00e2ts)',type:'renforcement',effets:{dmg:.25}},
+    {id:'bb4m1',nom:'Fracas',d:'Transformation : chaque coup lib\u00e8re une onde de choc en c\u00f4ne',type:'transformation',effets:{}},
+    {id:'bb4m2',nom:'Frappe incendiaire',d:'Sp\u00e9cialisation Feu : la frappe br\u00fble la cible',type:'specialisation',archetype:'Feu',effets:{dmg:.1}}
    ],
    mineures:[
-    [{id:'bb1n00',nom:'Lame affûtée',d:'+20 % de dégâts',effets:{dmg:.2}},{id:'bb1n01',nom:'Soif de sang',d:'Soigne 1,5 % des PV max par coup',effets:{heal:.015}}],
-    [{id:'bb1n10',nom:'Tranchant fatal',d:'+10 % de critique',effets:{crit:.1}},{id:'bb1n11',nom:'Plaie béante',d:'+50 % de durée de saignement',effets:{dur:.5}}]
+    [{id:'bb4n00',nom:'Impact renforc\u00e9',d:'+20 % de d\u00e9g\u00e2ts',effets:{dmg:.2}}],
+    [{id:'bb4n10',nom:'Frappe \u00e9nergisante',d:'+4 Fureur par coup',effets:{res:4}}]
    ]
   },
-  bb2:{
-   id:'bb2',nom:'Entaille',cluster:'basique',niveau:1,
-   desc:'Saignement 8 s, moins de dégâts.',
+  bb5:{
+   id:'bb5',nom:'Lac\u00e9ration',cluster:'basique',niveau:1,
+   desc:'Entaille profonde : saignement persistant de 8 s. G\u00e9n\u00e8re de la Fureur.',
    majeurs:[
-    {id:'bb2m0',nom:'Lame vorace',d:'+20 % de dégâts',effets:{dmg:.2}},
-    {id:'bb2m1',nom:'Rage croissante',d:'+5 colère par coup',effets:{res:5}},
-    {id:'bb2m2',nom:'Blessure tenace',d:'+40 % de durée de saignement',effets:{dur:.4}}
+    {id:'bb5m0',nom:'Lac\u00e9ration profonde',d:'Renforcement : d\u00e9g\u00e2ts et dur\u00e9e des blessures augment\u00e9s (+20 % de d\u00e9g\u00e2ts, +30 % de dur\u00e9e)',type:'renforcement',effets:{dmg:.2,dur:.3}},
+    {id:'bb5m1',nom:'D\u00e9chirement',d:'Transformation : attaque en arc frappant plusieurs ennemis',type:'transformation',effets:{}},
+    {id:'bb5m2',nom:'Entaille sanguinaire',d:'Sp\u00e9cialisation Saignement : saignement persistant renforc\u00e9',type:'specialisation',archetype:'Saignement',effets:{dur:.5}}
    ],
    mineures:[
-    [{id:'bb2n00',nom:'Entaille profonde',d:'+10 % de critique',effets:{crit:.1}},{id:'bb2n01',nom:'Frénésie',d:'+4 colère par coup',effets:{res:4}}],
-    [{id:'bb2n10',nom:'Entaille aiguisée',d:'+25 % de dégâts',effets:{dmg:.25}},{id:'bb2n11',nom:'Hémorragie',d:'+60 % de durée de saignement',effets:{dur:.6}}]
+    [{id:'bb5n00',nom:'Blessure ouverte',d:'+40 % de dur\u00e9e de saignement',effets:{dur:.4}}],
+    [{id:'bb5n10',nom:'Encha\u00eenement',d:'+3 Fureur par coup',effets:{res:3}}]
    ]
   },
-  bb3:{
-   id:'bb3',nom:'Fracas',cluster:'basique',niveau:1,
-   desc:'Gros dégâts, saignement court.',
+  bb6:{
+   id:'bb6',nom:'Coup sismique',cluster:'basique',niveau:2,
+   desc:'La secousse frappe la cible et les ennemis proches. G\u00e9n\u00e8re de la Fureur.',
    majeurs:[
-    {id:'bb3m0',nom:'Impact titanesque',d:'+20 % de dégâts',effets:{dmg:.2}},
-    {id:'bb3m1',nom:'Pointe meurtrière',d:'+10 % de critique',effets:{crit:.1}},
-    {id:'bb3m2',nom:'Pouls du titan',d:'Soigne 1,5 % des PV max par coup',effets:{heal:.015}}
+    {id:'bb6m0',nom:'Impact sismique',d:'Renforcement : puissance et rayon augment\u00e9s (+20 % de d\u00e9g\u00e2ts, +30 % de zone)',type:'renforcement',effets:{dmg:.2,area:.3}},
+    {id:'bb6m1',nom:'Rupture terrestre',d:'Transformation : la fissure avance devant toi et \u00e9tourdit',type:'transformation',effets:{}},
+    {id:'bb6m2',nom:'Fracture',d:'Sp\u00e9cialisation Physique : destruction d\u2019armure, les cibles fragilis\u00e9es subissent plus de d\u00e9g\u00e2ts',type:'specialisation',archetype:'Physique',effets:{}}
    ],
    mineures:[
-    [{id:'bb3n00',nom:'Poids écrasant',d:'+25 % de dégâts',effets:{dmg:.25}},{id:'bb3n01',nom:'Rage contenue',d:'+5 colère par coup',effets:{res:5}}],
-    [{id:'bb3n10',nom:'Coup fatal',d:'+12 % de critique',effets:{crit:.12}},{id:'bb3n11',nom:'Cogne vitale',d:'Soigne 2 % des PV max par coup',effets:{heal:.02}}]
+    [{id:'bb6n00',nom:'Secousse profonde',d:'+25 % de zone d\u2019effet',effets:{area:.25}}],
+    [{id:'bb6n10',nom:'Sol bris\u00e9',d:'+15 % de d\u00e9g\u00e2ts',effets:{dmg:.15}}]
    ]
   },
-  bc1:{
-   id:'bc1',nom:'Tourbillon',cluster:'principal',niveau:3,
+  bb7:{
+   id:'bb7',nom:'Double frappe',cluster:'basique',niveau:3,
+   desc:'Deux coups rapides. G\u00e9n\u00e8re de la Fureur.',
+   majeurs:[
+    {id:'bb7m0',nom:'Double impact',d:'Renforcement : puissance des deux coups augment\u00e9e (+25 % de d\u00e9g\u00e2ts)',type:'renforcement',effets:{dmg:.25}},
+    {id:'bb7m1',nom:'Triple frappe',d:'Transformation : une troisi\u00e8me attaque rapide',type:'transformation',effets:{}},
+    {id:'bb7m2',nom:'Double lac\u00e9ration',d:'Sp\u00e9cialisation Saignement : blessures persistantes',type:'specialisation',archetype:'Saignement',effets:{dur:.4}}
+   ],
+   mineures:[
+    [{id:'bb7n00',nom:'Pr\u00e9cision',d:'+12 % de critique',effets:{crit:.12}}],
+    [{id:'bb7n10',nom:'Rythme guerrier',d:'+4 Fureur par coup',effets:{res:4}}]
+   ]
+  },
+  bb8:{
+   id:'bb8',nom:'Provocation guerri\u00e8re',cluster:'basique',niveau:4,
+   desc:'Cri de d\u00e9fi qui intimide les ennemis proches. G\u00e9n\u00e8re de la Fureur.',
+   majeurs:[
+    {id:'bb8m0',nom:'Cri dominateur',d:'Renforcement : port\u00e9e et intimidation augment\u00e9es (+30 % de zone, +30 % de dur\u00e9e)',type:'renforcement',effets:{area:.3,dur:.3}},
+    {id:'bb8m1',nom:'Cri fracassant',d:'Transformation : onde physique repoussant les ennemis',type:'transformation',effets:{}},
+    {id:'bb8m2',nom:'Cri incendiaire',d:'Sp\u00e9cialisation Feu : vague de flammes embrasant les ennemis proches',type:'specialisation',archetype:'Feu',effets:{}}
+   ],
+   mineures:[
+    [{id:'bb8n00',nom:'Cri intimidant',d:'+30 % de dur\u00e9e d\u2019intimidation',effets:{dur:.3}}],
+    [{id:'bb8n10',nom:'D\u00e9fi',d:'+3 Fureur par coup',effets:{res:3}}]
+   ]
+  },
+  bc4:{
+   id:'bc4',nom:'Tourbillon',cluster:'principal',niveau:3,
    desc:'Frappe tout autour de toi.',
    majeurs:[
-    {id:'bc1m0',nom:'Vent tranchant',d:'+25 % de dégâts',effets:{dmg:.25}},
-    {id:'bc1m1',nom:'Spirale large',d:'+20 % de zone',effets:{area:.2}},
-    {id:'bc1m2',nom:'Tourbillon fluide',d:'−15 % de coût',effets:{cost:.15}}
+    {id:'bc4m0',nom:'Tourbillon d\u00e9vastateur',d:'Renforcement : d\u00e9g\u00e2ts et vitesse augment\u00e9s (+25 % de d\u00e9g\u00e2ts, \u221210 % de co\u00fbt)',type:'renforcement',effets:{dmg:.25,cost:.1}},
+    {id:'bc4m1',nom:'Cyclone',d:'Transformation : attire les ennemis vers toi',type:'transformation',effets:{area:.15}},
+    {id:'bc4m2',nom:'Tourbillon sanguinaire',d:'Sp\u00e9cialisation Saignement : blessures persistantes',type:'specialisation',archetype:'Saignement',effets:{dur:.4}}
    ],
    mineures:[
-    [{id:'bc1n00',nom:'Cyclone',d:'+30 % de zone',effets:{area:.3}},{id:'bc1n01',nom:'Économe',d:'−25 % de coût',effets:{cost:.25}}],
-    [{id:'bc1n10',nom:'Lames tournoyantes',d:'+30 % de dégâts',effets:{dmg:.3}},{id:'bc1n11',nom:'Saignement durable',d:'+50 % de durée de saignement',effets:{dur:.5}}]
+    [{id:'bc4n00',nom:'Tourbillon destructeur',d:'+20 % de d\u00e9g\u00e2ts',effets:{dmg:.2}}],
+    [{id:'bc4n10',nom:'Mouvement perp\u00e9tuel',d:'\u221215 % de co\u00fbt',effets:{cost:.15}}]
    ]
   },
-  bc2:{
-   id:'bc2',nom:'Frappe sismique',cluster:'principal',niveau:4,
-   desc:'Coup de marteau en ligne devant toi, étourdit un instant.',
+  bc5:{
+   id:'bc5',nom:'Fracas',cluster:'principal',niveau:4,
+   desc:'\u00c9crasement cibl\u00e9 qui \u00e9tourdit.',
    majeurs:[
-    {id:'bc2m0',nom:'Séisme lourd',d:'+20 % de dégâts',effets:{dmg:.2}},
-    {id:'bc2m1',nom:'Onde durable',d:'+30 % de durée des effets',effets:{dur:.3}},
-    {id:'bc2m2',nom:'Faille élargie',d:'+15 % de zone',effets:{area:.15}}
+    {id:'bc5m0',nom:'\u00c9crasement colossal',d:'Renforcement : d\u00e9g\u00e2ts et zone augment\u00e9s (+20 % de d\u00e9g\u00e2ts, +20 % de zone)',type:'renforcement',effets:{dmg:.2,area:.2}},
+    {id:'bc5m1',nom:'Marteau \u00e9crasant',d:'Transformation : frappe verticale lente et puissante',type:'transformation',effets:{}},
+    {id:'bc5m2',nom:'Brise-os',d:'Sp\u00e9cialisation Physique : destruction des d\u00e9fenses',type:'specialisation',archetype:'Physique',effets:{dmg:.15}}
    ],
    mineures:[
-    [{id:'bc2n00',nom:'Onde étendue',d:'+30 % de zone',effets:{area:.3}},{id:'bc2n01',nom:'Choc prolongé',d:'+60 % de durée des effets',effets:{dur:.6}}],
-    [{id:'bc2n10',nom:'Marteau lourd',d:'+30 % de dégâts',effets:{dmg:.3}},{id:'bc2n11',nom:'Frappe économe',d:'−25 % de coût',effets:{cost:.25}}]
+    [{id:'bc5n00',nom:'Impact colossal',d:'+25 % de zone',effets:{area:.25}}],
+    [{id:'bc5n10',nom:'Onde secondaire',d:'+15 % de d\u00e9g\u00e2ts',effets:{dmg:.15}}]
    ]
   },
-  bc3:{
-   id:'bc3',nom:'Furie sanguinaire',cluster:'principal',niveau:8,
-   desc:'Cône dévastateur devant toi, dégâts massifs et saignement.',
+  bc6:{
+   id:'bc6',nom:'Arsenal d\u00e9cha\u00een\u00e9',cluster:'principal',niveau:5,
+   desc:'Encha\u00eenement d\u2019armes en c\u00f4ne devant toi.',
    majeurs:[
-    {id:'bc3m0',nom:'Rave de sang',d:'+30 % de dégâts',effets:{dmg:.3}},
-    {id:'bc3m1',nom:'Cône immense',d:'+25 % de zone',effets:{area:.25}},
-    {id:'bc3m2',nom:'Furie prolongée',d:'+35 % de durée de saignement',effets:{dur:.35}}
+    {id:'bc6m0',nom:'Arsenal sup\u00e9rieur',d:'Renforcement : d\u00e9g\u00e2ts des encha\u00eenements augment\u00e9s (+25 % de d\u00e9g\u00e2ts)',type:'renforcement',effets:{dmg:.25}},
+    {id:'bc6m1',nom:'Arsenal spectral',d:'Transformation : copies spectrales r\u00e9p\u00e9tant les attaques',type:'transformation',effets:{}},
+    {id:'bc6m2',nom:'Arsenal incandescent',d:'Sp\u00e9cialisation Feu : armes enflamm\u00e9es qui br\u00fblent',type:'specialisation',archetype:'Feu',effets:{dmg:.1}}
    ],
    mineures:[
-    [{id:'bc3n00',nom:'Frénésie sanguinaire',d:'+25 % de dégâts',effets:{dmg:.25}},{id:'bc3n01',nom:'Saignée',d:'+50 % de durée de saignement',effets:{dur:.5}}],
-    [{id:'bc3n10',nom:'Cône élargi',d:'+30 % de zone',effets:{area:.3}},{id:'bc3n11',nom:'Furie contenue',d:'−20 % de coût',effets:{cost:.2}}]
+    [{id:'bc6n00',nom:'Arsenal meurtrier',d:'+20 % de d\u00e9g\u00e2ts',effets:{dmg:.2}}],
+    [{id:'bc6n10',nom:'Adaptation',d:'\u221215 % de co\u00fbt',effets:{cost:.15}}]
    ]
   },
-  bd1:{
-   id:'bd1',nom:'Cri de guerre',cluster:'defense',niveau:3,
-   desc:'Réduit les dégâts des ennemis et ceux que tu subis.',
+  bc7:{
+   id:'bc7',nom:'Frappe tellurique',cluster:'principal',niveau:6,
+   desc:'Onde sismique en ligne devant toi.',
    majeurs:[
-    {id:'bd1m0',nom:'Voix des ancêtres',d:'+30 % de durée',effets:{dur:.3}},
-    {id:'bd1m1',nom:'Cri bref',d:'−15 % de recharge',effets:{cd:.15}},
-    {id:'bd1m2',nom:'Rugissement',d:'+15 colère',effets:{res:15}}
+    {id:'bc7m0',nom:'Frappe cataclysmique',d:'Renforcement : port\u00e9e et puissance augment\u00e9es (+20 % de d\u00e9g\u00e2ts, +25 % de zone)',type:'renforcement',effets:{dmg:.2,area:.25}},
+    {id:'bc7m1',nom:'Cataclysme',d:'Transformation : explosions successives le long de la faille',type:'transformation',effets:{}},
+    {id:'bc7m2',nom:'Onde de fracture',d:'Sp\u00e9cialisation Physique : destruction progressive d\u2019armure',type:'specialisation',archetype:'Physique',effets:{}}
    ],
    mineures:[
-    [{id:'bd1n00',nom:'Cri prolongé',d:'+40 % de durée',effets:{dur:.4}},{id:'bd1n01',nom:'Cri rapide',d:'−25 % de recharge',effets:{cd:.25}}],
-    [{id:'bd1n10',nom:'Cri vivifiant',d:'Soigne 15 % des PV max',effets:{heal:.15}},{id:'bd1n11',nom:'Cri enivrant',d:'+20 colère',effets:{res:20}}]
+    [{id:'bc7n00',nom:'Onde amplifi\u00e9e',d:'+25 % de zone',effets:{area:.25}}],
+    [{id:'bc7n10',nom:'Tremblement persistant',d:'+25 % de dur\u00e9e des effets',effets:{dur:.25}}]
    ]
   },
-  bd2:{
-   id:'bd2',nom:'Peau de fer',cluster:'defense',niveau:6,
-   desc:'Durcit ta peau : les dégâts subis sont réduits fortement pendant 6 s.',
+  bc8:{
+   id:'bc8',nom:'Ravage',cluster:'principal',niveau:8,
+   desc:'Coup colossal tout autour de toi.',
    majeurs:[
-    {id:'bd2m0',nom:'Cuirasse',d:'Réduction de dégâts renforcée',effets:{iron:.05}},
-    {id:'bd2m1',nom:'Carapace durable',d:'+25 % de durée',effets:{dur:.25}},
-    {id:'bd2m2',nom:'Peau économe',d:'−15 % de coût',effets:{cost:.15}}
+    {id:'bc8m0',nom:'Ravage absolu',d:'Renforcement : d\u00e9g\u00e2ts augment\u00e9s selon la Fureur d\u00e9pens\u00e9e',type:'renforcement',effets:{dmg:.15}},
+    {id:'bc8m1',nom:'An\u00e9antissement',d:'Transformation : consomme toute la Fureur restante pour une attaque gigantesque',type:'transformation',effets:{}},
+    {id:'bc8m2',nom:'D\u00e9chirure totale',d:'Sp\u00e9cialisation Saignement : blessure particuli\u00e8rement puissante',type:'specialisation',archetype:'Saignement',effets:{dur:.3}}
    ],
    mineures:[
-    [{id:'bd2n00',nom:'Fer épais',d:'Réduction de dégâts renforcée',effets:{iron:.1}},{id:'bd2n01',nom:'Peau durable',d:'+40 % de durée',effets:{dur:.4}}],
-    [{id:'bd2n10',nom:'Recharge rapide',d:'−25 % de recharge',effets:{cd:.25}},{id:'bd2n11',nom:'Colère maîtrisée',d:'−25 % de coût',effets:{cost:.25}}]
+    [{id:'bc8n00',nom:'Puissance accumul\u00e9e',d:'+20 % de d\u00e9g\u00e2ts',effets:{dmg:.2}}],
+    [{id:'bc8n10',nom:'Perc\u00e9e',d:'\u221215 % de co\u00fbt',effets:{cost:.15}}]
    ]
   },
-  bd3:{
-   id:'bd3',nom:'Second souffle',cluster:'defense',niveau:9,
-   desc:'Récupère instantanément 30 % de tes PV maximum.',
+  bd4:{
+   id:'bd4',nom:'Peau de fer',cluster:'defense',niveau:3,
+   desc:'Protection personnelle temporaire : les d\u00e9g\u00e2ts subis sont fortement r\u00e9duits pendant 6 s.',
    majeurs:[
-    {id:'bd3m0',nom:'Poumon d’acier',d:'+5 % de PV soignés',effets:{heal:.05}},
-    {id:'bd3m1',nom:'Souffle bref',d:'−15 % de recharge',effets:{cd:.15}},
-    {id:'bd3m2',nom:'Sang neuf',d:'+15 colère',effets:{res:15}}
+    {id:'bd4m0',nom:'Protection renforc\u00e9e',d:'Renforcement : r\u00e9duction des d\u00e9g\u00e2ts accrue',type:'renforcement',effets:{iron:.06}},
+    {id:'bd4m1',nom:'Armure r\u00e9active',d:'Transformation : absorbe les d\u00e9g\u00e2ts puis les restitue en onde de choc',type:'transformation',effets:{}},
+    {id:'bd4m2',nom:'Armure ardente',d:'Sp\u00e9cialisation Feu : br\u00fble les ennemis au contact',type:'specialisation',archetype:'Feu',effets:{}}
    ],
    mineures:[
-    [{id:'bd3n00',nom:'Souffle profond',d:'+10 % de PV soignés',effets:{heal:.1}},{id:'bd3n01',nom:'Recharge rapide',d:'−25 % de recharge',effets:{cd:.25}}],
-    [{id:'bd3n10',nom:'Rage purgée',d:'+20 colère',effets:{res:20}},{id:'bd3n11',nom:'Vigueur',d:'+15 % de durée des effets',effets:{dur:.15}}]
+    [{id:'bd4n00',nom:'Armure renforc\u00e9e',d:'R\u00e9duction de d\u00e9g\u00e2ts renforc\u00e9e',effets:{iron:.08}}],
+    [{id:'bd4n10',nom:'R\u00e9sistance prolong\u00e9e',d:'+35 % de dur\u00e9e',effets:{dur:.35}}]
    ]
   },
+  bd5:{
+   id:'bd5',nom:'Cri de ralliement',cluster:'defense',niveau:5,
+   desc:'R\u00e9duit les d\u00e9g\u00e2ts re\u00e7us par le Barbare et ses alli\u00e9s proches.',
+   majeurs:[
+    {id:'bd5m0',nom:'Cri protecteur',d:'Renforcement : protection collective accrue',type:'renforcement',effets:{dur:.2,iron:.03}},
+    {id:'bd5m1',nom:'Cri de rempart',d:'Transformation : repousse les ennemis et cr\u00e9e une zone protectrice',type:'transformation',effets:{}},
+    {id:'bd5m2',nom:'Cri sanguinaire',d:'Sp\u00e9cialisation Saignement : affaiblit les ennemis et renforce la r\u00e9sistance',type:'specialisation',archetype:'Saignement',effets:{}}
+   ],
+   mineures:[
+    [{id:'bd5n00',nom:'D\u00e9termination',d:'R\u00e9duction de d\u00e9g\u00e2ts renforc\u00e9e',effets:{iron:.05}}],
+    [{id:'bd5n10',nom:'Courage partag\u00e9',d:'+25 % de dur\u00e9e',effets:{dur:.25}}]
+   ]
+  },
+  bd6:{
+   id:'bd6',nom:'Repr\u00e9sailles',cluster:'defense',niveau:7,
+   desc:'Renvoie une partie des d\u00e9g\u00e2ts re\u00e7us aux ennemis proches.',
+   majeurs:[
+    {id:'bd6m0',nom:'Retour d\u00e9vastateur',d:'Renforcement : d\u00e9g\u00e2ts renvoy\u00e9s augment\u00e9s',type:'renforcement',effets:{iron:.05}},
+    {id:'bd6m1',nom:'Explosion vengeresse',d:'Transformation : restitue les d\u00e9g\u00e2ts absorb\u00e9s dans une explosion finale',type:'transformation',effets:{}},
+    {id:'bd6m2',nom:'Contre-frappe',d:'Sp\u00e9cialisation Physique : contrecoups physiques \u00e9tourdissants',type:'specialisation',archetype:'Physique',effets:{}}
+   ],
+   mineures:[
+    [{id:'bd6n00',nom:'Retour violent',d:'R\u00e9duction de d\u00e9g\u00e2ts renforc\u00e9e',effets:{iron:.05}}],
+    [{id:'bd6n10',nom:'Vengeance accumul\u00e9e',d:'+30 % de dur\u00e9e',effets:{dur:.3}}]
+   ]
+  },
+  bd7:{
+   id:'bd7',nom:'Charge d\u00e9fensive',cluster:'defense',niveau:9,
+   desc:'Charge directionnelle qui repousse les ennemis et prot\u00e8ge le Barbare.',
+   majeurs:[
+    {id:'bd7m0',nom:'Charge renforc\u00e9e',d:'Renforcement : vitesse, distance et r\u00e9sistance augment\u00e9es',type:'renforcement',effets:{iron:.05,cd:.1}},
+    {id:'bd7m1',nom:'Charge d\u2019attraction',d:'Transformation : attire les ennemis puis les projette',type:'transformation',effets:{}},
+    {id:'bd7m2',nom:'Charge incendiaire',d:'Sp\u00e9cialisation Feu : laisse une tra\u00een\u00e9e enflamm\u00e9e',type:'specialisation',archetype:'Feu',effets:{}}
+   ],
+   mineures:[
+    [{id:'bd7n00',nom:'Charge r\u00e9sistante',d:'R\u00e9duction de d\u00e9g\u00e2ts renforc\u00e9e',effets:{iron:.05}}],
+    [{id:'bd7n10',nom:'Perc\u00e9e',d:'\u221215 % de recharge',effets:{cd:.15}}]
+   ]
+  },
+  bd8:{
+   id:'bd8',nom:'Second souffle',cluster:'defense',niveau:11,
+   desc:'R\u00e9cup\u00e9ration progressive de vie pendant 6 s.',
+   majeurs:[
+    {id:'bd8m0',nom:'R\u00e9g\u00e9n\u00e9ration profonde',d:'Renforcement : soins augment\u00e9s',type:'renforcement',effets:{heal:.05}},
+    {id:'bd8m1',nom:'Bouclier vital',d:'Transformation : convertit une partie des soins en bouclier temporaire',type:'transformation',effets:{}},
+    {id:'bd8m2',nom:'Vitalit\u00e9 sanguinaire',d:'Sp\u00e9cialisation Saignement : convertit une partie des d\u00e9g\u00e2ts inflig\u00e9s en r\u00e9cup\u00e9ration de vie',type:'specialisation',archetype:'Saignement',effets:{}}
+   ],
+   mineures:[
+    [{id:'bd8n00',nom:'R\u00e9cup\u00e9ration profonde',d:'+8 % de PV soign\u00e9s',effets:{heal:.08}}],
+    [{id:'bd8n10',nom:'Instinct de survie',d:'+25 % de dur\u00e9e',effets:{dur:.25}}]
+   ]
+  },
+  bm1:{
+   id:'bm1',nom:'Bond ravageur',cluster:'maitrise',niveau:6,
+   desc:'Bondit vers une zone et retombe violemment, repoussant les ennemis.',
+   majeurs:[
+    {id:'bm1m0',nom:'Impact colossal',d:'Renforcement : d\u00e9g\u00e2ts et repoussement augment\u00e9s (+25 % de d\u00e9g\u00e2ts, repoussement accru)',type:'renforcement',effets:{dmg:.25}},
+    {id:'bm1m1',nom:'Double impact',d:'Transformation : second bond automatique vers une zone proche',type:'transformation',effets:{}},
+    {id:'bm1m2',nom:'Fracture',d:'Sp\u00e9cialisation Physique : brise l\u2019armure des ennemis touch\u00e9s',type:'specialisation',archetype:'Physique',effets:{}}
+   ],
+   mineures:[
+    [{id:'bm1n00',nom:'Zone d\u2019impact \u00e9largie',d:'+25 % de zone d\u2019impact',effets:{area:.25}}],
+    [{id:'bm1n10',nom:'Retomb\u00e9e \u00e9nergisante',d:'+12 Fureur \u00e0 chaque retomb\u00e9e',effets:{fur:12}}]
+   ]
+  },
+  bm2:{
+   id:'bm2',nom:'Triple crochet',cluster:'maitrise',niveau:8,
+   desc:'Lance trois crochets qui attirent les ennemis vers le Barbare.',
+   majeurs:[
+    {id:'bm2m0',nom:'Triple traction',d:'Renforcement : port\u00e9e et attraction augment\u00e9es (+20 % de d\u00e9g\u00e2ts)',type:'renforcement',effets:{dmg:.2}},
+    {id:'bm2m1',nom:'Ancrage brutal',d:'Transformation : les crochets s\u2019ancrent dans le terrain et tirent le Barbare vers la zone cibl\u00e9e',type:'transformation',effets:{}},
+    {id:'bm2m2',nom:'Crochets d\u00e9chirants',d:'Sp\u00e9cialisation Saignement : blessures persistantes',type:'specialisation',archetype:'Saignement',effets:{}}
+   ],
+   mineures:[
+    [{id:'bm2n00',nom:'Crochet perforant',d:'+20 % de d\u00e9g\u00e2ts',effets:{dmg:.2}}],
+    [{id:'bm2n10',nom:'Prise multiple',d:'+20 % de zone d\u2019accroche',effets:{area:.2}}]
+   ]
+  },
+  bm3:{
+   id:'bm3',nom:'Perc\u00e9e sauvage',cluster:'maitrise',niveau:10,
+   desc:'Charge en ligne droite, traverse et projette les ennemis.',
+   majeurs:[
+    {id:'bm3m0',nom:'Perc\u00e9e d\u00e9vastatrice',d:'Renforcement : distance, d\u00e9g\u00e2ts et projection augment\u00e9s (+20 % de d\u00e9g\u00e2ts, \u221210 % de recharge)',type:'renforcement',effets:{dmg:.2,cd:.1}},
+    {id:'bm3m1',nom:'Encha\u00eenement sauvage',d:'Transformation : rebondit d\u2019une cible \u00e0 l\u2019autre',type:'transformation',effets:{}},
+    {id:'bm3m2',nom:'Charge incendiaire',d:'Sp\u00e9cialisation Feu : laisse une tra\u00een\u00e9e br\u00fblante',type:'specialisation',archetype:'Feu',effets:{}}
+   ],
+   mineures:[
+    [{id:'bm3n00',nom:'Perc\u00e9e prolong\u00e9e',d:'+20 % de distance de charge',effets:{area:.2}}],
+    [{id:'bm3n10',nom:'\u00c9lan destructeur',d:'+20 % de d\u00e9g\u00e2ts',effets:{dmg:.2}}]
+   ]
+  },
+  bm4:{
+   id:'bm4',nom:'Projection brutale',cluster:'maitrise',niveau:12,
+   desc:'Saisit un ennemi et le projette : il peut percuter d\u2019autres ennemis.',
+   majeurs:[
+    {id:'bm4m0',nom:'Lancer colossal',d:'Renforcement : puissance et collisions augment\u00e9es (+25 % de d\u00e9g\u00e2ts)',type:'renforcement',effets:{dmg:.25}},
+    {id:'bm4m1',nom:'Projection collective',d:'Transformation : saisit plusieurs ennemis et les projette ensemble',type:'transformation',effets:{}},
+    {id:'bm4m2',nom:'Brise-d\u00e9fense',d:'Sp\u00e9cialisation Physique : d\u00e9truit l\u2019armure des ennemis projet\u00e9s',type:'specialisation',archetype:'Physique',effets:{}}
+   ],
+   mineures:[
+    [{id:'bm4n00',nom:'Prise solide',d:'+15 % de port\u00e9e de saisie',effets:{area:.15}}],
+    [{id:'bm4n10',nom:'Collision d\u00e9vastatrice',d:'+20 % de d\u00e9g\u00e2ts',effets:{dmg:.2}}]
+   ]
+  },
+  bm5:{
+   id:'bm5',nom:'\u00c9branlement',cluster:'maitrise',niveau:14,
+   desc:'Frappe le sol : secousse circulaire qui d\u00e9s\u00e9quilibre et soul\u00e8ve l\u00e9g\u00e8rement les ennemis.',
+   majeurs:[
+    {id:'bm5m0',nom:'S\u00e9isme majeur',d:'Renforcement : puissance et rayon augment\u00e9s (+20 % de d\u00e9g\u00e2ts, +25 % de rayon)',type:'renforcement',effets:{dmg:.2,area:.25}},
+    {id:'bm5m1',nom:'Fissure d\u00e9vastatrice',d:'Transformation : transforme la secousse en longue fissure dirig\u00e9e',type:'transformation',effets:{}},
+    {id:'bm5m2',nom:'Terre d\u00e9chirante',d:'Sp\u00e9cialisation Saignement : blessures persistantes',type:'specialisation',archetype:'Saignement',effets:{}}
+   ],
+   mineures:[
+    [{id:'bm5n00',nom:'Onde \u00e9tendue',d:'+25 % de rayon',effets:{area:.25}}],
+    [{id:'bm5n10',nom:'D\u00e9s\u00e9quilibre prolong\u00e9',d:'+30 % de dur\u00e9e d\u2019\u00e9tourdissement',effets:{dur:.3}}]
+   ]
+  },
+  be1:{
+   id:'be1',nom:'Hache du bourreau',cluster:'execution',niveau:16,
+   desc:'Une gigantesque hache enflamm\u00e9e tombe sur une zone. Chaque ex\u00e9cution d\u00e9clenche une explosion de feu.',
+   majeurs:[
+    {id:'be1m0',nom:'Hache apocalyptique',d:'Renforcement : d\u00e9g\u00e2ts de feu et explosion augment\u00e9s (+25 % de d\u00e9g\u00e2ts, +25 % de zone)',type:'renforcement',effets:{dmg:.25,area:.25}},
+    {id:'be1m1',nom:'Pluie de haches',d:'Transformation : trois haches successives ; chaque ex\u00e9cution d\u00e9clenche une explosion suppl\u00e9mentaire',type:'transformation',effets:{}},
+    {id:'be1m2',nom:'Sentence incandescente',d:'Sp\u00e9cialisation Feu : d\u00e9flagration propageant les br\u00fblures',type:'specialisation',archetype:'Feu',effets:{}}
+   ],
+   mineures:[
+    [{id:'be1n00',nom:'Brasier grandissant',d:'+15 % de d\u00e9g\u00e2ts',effets:{dmg:.15}}],
+    [{id:'be1n10',nom:'Combustion prolong\u00e9e',d:'+30 % de dur\u00e9e des br\u00fblures',effets:{dur:.3}}]
+   ]
+  },
+  be2:{
+   id:'be2',nom:'Sentence du colosse',cluster:'execution',niveau:18,
+   desc:'Un immense marteau frappe le sol. Chaque ex\u00e9cution d\u00e9clenche une onde de choc qui projette les ennemis proches.',
+   majeurs:[
+    {id:'be2m0',nom:'Sentence titanesque',d:'Renforcement : puissance augment\u00e9e (+25 % de d\u00e9g\u00e2ts)',type:'renforcement',effets:{dmg:.25}},
+    {id:'be2m1',nom:'Marteau m\u00e9t\u00e9orique',d:'Transformation : frappes multiples ; chaque ex\u00e9cution d\u00e9clenche une frappe suppl\u00e9mentaire',type:'transformation',effets:{}},
+    {id:'be2m2',nom:'Jugement fracassant',d:'Sp\u00e9cialisation Physique : d\u00e9g\u00e2ts physiques et armure bris\u00e9e par l\u2019onde de choc',type:'specialisation',archetype:'Physique',effets:{}}
+   ],
+   mineures:[
+    [{id:'be2n00',nom:'Onde \u00e9crasante',d:'+25 % de zone',effets:{area:.25}}],
+    [{id:'be2n10',nom:'Impact d\u00e9stabilisant',d:'+30 % de dur\u00e9e d\u2019\u00e9tourdissement',effets:{dur:.3}}]
+   ]
+  },
+  be3:{
+   id:'be3',nom:'Lame funeste',cluster:'execution',niveau:20,
+   desc:'Une lame spectrale traverse une ligne d\u2019ennemis. Chaque ex\u00e9cution fait appara\u00eetre des lames spectrales autour de la cible.',
+   majeurs:[
+    {id:'be3m0',nom:'Lame d\u00e9vastatrice',d:'Renforcement : port\u00e9e et d\u00e9g\u00e2ts augment\u00e9s (+20 % de d\u00e9g\u00e2ts, +20 % de zone)',type:'renforcement',effets:{dmg:.2,area:.2}},
+    {id:'be3m1',nom:'Cercle funeste',d:'Transformation : lame tournoyante autour du Barbare ; chaque ex\u00e9cution d\u00e9clenche une rotation suppl\u00e9mentaire',type:'transformation',effets:{}},
+    {id:'be3m2',nom:'Lame sanguinaire',d:'Sp\u00e9cialisation Saignement : lames de sang et blessures persistantes',type:'specialisation',archetype:'Saignement',effets:{}}
+   ],
+   mineures:[
+    [{id:'be3n00',nom:'Lames suppl\u00e9mentaires',d:'+20 % de zone (lames d\u2019ex\u00e9cution plus nombreuses)',effets:{area:.2}}],
+    [{id:'be3n10',nom:'Trajectoire funeste',d:'+15 % de d\u00e9g\u00e2ts',effets:{dmg:.15}}]
+   ]
+  },
+  be4:{
+   id:'be4',nom:'Jugement terrestre',cluster:'execution',niveau:22,
+   desc:'Une immense fissure traverse le terrain. Chaque ex\u00e9cution d\u00e9clenche une explosion terrestre.',
+   majeurs:[
+    {id:'be4m0',nom:'Cataclysme terrestre',d:'Renforcement : longueur, largeur et puissance augment\u00e9es (+20 % de d\u00e9g\u00e2ts, +25 % de zone)',type:'renforcement',effets:{dmg:.2,area:.25}},
+    {id:'be4m1',nom:'R\u00e9seau de fractures',d:'Transformation : fissures dans plusieurs directions',type:'transformation',effets:{}},
+    {id:'be4m2',nom:'Rupture tectonique',d:'Sp\u00e9cialisation Physique : explosions concentr\u00e9es qui brisent les d\u00e9fenses',type:'specialisation',archetype:'Physique',effets:{}}
+   ],
+   mineures:[
+    [{id:'be4n00',nom:'Fissure profonde',d:'+25 % de zone',effets:{area:.25}}],
+    [{id:'be4n10',nom:'Explosion amplifi\u00e9e',d:'+15 % de d\u00e9g\u00e2ts',effets:{dmg:.15}}]
+   ]
+  },
+  be5:{
+   id:'be5',nom:'Pluie de fer',cluster:'execution',niveau:24,
+   desc:'Des armes gigantesques s\u2019abattent sur une zone. Chaque ex\u00e9cution d\u00e9clenche une nouvelle salve autour de la cible.',
+   majeurs:[
+    {id:'be5m0',nom:'Arsenal c\u00e9leste',d:'Renforcement : nombre et puissance des armes augment\u00e9es (+20 % de d\u00e9g\u00e2ts, +20 % de zone)',type:'renforcement',effets:{dmg:.2,area:.2}},
+    {id:'be5m1',nom:'Arsenal orbital',d:'Transformation : armes en orbite puis bombardement automatique ; chaque ex\u00e9cution d\u00e9clenche une nouvelle salve',type:'transformation',effets:{}},
+    {id:'be5m2',nom:'Pluie sanguinaire',d:'Sp\u00e9cialisation Saignement : projectiles de sang infligeant des blessures persistantes',type:'specialisation',archetype:'Saignement',effets:{}}
+   ],
+   mineures:[
+    [{id:'be5n00',nom:'Salve \u00e9largie',d:'+25 % de zone',effets:{area:.25}}],
+    [{id:'be5n10',nom:'Chute perforante',d:'+15 % de d\u00e9g\u00e2ts',effets:{dmg:.15}}]
+   ]
+  },
+  bu1:{
+   id:'bu1',nom:'Avatar de guerre',cluster:'ultime',niveau:26,
+   desc:'Transformation temporaire : d\u00e9g\u00e2ts physiques, r\u00e9sistance et attaques de base augment\u00e9s ; intimidation des ennemis proches.',
+   majeurs:[
+    {id:'bu1m0',nom:'Avatar supr\u00eame',d:'Renforcement : puissance et r\u00e9sistance augment\u00e9es (+35 % de d\u00e9g\u00e2ts, +15 % de r\u00e9duction, dur\u00e9e +25 %)',type:'renforcement',effets:{dmg:.25,dur:.25}},
+    {id:'bu1m1',nom:'G\u00e9ant de guerre',d:'Transformation : le Barbare grandit \u00e9norm\u00e9ment et ses ondulations frappent de vastes zones',type:'transformation',effets:{}},
+    {id:'bu1m2',nom:'Incarnation destructrice',d:'Sp\u00e9cialisation Physique : impacts suppl\u00e9mentaires qui fracassent les d\u00e9fenses',type:'specialisation',archetype:'Physique',effets:{dmg:.15}}
+   ],
+   mineures:[
+    [{id:'bu1n00',nom:'Puissance incarn\u00e9e',d:'+20 % de d\u00e9g\u00e2ts',effets:{dmg:.2}}],
+    [{id:'bu1n10',nom:'Invuln\u00e9rabilit\u00e9 guerri\u00e8re',d:'+30 % de dur\u00e9e',effets:{dur:.3}}]
+   ]
+  },
+  bu2:{
+   id:'bu2',nom:'Arsenal apocalyptique',cluster:'ultime',niveau:28,
+   desc:'Invoque des armes flottantes qui attaquent automatiquement pendant que le Barbare combat.',
+   majeurs:[
+    {id:'bu2m0',nom:'Arsenal l\u00e9gendaire',d:'Renforcement : nombre et puissance augment\u00e9s (double arsenal, +40 % de d\u00e9g\u00e2ts)',type:'renforcement',effets:{dmg:.2,area:.2}},
+    {id:'bu2m1',nom:'Temp\u00eate d\u2019acier',d:'Transformation : les armes bombardent continuellement une grande zone cibl\u00e9e',type:'transformation',effets:{}},
+    {id:'bu2m2',nom:'Arsenal sanguinaire',d:'Sp\u00e9cialisation Saignement : armes de sang infligeant des blessures persistantes',type:'specialisation',archetype:'Saignement',effets:{dmg:.1}}
+   ],
+   mineures:[
+    [{id:'bu2n00',nom:'Arsenal \u00e9tendu',d:'+25 % de zone',effets:{area:.25}}],
+    [{id:'bu2n10',nom:'Armes destructrices',d:'+15 % de d\u00e9g\u00e2ts',effets:{dmg:.15}}]
+   ]
+  },
+  bu3:{
+   id:'bu3',nom:'S\u00e9isme primordial',cluster:'ultime',niveau:30,
+   desc:'D\u00e9clenche un s\u00e9isme gigantesque, des fissures et des explosions successives.',
+   majeurs:[
+    {id:'bu3m0',nom:'Cataclysme primordial',d:'Renforcement : puissance et \u00e9tendue augment\u00e9es (rayon +17 %, 6 fissures, 5 explosions)',type:'renforcement',effets:{dmg:.2,area:.25}},
+    {id:'bu3m1',nom:'\u00c9ruption terrestre',d:'Transformation : colonnes de roche jaillissant sous les ennemis',type:'transformation',effets:{}},
+    {id:'bu3m2',nom:'Fournaise terrestre',d:'Sp\u00e9cialisation Feu : fissures br\u00fblantes et explosions de feu',type:'specialisation',archetype:'Feu',effets:{dmg:.15}}
+   ],
+   mineures:[
+    [{id:'bu3n00',nom:'Faille gigantesque',d:'+25 % de zone',effets:{area:.25}}],
+    [{id:'bu3n10',nom:'S\u00e9isme persistant',d:'+30 % de dur\u00e9e',effets:{dur:.3}}]
+   ]
+  },
+  bu4:{
+   id:'bu4',nom:'Carnage absolu',cluster:'ultime',niveau:32,
+   desc:'Fr\u00e9n\u00e9sie temporaire : attaques plus rapides, d\u00e9g\u00e2ts croissants, \u00e9liminations prolongeant l\u2019effet.',
+   majeurs:[
+    {id:'bu4m0',nom:'Fr\u00e9n\u00e9sie absolue',d:'Renforcement : d\u00e9g\u00e2ts et vitesse d\u2019attaque augment\u00e9s (mont\u00e9e \u00e0 +90 %, dur\u00e9e +25 %)',type:'renforcement',effets:{dmg:.25}},
+    {id:'bu4m1',nom:'Berserker d\u00e9cha\u00een\u00e9',d:'Transformation : combat aux poings et aux griffes avec encha\u00eenements rapides',type:'transformation',effets:{}},
+    {id:'bu4m2',nom:'Bain de sang',d:'Sp\u00e9cialisation Saignement : blessures persistantes et saignements renforc\u00e9s',type:'specialisation',archetype:'Saignement',effets:{dmg:.15}}
+   ],
+   mineures:[
+    [{id:'bu4n00',nom:'Fr\u00e9n\u00e9sie grandissante',d:'+15 % de d\u00e9g\u00e2ts',effets:{dmg:.15}}],
+    [{id:'bu4n10',nom:'Carnage prolong\u00e9',d:'+30 % de dur\u00e9e',effets:{dur:.3}}]
+   ]
+  },
+  bu5:{
+   id:'bu5',nom:'Roi des batailles',cluster:'ultime',niveau:34,
+   desc:'Invoque des guerriers spectraux qui attaquent et prot\u00e8gent le Barbare avant de dispara\u00eetre.',
+   majeurs:[
+    {id:'bu5m0',nom:'Roi immortel',d:'Renforcement : nombre et puissance des guerriers augment\u00e9s (5 guerriers, +25 % de d\u00e9g\u00e2ts)',type:'renforcement',effets:{dmg:.2,area:.2}},
+    {id:'bu5m1',nom:'Champion ancestral',d:'Transformation : fusionne avec un guerrier ancestral au lieu d\u2019invoquer une arm\u00e9e',type:'transformation',effets:{}},
+    {id:'bu5m2',nom:'L\u00e9gion destructrice',d:'Sp\u00e9cialisation Physique : guerriers sp\u00e9cialis\u00e9s dans les impacts et la destruction d\u2019armure',type:'specialisation',archetype:'Physique',effets:{dmg:.15}}
+   ],
+   mineures:[
+    [{id:'bu5n00',nom:'Arm\u00e9e ancestrale',d:'+25 % de zone',effets:{area:.25}}],
+    [{id:'bu5n10',nom:'Champions \u00e9ternels',d:'+30 % de dur\u00e9e',effets:{dur:.3}}]
+   ]
+  },
+ },
+ horsCategories:{
   bj1:{
    id:'bj1',nom:'Totem de guerre',cluster:'conjuration',niveau:4,
-   desc:'Plante un totem au sol : il frappe et étourdit brièvement les ennemis proches pendant 8 s.',
+   desc:'Plante un totem au sol : il frappe et \u00e9tourdit bri\u00e8vement les ennemis proches pendant 8 s.',
    majeurs:[
-    {id:'bj1m0',nom:'Foudre du totem',d:'+20 % de dégâts',effets:{dmg:.2}},
-    {id:'bj1m1',nom:'Piliers anciens',d:'+25 % de durée',effets:{dur:.25}},
-    {id:'bj1m2',nom:'Rituel bref',d:'−15 % de recharge',effets:{cd:.15}}
+    {id:'bj1m0',nom:'Foudre du totem',d:'+20 % de d\u00e9g\u00e2ts',effets:{dmg:.2}},
+    {id:'bj1m1',nom:'Piliers anciens',d:'+25 % de dur\u00e9e',effets:{dur:.25}},
+    {id:'bj1m2',nom:'Rituel bref',d:'\u221215 % de recharge',effets:{cd:.15}}
    ],
    mineures:[
-    [{id:'bj1n00',nom:'Totem massif',d:'+30 % de dégâts',effets:{dmg:.3}},{id:'bj1n01',nom:'Totem durable',d:'+40 % de durée',effets:{dur:.4}}],
-    [{id:'bj1n10',nom:'Invocation économe',d:'−25 % de coût',effets:{cost:.25}},{id:'bj1n11',nom:'Recharge rapide',d:'−25 % de recharge',effets:{cd:.25}}]
+    [{id:'bj1n00',nom:'Totem massif',d:'+30 % de d\u00e9g\u00e2ts',effets:{dmg:.3}},{id:'bj1n01',nom:'Totem durable',d:'+40 % de dur\u00e9e',effets:{dur:.4}}],
+    [{id:'bj1n10',nom:'Invocation \u00e9conome',d:'\u221225 % de co\u00fbt',effets:{cost:.25}},{id:'bj1n11',nom:'Recharge rapide',d:'\u221225 % de recharge',effets:{cd:.25}}]
    ]
   }
  }
