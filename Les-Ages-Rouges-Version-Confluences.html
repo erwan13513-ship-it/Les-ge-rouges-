@@ -292,6 +292,18 @@ setTimeout(function(){window.glHide()},20000);glp(20)})();</script></div>
 <style id="arb">#sp .card.tree-full .arb-shell{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;gap:14px;padding:2px 2px 14px}
 .arb-bar{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;background:linear-gradient(180deg,#241a0e,#17110a);border:1px solid #6b5130;border-radius:10px;font-size:14px;color:#f0dfb8;box-shadow:0 3px 12px rgba(0,0,0,.5)}
 .arb-bar b{color:#ffd77a;font-size:17px}
+.arb-menu{position:sticky;top:0;z-index:3;display:flex;flex-wrap:wrap;gap:6px;padding:7px 8px;margin-bottom:10px;background:linear-gradient(180deg,#241a0e,#17110a);border:1px solid #6b5130;border-radius:10px;box-shadow:0 3px 12px rgba(0,0,0,.5)}
+.arb-mbtn{display:inline-flex;align-items:center;gap:5px;padding:5px 9px;font:inherit;font-size:12px;color:#e3d3b0;background:linear-gradient(#33261a,#1a120a);border:1px solid #4a3a32;border-radius:8px;cursor:pointer;--acc:#d9a441}
+.arb-mbtn .arb-memo{font-size:14px;line-height:1}
+.arb-mbtn.on{color:var(--acc);border-color:var(--acc);background:linear-gradient(#4a3826,#241a0e);box-shadow:inset 0 0 6px rgba(0,0,0,.45)}
+.arb-menu button[data-cluster="basique"]{--acc:#d9a441}
+.arb-menu button[data-cluster="principal"]{--acc:#e0642a}
+.arb-menu button[data-cluster="defense"]{--acc:#7fa6c9}
+.arb-menu button[data-cluster="conjuration"]{--acc:#7fb069}
+.arb-menu button[data-cluster="maitrise"]{--acc:#b07a3f}
+.arb-menu button[data-cluster="execution"]{--acc:#d0342c}
+.arb-menu button[data-cluster="ultime"]{--acc:#a86ae8}
+.arb-menu button[data-cluster="horscat"]{--acc:#7fb069}
 .arb-rst{padding:7px 12px;font:inherit;font-size:12.5px;color:#f0dfb8;background:linear-gradient(#4a3826,#2a1d12);border:1px solid #8a6a35;border-radius:8px}
 .arb-sec{--acc:#d9a441;position:relative;border:1px solid #4a3a32;border-left:4px solid var(--acc);border-radius:14px;padding:12px;background:linear-gradient(180deg,rgba(35,26,14,.55),rgba(12,9,5,.65))}
 .arb-sec[data-cluster="basique"]{--acc:#d9a441}
@@ -1225,6 +1237,7 @@ function inShape(d,a,m){const S=shp(d),dx=m.x-p.x,dy=m.y-p.y,c=Math.cos(a),n=Mat
 function pd(d){const o=Object.assign({},d);o.mult=(d.mult||1)*(1+pv(d.id,'dmg'));o.rad=d.rad*(1+pv(d.id,'area'));o.cost=Math.round(d.cost*(1-pv(d.id,'cost')));o.sd=1+pv(d.id,'dur');o.ch=1+pv(d.id,'chill');return o}
 function pHtml(id,r){const P=PASS[id];if(!P)return'';const c=SKP[id]||0;return "<div class='pbs'><div class='ph'>Passif"+(r<5?' (rang 5 requis)':' : un seul à la fois')+"</div>"+P.map((q,i)=>"<button class='pb"+(c===i+1?" on":"")+"' data-p='"+(i+1)+"'"+(r<5?" disabled":"")+"><b>"+q.n+"</b>"+q.d+"</button>").join('')+"</div>"}
 let selId=null,tabC=0;let VPS={l:0,t:null,go:1};function vps(){const v=$('tr').querySelector('.vp');if(!v||!v.clientWidth)return;if(VPS.go||VPS.t==null){const h=[[220,400],[590,400],[960,400],[1330,400],[1700,400],[2070,400],[2440,400]][tabC]||[220,400];VPS.l=Math.max(0,h[0]-v.clientWidth/2);VPS.t=Math.max(0,h[1]-v.clientHeight/2);VPS.go=0}v.scrollLeft=VPS.l;v.scrollTop=VPS.t;v.onscroll=()=>{VPS.l=v.scrollLeft;VPS.t=v.scrollTop}}
+let sorCatSel=null;
 function rspSorcererTree(){
  $('sp').querySelector('.card').classList.add('tree-full');
  const skills=window.SORCERER_SKILLS||[];
@@ -1239,14 +1252,18 @@ function rspSorcererTree(){
  const pathIndex=Number(state.path)||0;
  const pathSkills=skills.filter(s=>s.path===pathIndex);
  const groups=cats.map((c,i)=>pathSkills.filter(s=>s.category===c.id));
- const current=selId&&pathSkills.some(s=>s.id===selId)?skills.find(s=>s.id===selId):null;
+ const activeCat=cats.some(c=>c.id===sorCatSel)?sorCatSel:((cats[0]||{}).id||null);
+ sorCatSel=activeCat;
+ const current=selId&&pathSkills.some(s=>s.id===selId&&(!activeCat||s.category===activeCat))?skills.find(s=>s.id===selId):null;
  const rank=id=>SKR[id]||0;
  const learned=skills.filter(s=>rank(s.id)>0).length;
  const spent=Object.values(SKR).reduce((a,b)=>a+(Number(b)||0),0);
  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const statLabel=p=>p.name||p.label;
  let cols='';
- groups.forEach((list,ri)=>{
+ const shownIdx=groups.map((g,i)=>i).filter(i=>!activeCat||cats[i].id===activeCat);
+ shownIdx.forEach(ri=>{
+   const list=groups[ri];
    const locked=p.lvl<req[ri], color=colors[pathIndex];
    const items=list.map(s=>{
      const r=rank(s.id);
@@ -1255,6 +1272,7 @@ function rspSorcererTree(){
    cols+=`<div class="skill-col ${locked?'col-locked':''}"><div class="skill-col-head"><i>${ri+1}</i><div class="skill-col-title"><span>${esc(cats[ri].label)}</span><em>Niveau ${req[ri]}</em></div></div><div class="skill-col-list">${items}</div></div>`;
  });
  const pathTabs=paths.map((p,i)=>`<button class="path-tab ${i===pathIndex?'active':''}" data-path="${i}" style="--path-color:${colors[i]}"><span>${['🔥','❄','ϟ','✧'][i]}</span>${esc(p.label)}</button>`).join('');
+ const catMenu=cats.map((c,i)=>`<button class="cat-tab ${c.id===activeCat?'active':''}" data-cat="${c.id}" style="--path-color:${colors[pathIndex]}" title="Niveau ${req[i]} requis"><i>${i+1}</i>${esc(c.label)}</button>`).join('');
  let detail='';
  if(current){
    const r=rank(current.id),ri=catIndex(current.category),locked=p.lvl<req[ri];
@@ -1277,13 +1295,15 @@ function rspSorcererTree(){
  $('tr').innerHTML=`<div class="sorcerer-tree-shell">
    <div class="tree-toolbar"><div><b>LES ÂGES ROUGES</b><small>Arbre des compétences du Sorcier</small></div><div class="tree-points"><span>Compétences : ${learned}/30</span><b>Points disponibles : ${pts}</b><button id="treeReset" type="button">Réinitialiser les points</button></div></div>
    <div class="tree-path-tabs">${pathTabs}</div>
+   <div class="tree-cat-menu">${catMenu}</div>
    <div class="tree-main">
-    <div class="tree-stage"><div class="tree-columns">${cols}</div>${detail?'<div class="tree-detail-panel">'+detail+'</div>':''}</div>
-   <div class="tree-footer"><span>Chaque colonne regroupe une catégorie de compétences.</span><span>Les variantes majeures se débloquent au rang 5.</span></div>
+    <div class="tree-stage"><div class="tree-columns${activeCat?' single':''}">${cols}</div>${detail?'<div class="tree-detail-panel">'+detail+'</div>':''}</div>
+   <div class="tree-footer"><span>Menu en haut à gauche : choisis la catégorie de l'arbre à afficher.</span><span>Les variantes majeures se débloquent au rang 5.</span></div>
   </div>`;
  const rerender=()=>{rsp();};
  const rst=$('treeReset');if(rst)rst.onclick=()=>{if(!confirm("Récupérer tous les points dépensés dans l'arbre du Sorcier ? Les compétences équipées seront déséquipées si nécessaire."))return;const ids=new Set(skills.map(s=>s.id));let back=0;for(const id in SKR)if(ids.has(id)){back+=SKR[id];delete SKR[id]}for(const id in state.passives){const a=state.passives[id]||[];back+=a.filter(Boolean).length}state.passives={};state.variant={};pts+=back;if(act&&!SKR[act])act='';if(actC&&!SKR[actC])actC='';if(actM&&!SKR[actM])actM='';if(actU&&!SKR[actU])actU='';if(actD&&!SKR[actD])actD='';if(actJ&&!SKR[actJ])actJ='';rs();save();rsp()};
 $('tr').querySelectorAll('[data-path]').forEach(b=>b.onclick=()=>{state.path=Number(b.dataset.path);selId=null;rsp();});
+$('tr').querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{sorCatSel=b.dataset.cat;const s2=skills.find(x=>x.id===selId);if(selId&&(!s2||s2.category!==sorCatSel))selId=null;rsp();});
  $('tr').querySelectorAll('[data-skill]').forEach(b=>b.onclick=()=>{selId=selId===b.dataset.skill?null:b.dataset.skill;rsp();});
  const learn=$('learnSkill');if(learn)learn.onclick=()=>{if(!current||pts<1||p.lvl<req[catIndex(current.category)]||rank(current.id)>=5)return;pts--;SKR[current.id]=rank(current.id)+1;rsp();save();};
 const eq=$('equipBase');if(eq)eq.onclick=()=>{if(!current||!rank(current.id)||current.category!=='base')return;act=current.id;rs();save();rsp();};
@@ -2434,6 +2454,11 @@ function barVar(d,dd,L,ma,mp,r){const id=d.id,v=barMaj(id);if(v<0)return;const a
 .tree-toolbar b{display:block;font-size:16px;letter-spacing:2px}.tree-toolbar small{display:block;color:#b9a9d2;font:12px system-ui}
 .tree-points{display:flex;gap:16px;font:12px system-ui;color:#c9b9df}.tree-points b{color:#f4d99e}
 .tree-path-tabs{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}
+.tree-cat-menu{display:flex;justify-content:flex-start;gap:6px;flex-wrap:wrap;padding:0 8px}
+.cat-tab{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;font:12px Georgia,serif;color:#d9ccf0;background:linear-gradient(#241a30,#120d1e);border:1px solid #4a3a5a;border-radius:8px;cursor:pointer;--path-color:#bb9aff}
+.cat-tab i{font-style:normal;font-size:10px;min-width:16px;height:16px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:var(--path-color);color:#120d1e;font-weight:700}
+.cat-tab.active{color:#fff;border-color:var(--path-color);box-shadow:0 0 8px rgba(0,0,0,.5)}
+.tree-columns.single{grid-template-columns:minmax(150px,1fr);min-width:0}
 .path-tab{border:1px solid rgba(196,164,231,.3);border-radius:20px;padding:8px 18px;background:linear-gradient(#2c2140,#171124);color:#e8ddf5;font-weight:700;box-shadow:inset 0 1px rgba(255,255,255,.1);font-size:13px}
 .path-tab span{margin-right:7px;color:var(--path-color);font-size:16px}
 .path-tab.active{border-color:var(--path-color);box-shadow:0 0 15px color-mix(in srgb,var(--path-color) 45%,transparent),inset 0 0 12px rgba(255,255,255,.08);color:#fff}

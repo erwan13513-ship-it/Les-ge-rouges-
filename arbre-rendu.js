@@ -14,6 +14,7 @@ function pips(r,max){
  for(k=1;k<=max;k++)h+='<i'+(k<=r?' class="f"':'')+'></i>';
  return h;
 }
+var actif=null;
 window.ArbreRendu={
  planifier:function(def){
   const M=window.ArbreCompetences;
@@ -73,7 +74,13 @@ window.ArbreRendu={
   }
   let h='<div class="arb-bar"><span class="arb-pts">Points disponibles : <b>'+(disp==null?'—':disp)+'</b></span><button type="button" id="arbReset" class="arb-rst">Réinitialiser</button></div>';
   h+='<div class="arb-shell">';
+  if(!actif||!plan.some(function(sec){return sec.cluster.id===actif}))actif=plan.length?plan[0].cluster.id:null;
+  h+='<div class="arb-menu">';
   plan.forEach(function(sec){
+   h+='<button type="button" class="arb-mbtn'+(sec.cluster.id===actif?' on':'')+'" data-cluster="'+esc(sec.cluster.id)+'"><span class="arb-memo">'+(CEMO[sec.cluster.id]||'\u2b50')+'</span>'+esc(sec.cluster.nom)+'</button>';
+  });
+  h+='</div>';
+  plan.filter(function(sec){return sec.cluster.id===actif}).forEach(function(sec){
    const statut=M.statutCluster(def,st,ctx,sec.cluster);
    h+='<section class="arb-sec'+(statut==='ok'?'':' arb-loc')+'" data-cluster="'+esc(sec.cluster.id)+'">';
    h+='<div class="arb-chead"><span class="arb-cemo">'+(CEMO[sec.cluster.id]||'⭐')+'</span><b>'+esc(sec.cluster.nom)+'</b><span class="arb-badge">'+(sec.cluster.niveau>1?'Niveau '+sec.cluster.niveau:'Niveau 1')+(sec.cluster.gate&&sec.cluster.gate.pointsTotaux?' · '+sec.cluster.gate.pointsTotaux+' pt(s) au total':'')+'</span><span class="arb-cnum">'+sec.competences.length+' compétence'+(sec.competences.length>1?'s':'')+'</span>'+(statut!=='ok'?'<span class="arb-clocked">🔒 Niveau '+sec.cluster.niveau+' requis</span>':'')+'</div>';
@@ -102,6 +109,12 @@ window.ArbreRendu={
      const id=el.getAttribute('data-id'),i=+el.getAttribute('data-i');
      if(el.classList.contains('maj')){if(opts.actions&&opts.actions.majeur)opts.actions.majeur(id,i)}
      else{const p2=+el.getAttribute('data-p');if(opts.actions&&opts.actions.mineure)opts.actions.mineure(id,p2,i)}
+     return;
+    }
+    if(el.classList&&el.classList.contains('arb-mbtn')&&el.getAttribute('data-cluster')){
+     ev.preventDefault();
+     actif=el.getAttribute('data-cluster');
+     window.ArbreRendu.rendre(def,st,ctx,host,opts);
      return;
     }
     if(el.classList&&el.classList.contains('arb-noeud')){
