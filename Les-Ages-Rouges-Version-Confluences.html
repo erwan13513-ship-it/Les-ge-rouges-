@@ -1227,71 +1227,66 @@ function pHtml(id,r){const P=PASS[id];if(!P)return'';const c=SKP[id]||0;return "
 let selId=null,tabC=0;let VPS={l:0,t:null,go:1};function vps(){const v=$('tr').querySelector('.vp');if(!v||!v.clientWidth)return;if(VPS.go||VPS.t==null){const h=[[220,400],[590,400],[960,400],[1330,400],[1700,400],[2070,400],[2440,400]][tabC]||[220,400];VPS.l=Math.max(0,h[0]-v.clientWidth/2);VPS.t=Math.max(0,h[1]-v.clientHeight/2);VPS.go=0}v.scrollLeft=VPS.l;v.scrollTop=VPS.t;v.onscroll=()=>{VPS.l=v.scrollLeft;VPS.t=v.scrollTop}}
 function rspSorcererTree(){
  $('sp').querySelector('.card').classList.add('tree-full');
+ const RD=window.ArbreRendu;
  const skills=window.SORCERER_SKILLS||[];
  const meta=window.SORCERER_SKILL_META||{};
  const state=(D.chars[cur].sorcererTree ||= {path:0,passives:{},variant:{}});
- const cats=meta.categories||[];
  const paths=meta.paths||[];
- const colors=['#f18a43','#8bdcff','#bb9aff','#e9d39b'];
- const icons={base:'✦',core:'◆',defense:'⬡',conjuration:'✧',mastery:'✺',ultimate:'✹'};
+ const TABS=[{id:'base',nom:'Base'},{id:'core',nom:'Principales'},{id:'defense',nom:'Défensives'},{id:'conjuration',nom:'Conjuration'},{id:'mastery',nom:'Maîtrise'},{id:'ultimate',nom:'Ultimes'}];
  const req=[1,2,3,7,14,20];
- const catIndex=id=>Math.max(0,cats.findIndex(c=>c.id===id));
- const pathIndex=Number(state.path)||0;
- const pathSkills=skills.filter(s=>s.path===pathIndex);
- const groups=cats.map((c,i)=>pathSkills.filter(s=>s.category===c.id));
- const current=selId&&pathSkills.some(s=>s.id===selId)?skills.find(s=>s.id===selId):null;
+ const VKEYS=['ascension','transmutation','mutation'];
+ const catIndex=id=>TABS.findIndex(t=>t.id===id);
+ const voieLabel=s=>(paths[s.path]||{}).label||'';
+ const EQUIP={base:['attaque de base',()=>act],core:['compétence principale',()=>actC],defense:['défense',()=>actD],conjuration:['invocation',()=>actJ],mastery:['maîtrise',()=>actM],ultimate:['ultime',()=>actU]};
  const rank=id=>SKR[id]||0;
  const learned=skills.filter(s=>rank(s.id)>0).length;
- const spent=Object.values(SKR).reduce((a,b)=>a+(Number(b)||0),0);
- const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- const statLabel=p=>p.name||p.label;
- let cols='';
- groups.forEach((list,ri)=>{
-   const locked=p.lvl<req[ri], color=colors[pathIndex];
-   const items=list.map(s=>{
-     const r=rank(s.id);
-     return `<button class="skill-node ${locked?'locked':r?'learned':'available'} ${s.id===selId?'selected':''}" data-skill="${s.id}" style="--path-color:${color}" aria-label="${esc(s.name)}"><span class="node-img">${arbIconHtml(s.id)||icons[s.category]||'✦'}</span><span class="node-txt"><small>${esc(s.name)}</small><i>${r?'Rang '+r:locked?'Niv. '+req[ri]:'À apprendre'}</i></span></button>`;
-   }).join('');
-   cols+=`<div class="skill-col ${locked?'col-locked':''}"><div class="skill-col-head"><i>${ri+1}</i><div class="skill-col-title"><span>${esc(cats[ri].label)}</span><em>Niveau ${req[ri]}</em></div></div><div class="skill-col-list">${items}</div></div>`;
+ const host=$('tr');
+ if(!RD){skillTreeWarm=true;return}
+ const onglets=TABS.map((t,i)=>({id:t.id,nom:t.nom,niveau:req[i],verrouille:p.lvl<req[i],competences:skills.filter(s=>s.category===t.id)}));
+ RD.rendreOnglets(host,{
+  cle:'sor',
+  onglets,
+  icone:id=>arbIconHtml(id)||'',
+  selection:selId,
+  trouve:id=>skills.find(s=>s.id===id)||null,
+  points:Math.max(0,pts),
+  sousTitre:'Compétences : '+learned+'/'+skills.length,
+  reset:true,
+  noeudInfo:cd=>{
+   const i=catIndex(cd.category),locked=p.lvl<req[i],r=rank(cd.id),eq=EQUIP[cd.category];
+   return{rang:r,rangMax:5,verrouillee:locked,raison:'Niveau '+req[i]+' requis',equipee:!!(eq&&eq[1]()===cd.id)};
+  },
+  detail:cd=>{
+   const i=catIndex(cd.category),locked=p.lvl<req[i],r=rank(cd.id);
+   const pass=state.passives[cd.id]||[];
+   const v=state.variant[cd.id]||'';
+   const vTy={ascension:['Renforcement','t6-mt0'],transmutation:['Transformation','t6-mt1'],mutation:['Spécialisation · '+voieLabel(cd),'t6-mt2']};
+   const vlist=[['ascension',cd.variants&&cd.variants.ascension],['transmutation',cd.variants&&cd.variants.transmutation],['mutation',cd.variants&&cd.variants.mutation]];
+   const eq=EQUIP[cd.category];
+   return RD.detailCompetence({
+    icone:arbIconHtml(cd.id)||'',
+    nom:cd.nom||cd.name,categorie:TABS[i]?TABS[i].nom:cd.category,
+    desc:cd.description,rang:r,rangMax:5,
+    verrouillee:locked,raison:'Niveau '+req[i]+' requis',
+    peutApprendre:!locked&&pts>=1&&r<5,
+    equipLabel:eq?eq[0]:null,equipee:!!(eq&&eq[1]()===cd.id),
+    passives:(cd.passives||[]).map((ps,pi)=>({nom:ps.name||ps.label,desc:ps.label||'',active:!!pass[pi],dispo:r>=1&&!pass[pi]&&pts>=1})),
+    passifNote:'1 point chacune, dès le rang 1',
+    variants:vlist.map(([key,item])=>item?{nom:item.name,desc:item.description||'',ty:vTy[key][0],tyc:vTy[key][1],active:v===key,dispo:r>=5&&!v}:null).filter(Boolean),
+    varianteNote:'dès le rang 5'
+   });
+  },
+  onSelection:id=>{selId=selId===id?null:id;rsp()},
+  onAction:(a,id,di)=>{
+   const cd=skills.find(s=>s.id===id);
+   if(!cd)return;
+   if(a==='apprendre'){const ci=catIndex(cd.category);if(ci<0||p.lvl<req[ci]||pts<1||rank(cd.id)>=5)return;pts--;SKR[cd.id]=rank(cd.id)+1;rsp();save()}
+   else if(a==='passif'){const arr=state.passives[cd.id]||(state.passives[cd.id]=[]);if(!rank(cd.id)||arr[di]||pts<1)return;pts--;arr[di]=true;rsp();save()}
+   else if(a==='variante'){if(rank(cd.id)<5||state.variant[cd.id]||!VKEYS[di])return;state.variant[cd.id]=VKEYS[di];rsp();save()}
+   else if(a==='equiper'){if(!rank(cd.id))return;const c=cd.category;if(c==='base')act=cd.id;else if(c==='core')actC=cd.id;else if(c==='defense')actD=cd.id;else if(c==='conjuration')actJ=cd.id;else if(c==='mastery')actM=cd.id;else if(c==='ultimate')actU=cd.id;else return;rs();save();rsp()}
+   else if(a==='reset'){if(!confirm("Récupérer tous les points dépensés dans l'arbre du Sorcier ? Les compétences équipées seront déséquipées si nécessaire."))return;let back=0;for(const id2 in SKR)if(skills.some(s=>s.id===id2)){back+=SKR[id2];delete SKR[id2]}for(const id2 in state.passives){const arr=state.passives[id2]||[];back+=arr.filter(Boolean).length}state.passives={};state.variant={};pts+=back;if(act&&!SKR[act])act='';if(actC&&!SKR[actC])actC='';if(actM&&!SKR[actM])actM='';if(actU&&!SKR[actU])actU='';if(actD&&!SKR[actD])actD='';if(actJ&&!SKR[actJ])actJ='';rs();save();rsp()}
+  }
  });
- const pathTabs=paths.map((p,i)=>`<button class="path-tab ${i===pathIndex?'active':''}" data-path="${i}" style="--path-color:${colors[i]}"><span>${['🔥','❄','ϟ','✧'][i]}</span>${esc(p.label)}</button>`).join('');
- let detail='';
- if(current){
-   const r=rank(current.id),ri=catIndex(current.category),locked=p.lvl<req[ri];
-   const pass=state.passives[current.id]||[];
-   const variant=state.variant[current.id]||'';
-   const v=current.variants||{};
-   const vlist=[['ascension',v.ascension],['transmutation',v.transmutation],['mutation',v.mutation]];
-   const passiveHtml=(current.passives||[]).map((p,i)=>`<button class="passive-option ${pass[i]?'chosen':''}" data-passive="${i}" ${!r||pass[i]||pts<1?'disabled':''}><span class="passive-check">${pass[i]?'✓':'+'}</span><span><b>${esc(statLabel(p))}</b><small>${esc(p.value)} ${esc(p.label||'')}</small></span><em>${pass[i]?'Activé':'1 point'}</em></button>`).join('');
-   const variantHtml=vlist.map(([key,item])=>`<button class="major-variant ${variant===key?'chosen':''}" data-variant="${key}" ${r<5||variant?'disabled':''}><b>${esc(item?.name||key)}</b><small>${esc(item?.description||'')}</small><em>${variant===key?'Choisie':r<5?'Rang 5 requis':'Choisir cette variante'}</em></button>`).join('');
-   detail=`<div class="skill-detail">
-    <div class="detail-eyebrow">${esc(cats[ri]?.label||current.category)} · ${esc(paths[pathIndex]?.label||'')}</div>
-    <h2>${esc(current.name)}</h2><p class="skill-desc">${esc(current.description)}</p>
-    <div class="detail-progress"><span>Rang ${r}/5</span><span>Niveau requis : ${req[ri]}</span></div>
-    <button class="learn-skill" id="learnSkill" ${locked||pts<1||r>=5?'disabled':''}>${r?'Améliorer la compétence':'Débloquer la compétence'} · 1 point</button>${current.category==='base'&&r?`<button class="learn-skill" id="equipBase" ${act===current.id?'disabled':''} style="margin-top:6px">${act===current.id?'✓ Équipée en attaque de base':'Équiper en attaque de base'}</button>`:(current.category==='core'||current.category==='mastery'||current.category==='ultimate')&&r?`<button class="learn-skill" id="equipCore" ${(()=>{const cu=current.category==='core'?actC:current.category==='mastery'?actM:actU,lb=current.category==='core'?'compétence principale':current.category==='mastery'?'maîtrise':'ultime';return cu===current.id?'disabled':''})()} style="margin-top:6px">${(()=>{const cu=current.category==='core'?actC:current.category==='mastery'?actM:actU,lb=current.category==='core'?'compétence principale':current.category==='mastery'?'maîtrise':'ultime';return cu===current.id?'✓ Équipée en '+lb:'Équiper en '+lb})()}</button>`:current.category==='defense'&&r?`<button class="learn-skill" id="equipDef" ${actD===current.id?'disabled':''} style="margin-top:6px">${actD===current.id?'\u2713 Équipée en défense':'Équiper en défense'}</button>`:current.category==='conjuration'&&r?`<button class="learn-skill" id="equipSum" ${actJ===current.id?'disabled':''} style="margin-top:6px">${actJ===current.id?'\u2713 Équipée en invocation':'Équiper en invocation'}</button>`:''}
-    <h3>Petits bonus passifs</h3><div class="passive-list">${passiveHtml}</div>
-    <h3>Spécialisation majeure</h3><p class="variant-note">Une seule variante peut être choisie pour cette compétence.</p><div class="variant-list">${variantHtml}</div>
-   </div>`;
- }
- $('spt').textContent='Arbre des compétences · Sorcier';
- $('tr').innerHTML=`<div class="sorcerer-tree-shell">
-   <div class="tree-toolbar"><div><b>LES ÂGES ROUGES</b><small>Arbre des compétences du Sorcier</small></div><div class="tree-points"><span>Compétences : ${learned}/30</span><b>Points disponibles : ${pts}</b><button id="treeReset" type="button">Réinitialiser les points</button></div></div>
-   <div class="tree-path-tabs">${pathTabs}</div>
-   <div class="tree-main">
-    <div class="tree-stage"><div class="tree-columns">${cols}</div>${detail?'<div class="tree-detail-panel">'+detail+'</div>':''}</div>
-   <div class="tree-footer"><span>Chaque colonne regroupe une catégorie de compétences.</span><span>Les variantes majeures se débloquent au rang 5.</span></div>
-  </div>`;
- const rerender=()=>{rsp();};
- const rst=$('treeReset');if(rst)rst.onclick=()=>{if(!confirm("Récupérer tous les points dépensés dans l'arbre du Sorcier ? Les compétences équipées seront déséquipées si nécessaire."))return;const ids=new Set(skills.map(s=>s.id));let back=0;for(const id in SKR)if(ids.has(id)){back+=SKR[id];delete SKR[id]}for(const id in state.passives){const a=state.passives[id]||[];back+=a.filter(Boolean).length}state.passives={};state.variant={};pts+=back;if(act&&!SKR[act])act='';if(actC&&!SKR[actC])actC='';if(actM&&!SKR[actM])actM='';if(actU&&!SKR[actU])actU='';if(actD&&!SKR[actD])actD='';if(actJ&&!SKR[actJ])actJ='';rs();save();rsp()};
-$('tr').querySelectorAll('[data-path]').forEach(b=>b.onclick=()=>{state.path=Number(b.dataset.path);selId=null;rsp();});
- $('tr').querySelectorAll('[data-skill]').forEach(b=>b.onclick=()=>{selId=selId===b.dataset.skill?null:b.dataset.skill;rsp();});
- const learn=$('learnSkill');if(learn)learn.onclick=()=>{if(!current||pts<1||p.lvl<req[catIndex(current.category)]||rank(current.id)>=5)return;pts--;SKR[current.id]=rank(current.id)+1;rsp();save();};
-const eq=$('equipBase');if(eq)eq.onclick=()=>{if(!current||!rank(current.id)||current.category!=='base')return;act=current.id;rs();save();rsp();};
-const eqc=$('equipCore');if(eqc)eqc.onclick=()=>{if(!current||!rank(current.id))return;if(current.category==='core')actC=current.id;else if(current.category==='mastery')actM=current.id;else if(current.category==='ultimate')actU=current.id;else return;rs();save();rsp();};
-const eqd=$('equipDef');if(eqd)eqd.onclick=()=>{if(!current||!rank(current.id)||current.category!=='defense')return;actD=current.id;rs();save();rsp();};
-const eqs=$('equipSum');if(eqs)eqs.onclick=()=>{if(!current||!rank(current.id)||current.category!=='conjuration')return;actJ=current.id;rs();save();rsp();};
- $('tr').querySelectorAll('[data-passive]').forEach(b=>b.onclick=()=>{const i=Number(b.dataset.passive),a=state.passives[current.id]||[];if(!rank(current.id)||a[i]||pts<1)return;pts--;a[i]=true;state.passives[current.id]=a;rsp();save();});
- $('tr').querySelectorAll('[data-variant]').forEach(b=>b.onclick=()=>{if(rank(current.id)<5||state.variant[current.id])return;state.variant[current.id]=b.dataset.variant;rsp();save();});
  skillTreeWarm=true;
 }
 
@@ -2330,7 +2325,58 @@ const _onHit=onHit;onHit=function(s,m){_onHit(s,m);try{if(s.el===1&&arLegPower()
 function arbInitBarbare(c){try{const def=window.ARBRE_BARBARE_DEF,M=window.ArbreCompetences;if(!def||!M)return null;let st=null;if(c&&c.barArbre){try{st=M.normaliserState(def,c.barArbre)}catch(e){st=null}}if(!st)st=M.nouveauState(def);const cf=M.config(def);const allt=Object.assign({},def.competences,def.horsCategories);for(const id in allt){const r=SKR[id]||0;if(r)st.rangs[id]=Math.min(r,cf.rangMax);else delete st.rangs[id];if(SKP[id]!==undefined){const mp={1:[0,0],2:[0,0],3:[0,0],4:[0,0]}[SKP[id]];if(mp&&st.rangs[id]>=cf.rangMineure&&!st.mineur[id])st.mineur[id]=mp;delete SKP[id]}}st=M.normaliserState(def,st);return st}catch(e){return null}}
 let arbBarbareSel=null;
 function arbFixSlotsBar(){try{const def=window.ARBRE_BARBARE_DEF,M=window.ArbreCompetences;if(!def||!M||!ARB_STATE)return;if(act&&!SKR[act]){const o=SK.bar.b.find(x=>rk(x.id));if(o)act=o.id}if(actC&&!SKR[actC]){const o=SK.bar.c.find(x=>rk(x.id));actC=o?o.id:''}if(actD&&!SKR[actD]){const o=SK.bar.d.find(x=>rk(x.id));actD=o?o.id:''}if(actJ&&!SKR[actJ]){const o=SK.bar.j.find(x=>rk(x.id));actJ=o?o.id:''}if(actM&&!SKR[actM]){const o=(SK.bar.m||[]).find(x=>rk(x.id));actM=o?o.id:''}if(actX&&!SKR[actX]){const o=(SK.bar.x||[]).find(x=>rk(x.id));actX=o?o.id:''}if(actU&&!SKR[actU]){const o=(SK.bar.u||[]).find(x=>rk(x.id));actU=o?o.id:''}}catch(e){}}
-function rspBarbareArbre(){try{const def=window.ARBRE_BARBARE_DEF,M=window.ArbreCompetences,RD=window.ArbreRendu;if(!def||!M||!RD||!ARB_STATE)return;$('sp').querySelector('.card').classList.add('tree-full');$('spt').textContent='Arbre du Barbare';const ctx={niveau:p.lvl};const host=$('tr');RD.rendre(def,ARB_STATE,ctx,host,{icone:id=>arbIconHtml(id)||'',selection:arbBarbareSel,onSelection:id=>{arbBarbareSel=arbBarbareSel===id?null:id;rspBarbareArbre()},equipInfo:id=>{const c=M.competence(def,id);if(!c)return null;if(c.cluster==='basique')return{label:'attaque de base',actif:act===id};if(c.cluster==='principal')return{label:'compétence principale',actif:actC===id};if(c.cluster==='defense')return{label:'défense',actif:actD===id};if(c.cluster==='conjuration')return{label:'invocation',actif:actJ===id};if(c.cluster==='maitrise')return{label:'ma\u00eetrise',actif:actM===id};if(c.cluster==='execution')return{label:'ex\u00e9cution',actif:actX===id};if(c.cluster==='ultime')return{label:'ultime',actif:actU===id};return null},points:()=>({depenses:M.pointsTotaux(def,ARB_STATE),max:M.pointsTotaux(def,ARB_STATE)+pts}),actions:{apprendre:id=>{if(pts<1)return;const cd=M.competence(def,id);if(!M.apprendre(def,ARB_STATE,ctx,cd))return;SKR[id]=M.rang(def,ARB_STATE,id);rs();save();rspBarbareArbre()},oublier:id=>{const cd=M.competence(def,id);const r=M.oublier(def,ARB_STATE,ctx,cd);if(!r)return;if(M.rang(def,ARB_STATE,id))SKR[id]=M.rang(def,ARB_STATE,id);else delete SKR[id];arbFixSlotsBar();rs();save();rspBarbareArbre()},majeur:(id,i)=>{const cd=M.competence(def,id);if(!M.choisirMajeur(def,ARB_STATE,ctx,cd,i))return;save();rspBarbareArbre()},mineure:(id,p2,i)=>{const cd=M.competence(def,id);if(!M.choisirMineure(def,ARB_STATE,ctx,cd,p2,i))return;save();rspBarbareArbre()},equiper:id=>{const c=M.competence(def,id);if(!c||!M.rang(def,ARB_STATE,id))return;if(c.cluster==='basique')act=id;else if(c.cluster==='principal')actC=id;else if(c.cluster==='defense')actD=id;else if(c.cluster==='conjuration')actJ=id;else if(c.cluster==='maitrise')actM=id;else if(c.cluster==='execution')actX=id;else if(c.cluster==='ultime')actU=id;else return;rs();save();rspBarbareArbre()},reset:()=>{if(!confirm("Récupérer tous les points dépensés dans l'arbre du Barbare ? Les compétences équipées seront déséquipées si nécessaire."))return;let back=0;const allt2=Object.assign({},def.competences,def.horsCategories);for(const id in allt2){back+=M.rang(def,ARB_STATE,id);delete SKR[id]}ARB_STATE=M.nouveauState(def);pts+=back;arbBarbareSel=null;arbFixSlotsBar();rs();save();rspBarbareArbre()}}})}catch(e){}}
+function rspBarbareArbre(){try{
+ const def=window.ARBRE_BARBARE_DEF,M=window.ArbreCompetences,RD=window.ArbreRendu;
+ if(!def||!M||!RD||!ARB_STATE)return;
+ $('sp').querySelector('.card').classList.add('tree-full');
+ $('spt').textContent='Arbre du Barbare';
+ const ctx={niveau:p.lvl};
+ const cf=M.config(def);
+ const equipLabel={basique:'attaque de base',principal:'compétence principale',defense:'défense',conjuration:'invocation',maitrise:'maîtrise',execution:'exécution',ultime:'ultime'};
+ const equipAct=c=>c==='basique'?act:c==='principal'?actC:c==='defense'?actD:c==='conjuration'?actJ:c==='maitrise'?actM:c==='execution'?actX:c==='ultime'?actU:null;
+ const equipInfo=id=>{const c=M.competence(def,id);if(!c)return null;const lb=equipLabel[c.cluster];return lb?{label:lb,actif:equipAct(c.cluster)===id}:null};
+ const onglets=M.clusters(def).map(cl=>({id:cl.id,nom:cl.nom,niveau:cl.niveau,verrouille:p.lvl<cl.niveau,competences:Object.keys(def.competences).filter(id2=>def.competences[id2].cluster===cl.id).map(id2=>def.competences[id2])}));
+ const hors=Object.keys(def.horsCategories||{}).map(id2=>def.horsCategories[id2]);
+ RD.rendreOnglets($('tr'),{
+  cle:'bar',
+  onglets,
+  horsCategories:hors.length?{nom:'Hors catégories',note:'Particularité du Barbare',competences:hors}:null,
+  icone:id2=>arbIconHtml(id2)||'',
+  selection:arbBarbareSel,
+  trouve:id2=>M.competence(def,id2),
+  points:Math.max(0,pts),
+  reset:true,
+  noeudInfo:cd=>{const r=M.rang(def,ARB_STATE,cd.id),verr=M.raisonVerrou(def,ARB_STATE,ctx,cd),eq=equipInfo(cd.id);return{rang:r,rangMax:cf.rangMax,verrouillee:!!verr,raison:verr||null,equipee:!!(eq&&eq.actif)}},
+  detail:cd=>{
+   const r=M.rang(def,ARB_STATE,cd.id),verr=M.raisonVerrou(def,ARB_STATE,ctx,cd),eq=equipInfo(cd.id);
+   const mjOk=r>=cf.rangMajeur,mnOk=r>=cf.rangMineure;
+   const mn=(ARB_STATE.mineur&&ARB_STATE.mineur[cd.id])||[];
+   const cl=M.cluster(def,cd.cluster);
+   return RD.detailCompetence({
+    icone:arbIconHtml(cd.id)||'',
+    nom:cd.nom,categorie:cl?cl.nom:'Hors catégories',
+    desc:cd.desc,rang:r,rangMax:cf.rangMax,
+    verrouillee:!!verr,raison:verr||null,
+    peutApprendre:!verr&&r<cf.rangMax&&pts>=1,oublier:true,
+    equipLabel:eq?eq.label:null,equipee:!!(eq&&eq.actif),
+    passives:(cd.mineures||[]).map((pair,p2)=>pair&&pair[0]?{nom:pair[0].nom,desc:pair[0].d,active:mn[p2]===0,dispo:mnOk,paire:p2}:null).filter(Boolean),
+    passifNote:'activées au rang '+cf.rangMineure,
+    variants:(cd.majeurs||[]).map((mv,i)=>{const ty=RD.tyInfo(mv);return{nom:mv.nom,desc:mv.d,ty:ty[0],tyc:ty[1],active:ARB_STATE.majeur&&ARB_STATE.majeur[cd.id]===i,dispo:mjOk}}),
+    varianteNote:'dès le rang '+cf.rangMajeur
+   });
+  },
+  onSelection:id2=>{arbBarbareSel=arbBarbareSel===id2?null:id2;rspBarbareArbre()},
+  onAction:(a,id2,di,dp)=>{
+   const cd=id2?M.competence(def,id2):null;
+   if(a==='apprendre'&&cd){if(pts<1)return;if(!M.apprendre(def,ARB_STATE,ctx,cd))return;SKR[id2]=M.rang(def,ARB_STATE,id2);rs();save();rspBarbareArbre()}
+   else if(a==='oublier'&&cd){const r=M.oublier(def,ARB_STATE,ctx,cd);if(!r)return;if(M.rang(def,ARB_STATE,id2))SKR[id2]=M.rang(def,ARB_STATE,id2);else delete SKR[id2];arbFixSlotsBar();rs();save();rspBarbareArbre()}
+   else if(a==='equiper'&&cd){if(!M.rang(def,ARB_STATE,id2))return;const c=cd.cluster;if(c==='basique')act=id2;else if(c==='principal')actC=id2;else if(c==='defense')actD=id2;else if(c==='conjuration')actJ=id2;else if(c==='maitrise')actM=id2;else if(c==='execution')actX=id2;else if(c==='ultime')actU=id2;else return;rs();save();rspBarbareArbre()}
+   else if(a==='passif'&&cd){if(!M.choisirMineure(def,ARB_STATE,ctx,cd,dp,di))return;save();rspBarbareArbre()}
+   else if(a==='variante'&&cd){if(!M.choisirMajeur(def,ARB_STATE,ctx,cd,di))return;save();rspBarbareArbre()}
+   else if(a==='reset'){if(!confirm("Récupérer tous les points dépensés dans l'arbre du Barbare ? Les compétences équipées seront déséquipées si nécessaire."))return;let back=0;const allt2=Object.assign({},def.competences,def.horsCategories);for(const id3 in allt2){back+=M.rang(def,ARB_STATE,id3);delete SKR[id3]}ARB_STATE=M.nouveauState(def);pts+=back;arbBarbareSel=null;arbFixSlotsBar();rs();save();rspBarbareArbre()}
+  }
+ });
+}catch(e){}}
 const _pvArb=pv;pv=function(id,k){let v=_pvArb(id,k);try{if(cls==='bar'&&ARB_STATE&&window.ARBRE_BARBARE_DEF&&window.ArbreCompetences)v+=window.ArbreCompetences.bonus(window.ARBRE_BARBARE_DEF,ARB_STATE,id,k)}catch(e){}return v};function barMaj(id){try{if(cls==='bar'&&ARB_STATE&&ARB_STATE.majeur&&ARB_STATE.majeur[id]!=null)return ARB_STATE.majeur[id]}catch(e){}return -1}
 function barVuln(m,t,inc){if(!m||m.hp<=0)return;m.vuln=Math.max(m.vuln||0,t);m.vulnV=Math.min(1.2,(m.vulnV||0)+(inc==null?.15:inc))}
 function barArc(x,y,a,z,len,ha){const dx=z.x-x,dy=z.y-y,l=Math.hypot(dx,dy);if(l>len)return false;let da=Math.atan2(dy,dx)-a;da=Math.atan2(Math.sin(da),Math.cos(da));return Math.abs(da)<ha}
@@ -2429,65 +2475,90 @@ function barVar(d,dd,L,ma,mp,r){const id=d.id,v=barMaj(id);if(v<0)return;const a
 #tr .tip em{display:inline-block;vertical-align:3px;margin-left:8px;padding:0 8px;border:1px solid #6a4a30;border-radius:9px;background:linear-gradient(#241a15,#0a0706);font-style:normal;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#c9a97a;opacity:1}
 #tr .tip em+p{margin-top:6px;padding-top:6px;border-top:1px solid #4a3426;font-size:13px;color:#e0d2b4}
 #tr .tip .ct{margin-top:6px;padding-top:5px;border-top:1px dotted #5a3f2d;color:#d9a441;opacity:1;font-size:11.5px;letter-spacing:.3px}
-.sorcerer-tree-shell{height:100%;display:flex;flex-direction:column;gap:8px;color:#f0e7ff;font-family:Georgia,serif}.sorcerer-tree-shell .tree-points button{margin-left:10px;padding:5px 9px;background:linear-gradient(#2a1d17,#100906);border:1px solid #6a4a32;color:#f0e2c4;border-radius:6px;font-size:12px;cursor:pointer}
-.tree-toolbar{display:flex;align-items:center;justify-content:space-between;padding:3px 8px;color:#f2dfbd}
-.tree-toolbar b{display:block;font-size:16px;letter-spacing:2px}.tree-toolbar small{display:block;color:#b9a9d2;font:12px system-ui}
-.tree-points{display:flex;gap:16px;font:12px system-ui;color:#c9b9df}.tree-points b{color:#f4d99e}
-.tree-path-tabs{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}
-.path-tab{border:1px solid rgba(196,164,231,.3);border-radius:20px;padding:8px 18px;background:linear-gradient(#2c2140,#171124);color:#e8ddf5;font-weight:700;box-shadow:inset 0 1px rgba(255,255,255,.1);font-size:13px}
-.path-tab span{margin-right:7px;color:var(--path-color);font-size:16px}
-.path-tab.active{border-color:var(--path-color);box-shadow:0 0 15px color-mix(in srgb,var(--path-color) 45%,transparent),inset 0 0 12px rgba(255,255,255,.08);color:#fff}
-.tree-main{display:flex;flex-direction:column;gap:0;flex:1;min-height:0}
-.tree-stage{position:relative;min-height:0;overflow:auto;border:1px solid rgba(177,143,224,.22);border-radius:16px;background:radial-gradient(ellipse at 50% 0%,rgba(98,66,144,.18),rgba(14,10,26,.96) 70%)}
-.tree-columns{display:grid;grid-template-columns:repeat(6,minmax(150px,1fr));gap:10px;min-width:930px;padding:12px;align-items:stretch}
-.skill-col{display:flex;flex-direction:column;min-width:0;border:1px solid rgba(191,165,227,.16);border-radius:14px;background:rgba(16,11,27,.55);overflow:hidden}
-.skill-col.col-locked{opacity:.55}
-.skill-col-head{display:flex;align-items:center;gap:8px;padding:9px 10px;border-bottom:1px solid rgba(191,165,227,.16);background:linear-gradient(180deg,rgba(103,71,150,.28),rgba(23,16,38,.4))}
-.skill-col-head i{flex:none;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 11px system-ui;font-style:normal;color:#1b1030;background:linear-gradient(135deg,#f3dfb2,#c9a86a)}
-.skill-col-title span{display:block;font:700 11px system-ui;color:#f2e9ff;letter-spacing:.4px;text-transform:uppercase}
-.skill-col-title em{display:block;font:10px system-ui;font-style:normal;color:#c9b6e4}
-.skill-col-list{display:flex;flex-direction:column;gap:7px;padding:10px}
-.skill-node{position:relative;display:flex;align-items:center;gap:9px;width:100%;text-align:left;border:1px solid rgba(226,205,248,.5);border-radius:12px;background:linear-gradient(135deg,rgba(87,71,111,.85),rgba(33,24,49,.92));color:#f7ecff;box-shadow:0 3px 10px rgba(0,0,0,.5);padding:7px 9px;cursor:pointer;z-index:2}
-.skill-node .node-img{flex:none;width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:10px;background:rgba(10,7,18,.6);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);font-size:26px;line-height:1}
-.skill-node .node-img svg{width:36px;height:36px;display:block}
-.skill-node .node-txt{display:flex;flex-direction:column;min-width:0}
-.skill-node small{font:700 11px system-ui;color:#f2e9ff;line-height:1.25}
-.skill-node i{font:10px system-ui;color:#d4c2ed;font-style:normal;margin-top:2px}
-.skill-node.learned{border-color:#f3d9a5;background:linear-gradient(135deg,rgba(134,103,169,.9),rgba(48,32,67,.95));box-shadow:0 0 12px color-mix(in srgb,var(--path-color) 45%,transparent)}
-.skill-node.selected{outline:2px solid #fff0c8;outline-offset:2px}
-.skill-node.locked{filter:grayscale(.8);opacity:.55}
-.tree-detail-panel{min-width:0;border:1px solid rgba(191,161,229,.32);border-radius:14px;background:linear-gradient(145deg,rgba(39,29,57,.95),rgba(13,10,23,.98));padding:16px;margin:12px;box-shadow:inset 0 0 35px rgba(128,87,177,.12)}
-.skill-detail h2{font-size:25px;margin:6px 0;color:#f3dfb8;text-shadow:0 0 16px rgba(221,185,255,.24)}
-.detail-eyebrow{font:11px system-ui;text-transform:uppercase;letter-spacing:1.5px;color:#c1a8e4}
-.skill-desc,.variant-note{font:13px/1.5 system-ui;color:#cfc4dc}
-.detail-progress{display:flex;justify-content:space-between;margin:12px 0;font:11px system-ui;color:#c7b6dc}
-.learn-skill{width:100%;padding:11px;border:1px solid #dfbf82;border-radius:9px;background:linear-gradient(#7955a3,#38224f);color:#fff1d2;font-weight:800}
-.learn-skill:disabled{opacity:.42}
-.skill-detail h3{margin:17px 0 7px;font-size:14px;color:#eed8ad}
-.passive-list,.variant-list{display:grid;gap:7px}
-.passive-option,.major-variant{display:flex;align-items:center;gap:9px;text-align:left;padding:9px;border-radius:9px;border:1px solid rgba(190,164,224,.25);background:rgba(8,6,16,.48);color:#eee4f7}
-.passive-option:disabled,.major-variant:disabled{opacity:.7}
-.passive-check{width:25px;height:25px;display:grid;place-items:center;border-radius:50%;background:#342344;color:#e8c98e;font-weight:bold}
-.passive-option.chosen,.major-variant.chosen{border-color:#e8c98e;background:rgba(99,69,130,.4);box-shadow:0 0 12px rgba(199,156,245,.16)}
-.passive-option span:nth-child(2),.major-variant{flex:1}
-.passive-option b,.major-variant b{display:block;font:700 12px system-ui}
-.passive-option small,.major-variant small{display:block;margin-top:3px;font:11px/1.35 system-ui;color:#c8bbd8}
-.passive-option em,.major-variant em{font:10px system-ui;color:#e4c990;font-style:normal;white-space:nowrap}
-.major-variant{display:block}.major-variant em{display:block;margin-top:6px}
-.skill-empty{color:#c8badb;font:14px system-ui;padding:20px}
-.tree-footer{display:flex;justify-content:space-between;color:#9e8cb9;font:10px system-ui;padding:0 6px}
-@media(max-width:900px) and (orientation:landscape){.tree-columns{min-width:820px;gap:8px;padding:9px}.skill-node{padding:5px 8px;gap:7px}.skill-node .node-img{width:32px;height:32px}.skill-node .node-img svg{width:28px;height:28px}.tree-detail-panel{font-size:12px}.skill-detail h2{font-size:clamp(16px,2.4vw,23px)}.tree-footer{font-size:9px}}
-@media(max-width:760px){#sp .card{padding:8px!important;width:98vw!important;height:96vh!important}.tree-main{gap:7px}.tree-detail-panel{padding:9px}.skill-node{padding:5px 7px;gap:7px}.skill-node .node-img{width:32px;height:32px}.skill-node .node-img svg{width:28px;height:28px}.skill-node small{font-size:10px}.skill-node i{font-size:9px}.tree-points{gap:7px;font-size:10px}.path-tab{padding:6px 10px;font-size:11px}.skill-detail h2{font-size:18px}}
-@media(max-height:460px){.tree-toolbar{display:none}.tree-path-tabs{gap:4px}.path-tab{padding:4px 8px}.tree-footer{display:none}.tree-main{gap:6px}}
+/* === Arbre de compétences commun à onglets (t6) : 6 onglets fixes, arbre à gauche, fiche à droite === */
+.t6{display:flex;flex-direction:column;height:100%;min-height:0;gap:6px;color:#e3d3b0;font-family:Georgia,serif}
+.t6-top{display:flex;align-items:center;flex-wrap:wrap;gap:8px;flex:none;padding:2px 4px}
+.t6-pts{font-size:13px;color:#f0dfb8}.t6-pts b{color:#ffd77a;font-size:16px}
+.t6-sous{font-size:11px;color:#a08c68}
+.t6-flex{flex:1}
+.t6-rst,.t6-tgl{min-height:38px;padding:6px 11px;font:12.5px Georgia,serif;color:#f0dfb8;background:linear-gradient(#4a3826,#2a1d12);border:1px solid #8a6a35;border-radius:8px;cursor:pointer}
+.t6-tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;flex:none}
+.t6-tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:0;min-height:46px;padding:4px 3px;border:1px solid #4a3a32;border-radius:9px;background:linear-gradient(#241a0e,#17110a);color:#e3d3b0;cursor:pointer}
+.t6-tab b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11.5px;letter-spacing:.3px}
+.t6-tab small{font-size:9.5px;color:#a08c68}
+.t6-tab.on{border-color:#d9a441;background:linear-gradient(#3a2b16,#241a0e);box-shadow:0 0 0 1px #d9a441,0 0 12px rgba(217,164,65,.25);color:#ffd77a}
+.t6-tab.on small{color:#e3c88f}
+.t6-tab.lk{opacity:.62}
+.t6-body{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) clamp(230px,26vw,310px);gap:8px}
+.t6-nopanel .t6-body{grid-template-columns:minmax(0,1fr)}
+.t6-nopanel .t6-info{display:none}
+.t6-tree{position:relative;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;border:1px solid #4a3a32;border-radius:12px;background:radial-gradient(ellipse at 50% 0%,rgba(98,66,144,.14),rgba(14,10,6,.96) 70%)}
+.t6-canvas{display:flex;flex-direction:column;gap:12px;padding:10px}
+.t6-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.t6-n{position:relative;display:flex;align-items:center;gap:8px;min-height:56px;padding:7px 8px;text-align:left;border:1px solid #3a2e26;border-radius:12px;background:linear-gradient(180deg,rgba(30,22,12,.8),rgba(14,10,6,.9));color:#ecdcb2;cursor:pointer}
+.t6-n.on{border-color:#d9a441;background:linear-gradient(180deg,rgba(66,48,20,.8),rgba(24,17,8,.92))}
+.t6-n.sel{border-color:#ffd77a;box-shadow:0 0 0 2px #d9a441,0 0 14px rgba(217,164,65,.35)}
+.t6-n.lk{opacity:.55;filter:grayscale(.5)}
+.t6-ni{flex:none;width:40px;height:40px;border-radius:9px;overflow:hidden;background:rgba(10,7,4,.6);display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.t6-nt{display:flex;flex-direction:column;min-width:0}
+.t6-nt b{font-size:12.5px;line-height:1.2;color:#f3e2b8}
+.t6-nt i{font:10.5px system-ui;font-style:normal;color:#a08c68;margin-top:2px}
+.t6-eq{position:absolute;top:4px;right:6px;font-size:11px;color:#ffd77a}
+.t6-n.lk .t6-ni img{filter:grayscale(1) brightness(.5)}
+.t6-hors{border:1px dashed #6b5130;border-radius:12px;padding:8px;background:rgba(20,14,8,.5)}
+.t6-hh{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.t6-hh b{color:#7fb069;font-size:12.5px;letter-spacing:.5px;text-transform:uppercase}
+.t6-center{position:absolute;top:8px;right:8px;width:42px;height:42px;border-radius:50%;border:1px solid #8a6a35;background:linear-gradient(#4a3826,#2a1d12);color:#ffd77a;font-size:19px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.6)}
+.t6-info{min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;border:1px solid #6b5130;border-left-width:3px;border-radius:12px;background:linear-gradient(180deg,rgba(35,26,14,.8),rgba(14,10,6,.92));padding:10px}
+.t6-vide{font-size:12.5px;color:#a08c68;line-height:1.5;padding:6px 2px}
+.t6-dh{display:flex;align-items:center;gap:9px}
+.t6-di{flex:none;width:46px;height:46px;border-radius:10px;overflow:hidden;background:rgba(10,7,4,.6);display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.t6-dht{min-width:0;flex:1}
+.t6-dh h4{margin:0;font-size:16px;color:#ffd77a}
+.t6-dc{font-size:10.5px;text-transform:uppercase;letter-spacing:.6px;color:#a08c68}
+.t6-dr{font:11px system-ui;color:#c9b489;white-space:nowrap}
+.t6-dr b{color:#ffd77a}
+.t6-dd{font:12.5px/1.5 Georgia,serif;color:#d8c8a5;margin:8px 0}
+.t6-dlock{font:12px system-ui;color:#ffb0a0;border:1px solid #7a3a2a;border-radius:8px;padding:6px 8px;background:rgba(60,16,8,.35);margin:6px 0}
+.t6-dbtns{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.t6-btn{flex:1;min-height:44px;padding:8px 10px;font:700 13px Georgia,serif;color:#f7e7c3;background:linear-gradient(#6a5236,#3d2d1d 46%,#2a1d12);border:1px solid #8a6a35;border-radius:9px;cursor:pointer}
+.t6-btn:disabled{opacity:.45}
+.t6-dsec{margin-top:10px;border-top:1px solid #4a3a32;padding-top:8px}
+.t6-dsec>b{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:#e3c88f}
+.t6-badge{font-size:10.5px;border:1px solid #6b5130;border-radius:6px;padding:1px 6px;color:#e3d3b0;background:rgba(0,0,0,.3)}
+.t6-opts{display:grid;gap:6px;margin-top:7px}
+.t6-opt{position:relative;display:block;text-align:left;min-height:46px;padding:7px 9px;border:1px solid #4a3a32;border-radius:9px;background:rgba(0,0,0,.32);color:#ecdcb2;cursor:pointer}
+.t6-opt b{display:block;font-size:12.5px;padding-right:64px}
+.t6-opt small{display:block;font:11px/1.35 system-ui;color:#b8a582;margin-top:2px}
+.t6-opt.on{border-color:#d9a441;background:rgba(217,164,65,.14);box-shadow:0 0 10px rgba(217,164,65,.2)}
+.t6-opt.off{opacity:.55}
+.t6-st{position:absolute;top:6px;right:8px;font:10.5px system-ui;color:#ffd77a}
+.t6-ty{display:inline-block;font:10px system-ui;letter-spacing:.4px;text-transform:uppercase;border:1px solid;border-radius:5px;padding:1px 6px;margin-bottom:4px}
+.t6-mt0{color:#f0c070;border-color:#8a6a35;background:rgba(138,106,53,.2)}
+.t6-mt1{color:#9fd0ff;border-color:#3f5a74;background:rgba(63,90,116,.25)}
+.t6-mt2{color:#d9a8ff;border-color:#6a4a8a;background:rgba(106,74,138,.25)}
+@media (max-width:700px){
+ .t6-body{grid-template-columns:minmax(0,1fr)}
+ .t6-info{max-height:44%;border-left-width:1px}
+ .t6-grid{grid-template-columns:repeat(auto-fill,minmax(132px,1fr))}
+}
+@media (orientation:landscape) and (max-height:520px){
+ .t6-top{padding:1px 2px;gap:6px}
+ .t6-rst,.t6-tgl{min-height:34px;padding:4px 9px}
+ .t6-tabs{gap:3px}
+ .t6-tab{min-height:40px;padding:3px 2px}
+ .t6-tab b{font-size:10.5px}
+ .t6-grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:6px}
+ .t6-n{min-height:50px}
+}
 /* Arbre des compétences plein écran */
 #sp .card.tree-full{display:flex;flex-direction:column;width:100vw;height:100vh;height:100dvh;max-height:100vh!important;max-height:100dvh!important;border-radius:0;padding:8px 12px 10px;overflow:hidden}
 #sp .card.tree-full>.top{flex:none}
 #sp .card.tree-full #tr{flex:1;min-height:0;display:flex;overflow:hidden}
-#sp .card.tree-full .sorcerer-tree-shell{flex:1;min-height:0}
+#sp .card.tree-full .t6{flex:1;min-height:0}
 @media(max-width:760px){#sp .card.tree-full{width:100vw!important;height:100vh!important;height:100dvh!important;padding:6px 8px 8px}}
-@media(max-width:640px){#sp .card.tree-full .tree-main{gap:8px}.tree-columns{min-width:700px}}
 /* Plein écran de secours si la classe JS manque */
-@supports selector(:has(*)){#sp:has(.sorcerer-tree-shell)>.card{display:flex;flex-direction:column;width:100vw;height:100vh;height:100dvh;max-height:100vh!important;max-height:100dvh!important;border-radius:0;padding:8px 12px 10px;overflow:hidden}#sp:has(.sorcerer-tree-shell)>.card>.top{flex:none}#sp:has(.sorcerer-tree-shell)>.card #tr{flex:1;min-height:0;display:flex;overflow:hidden}#sp:has(.sorcerer-tree-shell)>.card .sorcerer-tree-shell{flex:1;min-height:0}}
+@supports selector(:has(*)){#sp:has(.t6)>.card{display:flex;flex-direction:column;width:100vw;height:100vh;height:100dvh;max-height:100vh!important;max-height:100dvh!important;border-radius:0;padding:8px 12px 10px;overflow:hidden}#sp:has(.t6)>.card>.top{flex:none}#sp:has(.t6)>.card #tr{flex:1;min-height:0;display:flex;overflow:hidden}#sp:has(.t6)>.card .t6{flex:1;min-height:0}}
 </style>
 
 

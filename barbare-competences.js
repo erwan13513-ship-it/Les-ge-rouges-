@@ -6,12 +6,12 @@ const DEF={
  titre:'Arbre du Barbare',
  config:{optionsParPaire:1},
   clusters:[
-  {id:'basique',nom:'Basique',niveau:1,gate:null,clefs:['dmg','crit','heal','res','dur','area'],desc:'Attaques de base : ne co\u00fbtent pas de Fureur et en g\u00e9n\u00e8rent en attaquant.'},
-  {id:'principal',nom:'Principal',niveau:3,gate:{pointsTotaux:1},clefs:['dmg','cost','area','dur'],desc:'Comp\u00e9tences principales : consomment de la Fureur, principales sources de d\u00e9g\u00e2ts.'},
-  {id:'defense',nom:'D\u00e9fense',niveau:3,gate:{pointsTotaux:2},clefs:['dur','cd','heal','res','iron','cost'],desc:'Protection, contr\u00f4le et survie.'},
-  {id:'maitrise',nom:'Ma\u00eetrise',niveau:5,gate:{pointsTotaux:3},clefs:['dmg','area','dur','cost','cd','fur'],desc:'Comp\u00e9tences physiques spectaculaires : bonds, crochets, perc\u00e9es et projections. Co\u00fbtent de la Fureur.'},
-  {id:'execution',nom:'Ex\u00e9cution',niveau:6,gate:{pointsTotaux:4},clefs:['dmg','area','dur','cd'],desc:'Comp\u00e9tences d\u2019ex\u00e9cution : peu de d\u00e9g\u00e2ts ordinaires, mais abattent directement les ennemis sous un seuil de vie (15 % normaux, 10 % \u00e9lites, 5 % boss). Co\u00fbt nul, recharge tr\u00e8s courte.'},
-  {id:'ultime',nom:'Ultime',niveau:8,gate:{pointsTotaux:5},clefs:['dmg','area','dur','cd'],desc:'Capacit\u00e9s exceptionnelles \u00e0 recharge importante : transformations, armeries et s\u00e9ismes d\u00e9vastateurs.'}
+  {id:'basique',nom:'Base',niveau:1,gate:null,clefs:['dmg','crit','heal','res','dur','area'],desc:'Attaques de base : ne co\u00fbtent pas de Fureur et en g\u00e9n\u00e8rent en attaquant.'},
+  {id:'principal',nom:'Principales',niveau:3,clefs:['dmg','cost','area','dur'],desc:'Comp\u00e9tences principales : consomment de la Fureur, principales sources de d\u00e9g\u00e2ts.'},
+  {id:'defense',nom:'D\u00e9fensives',niveau:3,clefs:['dur','cd','heal','res','iron','cost'],desc:'Protection, contr\u00f4le et survie.'},
+  {id:'maitrise',nom:'Ma\u00eetrise',niveau:5,clefs:['dmg','area','dur','cost','cd','fur'],desc:'Comp\u00e9tences physiques spectaculaires : bonds, crochets, perc\u00e9es et projections. Co\u00fbtent de la Fureur.'},
+  {id:'execution',nom:'Ex\u00e9cution',niveau:6,clefs:['dmg','area','dur','cd'],desc:'Comp\u00e9tences d\u2019ex\u00e9cution : peu de d\u00e9g\u00e2ts ordinaires, mais abattent directement les ennemis sous un seuil de vie (15 % normaux, 10 % \u00e9lites, 5 % boss). Co\u00fbt nul, recharge tr\u00e8s courte.'},
+  {id:'ultime',nom:'Ultimes',niveau:8,clefs:['dmg','area','dur','cd'],desc:'Capacit\u00e9s exceptionnelles \u00e0 recharge importante : transformations, armeries et s\u00e9ismes d\u00e9vastateurs.'}
  ],
  competences:{
   bb4:{
@@ -41,7 +41,7 @@ const DEF={
    ]
   },
   bb6:{
-   id:'bb6',nom:'Coup sismique',cluster:'basique',niveau:2,
+   id:'bb6',nom:'Coup sismique',cluster:'basique',niveau:1,
    desc:'La secousse frappe la cible et les ennemis proches. G\u00e9n\u00e8re de la Fureur.',
    majeurs:[
     {id:'bb6m0',nom:'Impact sismique',d:'Renforcement : puissance et rayon augment\u00e9s (+20 % de d\u00e9g\u00e2ts, +30 % de zone)',type:'renforcement',effets:{dmg:.2,area:.3}},
@@ -54,7 +54,7 @@ const DEF={
    ]
   },
   bb7:{
-   id:'bb7',nom:'Double frappe',cluster:'basique',niveau:3,
+   id:'bb7',nom:'Double frappe',cluster:'basique',niveau:1,
    desc:'Deux coups rapides. G\u00e9n\u00e8re de la Fureur.',
    majeurs:[
     {id:'bb7m0',nom:'Double impact',d:'Renforcement : puissance des deux coups augment\u00e9e (+25 % de d\u00e9g\u00e2ts)',type:'renforcement',effets:{dmg:.25}},
@@ -67,7 +67,7 @@ const DEF={
    ]
   },
   bb8:{
-   id:'bb8',nom:'Provocation guerri\u00e8re',cluster:'basique',niveau:4,
+   id:'bb8',nom:'Provocation guerri\u00e8re',cluster:'basique',niveau:1,
    desc:'Cri de d\u00e9fi qui intimide les ennemis proches. G\u00e9n\u00e8re de la Fureur.',
    majeurs:[
     {id:'bb8m0',nom:'Cri dominateur',d:'Renforcement : port\u00e9e et intimidation augment\u00e9es (+30 % de zone, +30 % de dur\u00e9e)',type:'renforcement',effets:{area:.3,dur:.3}},
@@ -93,7 +93,7 @@ const DEF={
    ]
   },
   bc5:{
-   id:'bc5',nom:'Fracas',cluster:'principal',niveau:4,
+   id:'bc5',nom:'Fracas',cluster:'principal',niveau:3,
    desc:'\u00c9crasement cibl\u00e9 qui \u00e9tourdit.',
    majeurs:[
     {id:'bc5m0',nom:'\u00c9crasement colossal',d:'Renforcement : d\u00e9g\u00e2ts et zone augment\u00e9s (+20 % de d\u00e9g\u00e2ts, +20 % de zone)',type:'renforcement',effets:{dmg:.2,area:.2}},
@@ -106,7 +106,7 @@ const DEF={
    ]
   },
   bc6:{
-   id:'bc6',nom:'Arsenal d\u00e9cha\u00een\u00e9',cluster:'principal',niveau:5,
+   id:'bc6',nom:'Arsenal d\u00e9cha\u00een\u00e9',cluster:'principal',niveau:3,
    desc:'Encha\u00eenement d\u2019armes en c\u00f4ne devant toi.',
    majeurs:[
     {id:'bc6m0',nom:'Arsenal sup\u00e9rieur',d:'Renforcement : d\u00e9g\u00e2ts des encha\u00eenements augment\u00e9s (+25 % de d\u00e9g\u00e2ts)',type:'renforcement',effets:{dmg:.25}},
@@ -119,7 +119,7 @@ const DEF={
    ]
   },
   bc7:{
-   id:'bc7',nom:'Frappe tellurique',cluster:'principal',niveau:6,
+   id:'bc7',nom:'Frappe tellurique',cluster:'principal',niveau:3,
    desc:'Onde sismique en ligne devant toi.',
    majeurs:[
     {id:'bc7m0',nom:'Frappe cataclysmique',d:'Renforcement : port\u00e9e et puissance augment\u00e9es (+20 % de d\u00e9g\u00e2ts, +25 % de zone)',type:'renforcement',effets:{dmg:.2,area:.25}},
@@ -132,7 +132,7 @@ const DEF={
    ]
   },
   bc8:{
-   id:'bc8',nom:'Ravage',cluster:'principal',niveau:8,
+   id:'bc8',nom:'Ravage',cluster:'principal',niveau:3,
    desc:'Coup colossal tout autour de toi.',
    majeurs:[
     {id:'bc8m0',nom:'Ravage absolu',d:'Renforcement : d\u00e9g\u00e2ts augment\u00e9s selon la Fureur d\u00e9pens\u00e9e',type:'renforcement',effets:{dmg:.15}},
@@ -158,7 +158,7 @@ const DEF={
    ]
   },
   bd5:{
-   id:'bd5',nom:'Cri de ralliement',cluster:'defense',niveau:5,
+   id:'bd5',nom:'Cri de ralliement',cluster:'defense',niveau:3,
    desc:'R\u00e9duit les d\u00e9g\u00e2ts re\u00e7us par le Barbare et ses alli\u00e9s proches.',
    majeurs:[
     {id:'bd5m0',nom:'Cri protecteur',d:'Renforcement : protection collective accrue',type:'renforcement',effets:{dur:.2,iron:.03}},
@@ -171,7 +171,7 @@ const DEF={
    ]
   },
   bd6:{
-   id:'bd6',nom:'Repr\u00e9sailles',cluster:'defense',niveau:7,
+   id:'bd6',nom:'Repr\u00e9sailles',cluster:'defense',niveau:3,
    desc:'Renvoie une partie des d\u00e9g\u00e2ts re\u00e7us aux ennemis proches.',
    majeurs:[
     {id:'bd6m0',nom:'Retour d\u00e9vastateur',d:'Renforcement : d\u00e9g\u00e2ts renvoy\u00e9s augment\u00e9s',type:'renforcement',effets:{iron:.05}},
@@ -184,7 +184,7 @@ const DEF={
    ]
   },
   bd7:{
-   id:'bd7',nom:'Charge d\u00e9fensive',cluster:'defense',niveau:9,
+   id:'bd7',nom:'Charge d\u00e9fensive',cluster:'defense',niveau:3,
    desc:'Charge directionnelle qui repousse les ennemis et prot\u00e8ge le Barbare.',
    majeurs:[
     {id:'bd7m0',nom:'Charge renforc\u00e9e',d:'Renforcement : vitesse, distance et r\u00e9sistance augment\u00e9es',type:'renforcement',effets:{iron:.05,cd:.1}},
@@ -197,7 +197,7 @@ const DEF={
    ]
   },
   bd8:{
-   id:'bd8',nom:'Second souffle',cluster:'defense',niveau:11,
+   id:'bd8',nom:'Second souffle',cluster:'defense',niveau:3,
    desc:'R\u00e9cup\u00e9ration progressive de vie pendant 6 s.',
    majeurs:[
     {id:'bd8m0',nom:'R\u00e9g\u00e9n\u00e9ration profonde',d:'Renforcement : soins augment\u00e9s',type:'renforcement',effets:{heal:.05}},
@@ -210,7 +210,7 @@ const DEF={
    ]
   },
   bm1:{
-   id:'bm1',nom:'Bond ravageur',cluster:'maitrise',niveau:6,
+   id:'bm1',nom:'Bond ravageur',cluster:'maitrise',niveau:5,
    desc:'Bondit vers une zone et retombe violemment, repoussant les ennemis.',
    majeurs:[
     {id:'bm1m0',nom:'Impact colossal',d:'Renforcement : d\u00e9g\u00e2ts et repoussement augment\u00e9s (+25 % de d\u00e9g\u00e2ts, repoussement accru)',type:'renforcement',effets:{dmg:.25}},
@@ -223,7 +223,7 @@ const DEF={
    ]
   },
   bm2:{
-   id:'bm2',nom:'Triple crochet',cluster:'maitrise',niveau:8,
+   id:'bm2',nom:'Triple crochet',cluster:'maitrise',niveau:5,
    desc:'Lance trois crochets qui attirent les ennemis vers le Barbare.',
    majeurs:[
     {id:'bm2m0',nom:'Triple traction',d:'Renforcement : port\u00e9e et attraction augment\u00e9es (+20 % de d\u00e9g\u00e2ts)',type:'renforcement',effets:{dmg:.2}},
@@ -236,7 +236,7 @@ const DEF={
    ]
   },
   bm3:{
-   id:'bm3',nom:'Perc\u00e9e sauvage',cluster:'maitrise',niveau:10,
+   id:'bm3',nom:'Perc\u00e9e sauvage',cluster:'maitrise',niveau:5,
    desc:'Charge en ligne droite, traverse et projette les ennemis.',
    majeurs:[
     {id:'bm3m0',nom:'Perc\u00e9e d\u00e9vastatrice',d:'Renforcement : distance, d\u00e9g\u00e2ts et projection augment\u00e9s (+20 % de d\u00e9g\u00e2ts, \u221210 % de recharge)',type:'renforcement',effets:{dmg:.2,cd:.1}},
@@ -249,7 +249,7 @@ const DEF={
    ]
   },
   bm4:{
-   id:'bm4',nom:'Projection brutale',cluster:'maitrise',niveau:12,
+   id:'bm4',nom:'Projection brutale',cluster:'maitrise',niveau:5,
    desc:'Saisit un ennemi et le projette : il peut percuter d\u2019autres ennemis.',
    majeurs:[
     {id:'bm4m0',nom:'Lancer colossal',d:'Renforcement : puissance et collisions augment\u00e9es (+25 % de d\u00e9g\u00e2ts)',type:'renforcement',effets:{dmg:.25}},
@@ -262,7 +262,7 @@ const DEF={
    ]
   },
   bm5:{
-   id:'bm5',nom:'\u00c9branlement',cluster:'maitrise',niveau:14,
+   id:'bm5',nom:'\u00c9branlement',cluster:'maitrise',niveau:5,
    desc:'Frappe le sol : secousse circulaire qui d\u00e9s\u00e9quilibre et soul\u00e8ve l\u00e9g\u00e8rement les ennemis.',
    majeurs:[
     {id:'bm5m0',nom:'S\u00e9isme majeur',d:'Renforcement : puissance et rayon augment\u00e9s (+20 % de d\u00e9g\u00e2ts, +25 % de rayon)',type:'renforcement',effets:{dmg:.2,area:.25}},
@@ -275,7 +275,7 @@ const DEF={
    ]
   },
   be1:{
-   id:'be1',nom:'Hache du bourreau',cluster:'execution',niveau:16,
+   id:'be1',nom:'Hache du bourreau',cluster:'execution',niveau:6,
    desc:'Une gigantesque hache enflamm\u00e9e tombe sur une zone. Chaque ex\u00e9cution d\u00e9clenche une explosion de feu.',
    majeurs:[
     {id:'be1m0',nom:'Hache apocalyptique',d:'Renforcement : d\u00e9g\u00e2ts de feu et explosion augment\u00e9s (+25 % de d\u00e9g\u00e2ts, +25 % de zone)',type:'renforcement',effets:{dmg:.25,area:.25}},
@@ -288,7 +288,7 @@ const DEF={
    ]
   },
   be2:{
-   id:'be2',nom:'Sentence du colosse',cluster:'execution',niveau:18,
+   id:'be2',nom:'Sentence du colosse',cluster:'execution',niveau:6,
    desc:'Un immense marteau frappe le sol. Chaque ex\u00e9cution d\u00e9clenche une onde de choc qui projette les ennemis proches.',
    majeurs:[
     {id:'be2m0',nom:'Sentence titanesque',d:'Renforcement : puissance augment\u00e9e (+25 % de d\u00e9g\u00e2ts)',type:'renforcement',effets:{dmg:.25}},
@@ -301,7 +301,7 @@ const DEF={
    ]
   },
   be3:{
-   id:'be3',nom:'Lame funeste',cluster:'execution',niveau:20,
+   id:'be3',nom:'Lame funeste',cluster:'execution',niveau:6,
    desc:'Une lame spectrale traverse une ligne d\u2019ennemis. Chaque ex\u00e9cution fait appara\u00eetre des lames spectrales autour de la cible.',
    majeurs:[
     {id:'be3m0',nom:'Lame d\u00e9vastatrice',d:'Renforcement : port\u00e9e et d\u00e9g\u00e2ts augment\u00e9s (+20 % de d\u00e9g\u00e2ts, +20 % de zone)',type:'renforcement',effets:{dmg:.2,area:.2}},
@@ -314,7 +314,7 @@ const DEF={
    ]
   },
   be4:{
-   id:'be4',nom:'Jugement terrestre',cluster:'execution',niveau:22,
+   id:'be4',nom:'Jugement terrestre',cluster:'execution',niveau:6,
    desc:'Une immense fissure traverse le terrain. Chaque ex\u00e9cution d\u00e9clenche une explosion terrestre.',
    majeurs:[
     {id:'be4m0',nom:'Cataclysme terrestre',d:'Renforcement : longueur, largeur et puissance augment\u00e9es (+20 % de d\u00e9g\u00e2ts, +25 % de zone)',type:'renforcement',effets:{dmg:.2,area:.25}},
@@ -327,7 +327,7 @@ const DEF={
    ]
   },
   be5:{
-   id:'be5',nom:'Pluie de fer',cluster:'execution',niveau:24,
+   id:'be5',nom:'Pluie de fer',cluster:'execution',niveau:6,
    desc:'Des armes gigantesques s\u2019abattent sur une zone. Chaque ex\u00e9cution d\u00e9clenche une nouvelle salve autour de la cible.',
    majeurs:[
     {id:'be5m0',nom:'Arsenal c\u00e9leste',d:'Renforcement : nombre et puissance des armes augment\u00e9es (+20 % de d\u00e9g\u00e2ts, +20 % de zone)',type:'renforcement',effets:{dmg:.2,area:.2}},
@@ -340,7 +340,7 @@ const DEF={
    ]
   },
   bu1:{
-   id:'bu1',nom:'Avatar de guerre',cluster:'ultime',niveau:26,
+   id:'bu1',nom:'Avatar de guerre',cluster:'ultime',niveau:8,
    desc:'Transformation temporaire : d\u00e9g\u00e2ts physiques, r\u00e9sistance et attaques de base augment\u00e9s ; intimidation des ennemis proches.',
    majeurs:[
     {id:'bu1m0',nom:'Avatar supr\u00eame',d:'Renforcement : puissance et r\u00e9sistance augment\u00e9es (+35 % de d\u00e9g\u00e2ts, +15 % de r\u00e9duction, dur\u00e9e +25 %)',type:'renforcement',effets:{dmg:.25,dur:.25}},
@@ -353,7 +353,7 @@ const DEF={
    ]
   },
   bu2:{
-   id:'bu2',nom:'Arsenal apocalyptique',cluster:'ultime',niveau:28,
+   id:'bu2',nom:'Arsenal apocalyptique',cluster:'ultime',niveau:8,
    desc:'Invoque des armes flottantes qui attaquent automatiquement pendant que le Barbare combat.',
    majeurs:[
     {id:'bu2m0',nom:'Arsenal l\u00e9gendaire',d:'Renforcement : nombre et puissance augment\u00e9s (double arsenal, +40 % de d\u00e9g\u00e2ts)',type:'renforcement',effets:{dmg:.2,area:.2}},
@@ -366,7 +366,7 @@ const DEF={
    ]
   },
   bu3:{
-   id:'bu3',nom:'S\u00e9isme primordial',cluster:'ultime',niveau:30,
+   id:'bu3',nom:'S\u00e9isme primordial',cluster:'ultime',niveau:8,
    desc:'D\u00e9clenche un s\u00e9isme gigantesque, des fissures et des explosions successives.',
    majeurs:[
     {id:'bu3m0',nom:'Cataclysme primordial',d:'Renforcement : puissance et \u00e9tendue augment\u00e9es (rayon +17 %, 6 fissures, 5 explosions)',type:'renforcement',effets:{dmg:.2,area:.25}},
@@ -379,7 +379,7 @@ const DEF={
    ]
   },
   bu4:{
-   id:'bu4',nom:'Carnage absolu',cluster:'ultime',niveau:32,
+   id:'bu4',nom:'Carnage absolu',cluster:'ultime',niveau:8,
    desc:'Fr\u00e9n\u00e9sie temporaire : attaques plus rapides, d\u00e9g\u00e2ts croissants, \u00e9liminations prolongeant l\u2019effet.',
    majeurs:[
     {id:'bu4m0',nom:'Fr\u00e9n\u00e9sie absolue',d:'Renforcement : d\u00e9g\u00e2ts et vitesse d\u2019attaque augment\u00e9s (mont\u00e9e \u00e0 +90 %, dur\u00e9e +25 %)',type:'renforcement',effets:{dmg:.25}},
@@ -392,7 +392,7 @@ const DEF={
    ]
   },
   bu5:{
-   id:'bu5',nom:'Roi des batailles',cluster:'ultime',niveau:34,
+   id:'bu5',nom:'Roi des batailles',cluster:'ultime',niveau:8,
    desc:'Invoque des guerriers spectraux qui attaquent et prot\u00e8gent le Barbare avant de dispara\u00eetre.',
    majeurs:[
     {id:'bu5m0',nom:'Roi immortel',d:'Renforcement : nombre et puissance des guerriers augment\u00e9s (5 guerriers, +25 % de d\u00e9g\u00e2ts)',type:'renforcement',effets:{dmg:.2,area:.2}},
