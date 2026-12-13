@@ -405,21 +405,7 @@ const DEF={
    ]
   },
  },
- horsCategories:{
-  bj1:{
-   id:'bj1',nom:'Totem de guerre',cluster:'conjuration',niveau:4,
-   desc:'Plante un totem au sol : il frappe et \u00e9tourdit bri\u00e8vement les ennemis proches pendant 8 s.',
-   majeurs:[
-    {id:'bj1m0',nom:'Foudre du totem',d:'+20 % de d\u00e9g\u00e2ts',effets:{dmg:.2}},
-    {id:'bj1m1',nom:'Piliers anciens',d:'+25 % de dur\u00e9e',effets:{dur:.25}},
-    {id:'bj1m2',nom:'Rituel bref',d:'\u221215 % de recharge',effets:{cd:.15}}
-   ],
-   mineures:[
-    [{id:'bj1n00',nom:'Totem massif',d:'+30 % de d\u00e9g\u00e2ts',effets:{dmg:.3}},{id:'bj1n01',nom:'Totem durable',d:'+40 % de dur\u00e9e',effets:{dur:.4}}],
-    [{id:'bj1n10',nom:'Invocation \u00e9conome',d:'\u221225 % de co\u00fbt',effets:{cost:.25}},{id:'bj1n11',nom:'Recharge rapide',d:'\u221225 % de recharge',effets:{cd:.25}}]
-   ]
-  }
- }
+
 };
 window.ARBRE_BARBARE_DEF=window.ArbreCompetences.enregistrer('bar',DEF);
 window.ARBRE_BARBARE_OK=!!window.ARBRE_BARBARE_DEF;

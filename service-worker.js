@@ -15,7 +15,8 @@ const SKILL_ICONS = [
   "./assets/skills/sor_def_fire.webp","./assets/skills/sor_def_crystal.webp","./assets/skills/sor_def_transfer.webp","./assets/skills/sor_def_sphere.webp","./assets/skills/sor_def_wall.webp",
   "./assets/skills/sor_sum_familiar.webp","./assets/skills/sor_sum_blades.webp","./assets/skills/sor_sum_storm.webp","./assets/skills/sor_sum_hydra.webp","./assets/skills/sor_sum_golem.webp",
   "./assets/skills/sor_master_volcano.webp","./assets/skills/sor_master_blizzard.webp","./assets/skills/sor_master_thunder.webp","./assets/skills/sor_master_vortex.webp","./assets/skills/sor_master_cataclysm.webp",
-  "./assets/skills/sor_ult_phoenix.webp","./assets/skills/sor_ult_dragon.webp","./assets/skills/sor_ult_thunder.webp","./assets/skills/sor_ult_rift.webp","./assets/skills/sor_ult_apotheosis.webp"
+  "./assets/skills/sor_ult_phoenix.webp","./assets/skills/sor_ult_dragon.webp","./assets/skills/sor_ult_thunder.webp","./assets/skills/sor_ult_rift.webp","./assets/skills/sor_ult_apotheosis.webp",
+  "./assets/ui/fond-arbre.webp","./assets/ui/plaque.webp","./assets/ui/fiche.webp"
 ];
 const GAME = "./Les-Ages-Rouges-Version-Confluences.html";
 const SHELL = [
