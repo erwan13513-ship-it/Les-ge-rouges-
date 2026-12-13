@@ -39,4 +39,4 @@ Le workflow `.github/workflows/deploy.yml` vérifie la syntaxe JavaScript (scrip
 
 ## Version
 
-Voir `version.js` — actuellement `1.3.1` (branche `main`).
+Voir `version.js` — actuellement `1.3.2` (branche `main`).
