@@ -2662,6 +2662,828 @@ function barVar(d,dd,L,ma,mp,r){const id=d.id,v=barMaj(id);if(v<0)return;const a
 }
 </style>
 
+<style id="pcv-style">
+/* ============================================================
+   LES ÂGES ROUGES — SYSTÈME GRAPHIQUE COMMUN « FORGE SOMBre »
+   Famille réutilisable : matériaux, cadres, gravures, raretés.
+   Palette : noir charbon #171619 · fer noirci #302D2E · acier
+   ancien #625C56 · rouge sang #852B30 · bronze #92764F ·
+   parchemin pâle #C9B99D.
+   ============================================================ */
+#pcv{--pcv-carbone:#171619;--pcv-fer:#302D2E;--pcv-acier:#625C56;--pcv-sang:#852B30;--pcv-bronze:#92764F;--pcv-parch:#C9B99D;
+position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;color:var(--pcv-parch);
+font:15px/1.45 'IM Fell English',Georgia,serif;
+background:#0b0908 url(./assets/ui/fond-arbre.webp) center/640px repeat;}
+#pcv[hidden]{display:none}
+#pcv::before{content:'';position:absolute;inset:0;pointer-events:none;
+background:radial-gradient(ellipse 90% 55% at 50% -6%,rgba(133,43,48,.13),transparent 60%),
+radial-gradient(ellipse at 50% 118%,rgba(0,0,0,.85),transparent 62%),
+linear-gradient(180deg,rgba(23,22,25,.86),rgba(16,14,15,.93) 55%,rgba(10,9,10,.96));}
+#pcv>*{position:relative}
+/* —— ouverture / fermeture —— */
+#pcv .pcv-head,#pcv .pcv-wrap,#pcv .pcv-foot{opacity:0;transform:translateY(10px);transition:opacity .32s ease,transform .32s ease}
+#pcv.on .pcv-head,#pcv.on .pcv-wrap,#pcv.on .pcv-foot{opacity:1;transform:none}
+#pcv.on .pcv-wrap>.pcv-panel{animation:pcv-rise .42s cubic-bezier(.2,.7,.2,1) backwards}
+#pcv.on .pcv-wrap>.pcv-panel:nth-child(2){animation-delay:.06s}
+#pcv.on .pcv-wrap>.pcv-panel:nth-child(3){animation-delay:.12s}
+@keyframes pcv-rise{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:none}}
+/* —— en-tête —— */
+.pcv-head{display:flex;align-items:center;gap:14px;padding:calc(8px + env(safe-area-inset-top,0px)) 18px 6px}
+.pcv-orn{flex:1;height:14px;min-width:20px;opacity:.9;pointer-events:none}
+.pcv-title{font:400 clamp(20px,4.6vh,30px) 'Pirata One',Georgia,serif;letter-spacing:5px;color:#d8c193;
+text-shadow:0 1px 0 #000,0 3px 14px rgba(133,43,48,.55),0 2px 3px #000;text-align:center;white-space:nowrap}
+.pcv-close{flex:none;width:42px;height:42px;border-radius:50%;padding:0;cursor:pointer;color:#cbb086;
+background:radial-gradient(circle at 34% 28%,#3a332e,#171310 68%,#0b0908);
+border:1px solid #000;box-shadow:0 0 0 1px #4a3d2c,inset 0 1px 0 rgba(201,185,157,.14),0 3px 9px #000;
+font-size:19px;line-height:1;display:flex;align-items:center;justify-content:center;transition:box-shadow .18s,transform .12s}
+.pcv-close:hover{box-shadow:0 0 0 1px var(--pcv-bronze),0 0 14px rgba(146,118,79,.35),0 3px 9px #000}
+.pcv-close:active{transform:scale(.94)}
+/* —— panneaux : plaque de bronze noirci sur cuir —— */
+.pcv-panel{position:relative;display:flex;flex-direction:column;min-height:0;min-width:0;border-radius:12px;
+background:#151011 url(./assets/ui/fiche.webp) center/420px repeat;border:1px solid #000;
+box-shadow:0 0 0 1px #453a2b,0 0 0 2px #100d0c,0 0 0 3px #57462e,inset 0 0 0 1px rgba(201,185,157,.07),inset 0 0 44px rgba(0,0,0,.66),0 16px 40px rgba(0,0,0,.72);
+background-blend-mode:multiply}
+.pcv-panel::before{content:'';position:absolute;inset:3px;border-radius:9px;pointer-events:none;
+border:1px solid rgba(146,118,79,.34);mix-blend-mode:screen;
+-webkit-mask:linear-gradient(#000,#000) top left/26px 26px no-repeat,linear-gradient(#000,#000) top right/26px 26px no-repeat,linear-gradient(#000,#000) bottom left/26px 26px no-repeat,linear-gradient(#000,#000) bottom right/26px 26px no-repeat;
+mask:linear-gradient(#000,#000) top left/26px 26px no-repeat,linear-gradient(#000,#000) top right/26px 26px no-repeat,linear-gradient(#000,#000) bottom left/26px 26px no-repeat,linear-gradient(#000,#000) bottom right/26px 26px no-repeat}
+.pcv-ptitle{display:flex;align-items:center;gap:9px;padding:10px 14px 7px;font:400 17px 'Pirata One',Georgia,serif;
+letter-spacing:3px;color:#d3b787;text-shadow:0 1px 2px #000;text-transform:uppercase}
+.pcv-ptitle::after{content:'';flex:1;height:7px;opacity:.75;pointer-events:none}
+.pcv-ptitle .pcv-sub{font:italic 12px 'IM Fell English',Georgia,serif;letter-spacing:.4px;color:#93866e;text-transform:none;text-shadow:none}
+.pcv-body{flex:1;min-height:0;overflow-y:auto;padding:2px 12px 12px;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:#4a3d2c transparent}
+.pcv-body::-webkit-scrollbar{width:8px}.pcv-body::-webkit-scrollbar-thumb{background:#4a3d2c;border-radius:4px;border:2px solid transparent;background-clip:content-box}
+/* —— séparation gravée —— */
+.pcv-sep{height:12px;margin:9px 2px 7px;background:
+radial-gradient(circle 3px at 8px 6px,#8a6f47 40%,transparent 41%),
+radial-gradient(circle 3px at calc(100% - 8px) 6px,#8a6f47 40%,transparent 41%),
+linear-gradient(90deg,transparent,#57462e 18%,#8a6f47 50%,#57462e 82%,transparent) 50% 50%/100% 1px no-repeat}
+/* —— rangées de statistiques —— */
+.pcv-idname{font:400 24px 'Pirata One',Georgia,serif;letter-spacing:1.5px;color:#e6d3a8;text-shadow:0 2px 4px #000;line-height:1.15}
+.pcv-idcls{font:italic 13.5px 'IM Fell English',Georgia,serif;color:#a08f6f;margin-top:1px}
+.pcv-idrow{display:flex;align-items:center;gap:12px}
+.pcv-lvl{flex:none;width:52px;height:52px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+background:radial-gradient(circle at 34% 26%,#4e4234,#241c15 62%,#100c09);border:1px solid #000;
+box-shadow:0 0 0 1px #6b5638,inset 0 0 0 2px rgba(0,0,0,.65),inset 0 2px 3px rgba(201,185,157,.14),0 3px 8px #000}
+.pcv-lvl b{font:400 21px 'Pirata One',Georgia,serif;color:#e8cf96;line-height:1;text-shadow:0 1px 2px #000}
+.pcv-lvl small{font-size:9px;letter-spacing:1.5px;color:#93825f;text-transform:uppercase}
+.pcv-bars{flex:1;display:flex;flex-direction:column;gap:7px;min-width:0}
+.pcv-bar{position:relative;height:15px;border-radius:8px;background:#0c0a0b;border:1px solid #000;
+box-shadow:0 0 0 1px #3c3128,inset 0 2px 5px rgba(0,0,0,.85),inset 0 -1px 0 rgba(201,185,157,.05);overflow:hidden}
+.pcv-bar i{position:absolute;inset:0;right:auto;width:0%;border-radius:7px;transition:width .35s ease;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -2px 4px rgba(0,0,0,.5)}
+.pcv-bar.pv i{background:linear-gradient(180deg,#c4473d,#7c1713 60%,#5e0f0a)}
+.pcv-bar.pm i{background:linear-gradient(180deg,#5f9bd6,#274e86 60%,#1a3260)}
+.pcv-bar.px i{background:linear-gradient(180deg,#d8b45e,#927031 60%,#6b4e1e)}
+.pcv-bar b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:600 10.5px Georgia,serif;letter-spacing:.5px;color:#f2e7cf;text-shadow:0 1px 2px #000,0 0 4px #000}
+.pcv-stat{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:3.5px 2px;font-size:14px}
+.pcv-stat span{color:#a3936f;letter-spacing:.4px}
+.pcv-stat b{color:#e2d2a9;font-weight:600;text-shadow:0 1px 2px #000;white-space:nowrap}
+.pcv-stat.tot b{color:#d8b45e}
+.pcv-note{font:italic 12px 'IM Fell English',Georgia,serif;color:#867a61;margin-top:6px;line-height:1.4}
+/* —— zone centrale : vitrine —— */
+.pcv-stage{position:relative;flex:1;min-height:120px;margin:2px 10px 0;border-radius:10px;overflow:hidden;
+background:#0c0a0b;border:1px solid #000;cursor:grab;touch-action:pan-y;
+box-shadow:0 0 0 1px #453a2b,inset 0 0 0 1px rgba(201,185,157,.05),inset 0 0 60px rgba(0,0,0,.85)}
+.pcv-stage:active{cursor:grabbing}
+#pcv-hero{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pcv-stage::after{content:'';position:absolute;inset:0;pointer-events:none;
+background:radial-gradient(ellipse 75% 58% at 50% 42%,transparent 46%,rgba(8,7,8,.55) 82%,rgba(5,4,5,.9)),
+linear-gradient(180deg,transparent 72%,rgba(5,4,5,.55))}
+.pcv-hint{position:absolute;left:0;right:0;bottom:6px;text-align:center;font:italic 11.5px 'IM Fell English',Georgia,serif;
+color:#7d7159;letter-spacing:.5px;pointer-events:none;text-shadow:0 1px 2px #000;z-index:2;opacity:.85;transition:opacity .5s}
+.pcv-stage.drag .pcv-hint{opacity:0}
+.pcv-worn{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;padding:9px 10px 11px}
+/* —— cellules d'objet : cuir + cadre de fer gravé —— */
+.pcv-cell{position:relative;aspect-ratio:1;border-radius:9px;cursor:pointer;padding:0;border:1px solid #000;color:inherit;font:inherit;
+background:#121011 url(./assets/ui/fiche.webp) center/210px repeat;background-blend-mode:multiply;
+box-shadow:0 0 0 1px var(--rim,#3c3128),0 0 0 2px #0a0909,inset 0 2px 6px rgba(0,0,0,.8),inset 0 -1px 0 rgba(201,185,157,.06);
+transition:box-shadow .16s,filter .16s,transform .12s}
+.pcv-cell::before{content:'';position:absolute;inset:2px;border-radius:7px;pointer-events:none;opacity:.5;
+border:1px solid rgba(146,118,79,.3);
+-webkit-mask:linear-gradient(#000,#000) top left/14px 14px no-repeat,linear-gradient(#000,#000) top right/14px 14px no-repeat,linear-gradient(#000,#000) bottom left/14px 14px no-repeat,linear-gradient(#000,#000) bottom right/14px 14px no-repeat;
+mask:linear-gradient(#000,#000) top left/14px 14px no-repeat,linear-gradient(#000,#000) top right/14px 14px no-repeat,linear-gradient(#000,#000) bottom left/14px 14px no-repeat,linear-gradient(#000,#000) bottom right/14px 14px no-repeat}
+.pcv-cell .ic{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:16%}
+.pcv-cell .ic svg{width:100%;height:100%;filter:drop-shadow(0 2px 3px rgba(0,0,0,.85))}
+.pcv-cell .ic img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 2px 3px rgba(0,0,0,.85))}
+.pcv-cell .lb{position:absolute;left:0;right:0;bottom:2px;font-size:8.5px;letter-spacing:.4px;color:#93825f;text-align:center;text-shadow:0 1px 2px #000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 2px}
+.pcv-cell.empty .ic{opacity:.22;filter:grayscale(.7)}
+.pcv-cell:hover{filter:brightness(1.22);transform:translateY(-1px)}
+.pcv-cell:hover::after{content:'';position:absolute;inset:0;border-radius:8px;pointer-events:none;
+background:linear-gradient(115deg,transparent 30%,rgba(236,214,164,.14) 47%,rgba(255,244,214,.22) 50%,rgba(236,214,164,.14) 53%,transparent 70%);
+background-size:220% 100%;animation:pcv-sheen .8s ease forwards}
+@keyframes pcv-sheen{from{background-position:120% 0}to{background-position:-120% 0}}
+.pcv-cell.sel{--rim:var(--pcv-sang);box-shadow:0 0 0 1px var(--pcv-sang),0 0 0 2px #0a0909,0 0 14px rgba(133,43,48,.55),inset 0 0 10px rgba(133,43,48,.3),inset 0 2px 6px rgba(0,0,0,.8)}
+.pcv-cell.sel::before{opacity:.95;border-color:rgba(196,120,96,.55)}
+.pcv-cell.r3{--rim:#8a6f2c}.pcv-cell.r4{--rim:#a4556a}
+.pcv-cell.r3::after,.pcv-cell.r4::after{content:'';position:absolute;inset:-3px;border-radius:11px;pointer-events:none;z-index:-1;
+background:radial-gradient(circle at 50% 42%,rgba(232,185,79,.28),transparent 68%);animation:pcv-pulse 2.6s ease-in-out infinite}
+.pcv-cell.r4::after{background:radial-gradient(circle at 50% 42%,rgba(242,122,155,.3),transparent 68%)}
+@keyframes pcv-pulse{0%,100%{opacity:.45}50%{opacity:1}}
+/* —— onglets à l'ancienne —— */
+.pcv-tabs{display:flex;gap:6px;padding:2px 12px 8px}
+.pcv-tab{flex:1;min-width:0;padding:7px 2px;cursor:pointer;border-radius:8px;border:1px solid #000;font:400 13.5px 'Pirata One',Georgia,serif;
+letter-spacing:1.2px;color:#b3a17d;text-transform:uppercase;white-space:nowrap;
+background:linear-gradient(180deg,#2b2422,#171310) url(./assets/ui/plaque.webp) center/180px repeat;background-blend-mode:multiply;
+box-shadow:0 0 0 1px #4a3d2c,inset 0 1px 0 rgba(201,185,157,.12),inset 0 -2px 4px rgba(0,0,0,.5),0 2px 5px #000;
+transition:color .15s,box-shadow .15s}
+.pcv-tab:hover{color:#e0cb9c}
+.pcv-tab.on{color:#f2dfb2;background:linear-gradient(180deg,#6d2019,#3d0e0a 60%,#2a0906) url(./assets/ui/plaque.webp) center/180px repeat;background-blend-mode:multiply;
+box-shadow:0 0 0 1px #a45843,inset 0 1px 0 rgba(255,220,190,.16),inset 0 -2px 4px rgba(0,0,0,.5),0 0 10px rgba(133,43,48,.35)}
+/* —— fiche objet (détail) —— */
+.pcv-detail{margin:0 12px 11px;padding:10px 12px;border-radius:9px;flex:none;max-height:38%;overflow-y:auto;
+background:linear-gradient(180deg,rgba(20,16,14,.92),rgba(10,8,9,.96));border:1px solid #000;
+box-shadow:0 0 0 1px #453a2b,inset 0 0 24px rgba(0,0,0,.7);font-size:13.5px}
+.pcv-detail .dn{font:400 16.5px 'Pirata One',Georgia,serif;letter-spacing:1px;text-shadow:0 1px 2px #000}
+.pcv-detail .dm{font:italic 11.5px 'IM Fell English',Georgia,serif;color:#93825f;margin:1px 0 5px}
+.pcv-detail .ds{color:#cdbc96;line-height:1.5}
+.pcv-detail .dp{color:#e3c47c;margin-top:4px;font-style:italic}
+.pcv-detail .dc{margin-top:6px;padding-top:5px;border-top:1px solid rgba(146,118,79,.25);line-height:1.5}
+.pcv-detail .up{color:#8fca8a}.pcv-detail .dn2{color:#d9756a}
+.pcv-detail .ph{font:italic 12.5px 'IM Fell English',Georgia,serif;color:#867a61}
+.pcv-cmp{margin-top:7px;display:none;padding-top:6px;border-top:1px solid rgba(146,118,79,.25)}
+.pcv-detail.cmp .pcv-cmp{display:block;animation:pcv-rise .3s ease}
+/* —— boutons martelés —— */
+.pcv-btn{padding:9px 13px;cursor:pointer;border-radius:8px;border:1px solid #000;color:#e6d3a8;font:400 14px 'Pirata One',Georgia,serif;
+letter-spacing:1.2px;text-transform:uppercase;white-space:nowrap;
+background:linear-gradient(180deg,#3a2f27,#241c15 55%,#181210) url(./assets/ui/plaque.webp) center/160px repeat;background-blend-mode:multiply;
+box-shadow:0 0 0 1px #57462e,inset 0 1px 0 rgba(201,185,157,.16),inset 0 -2px 4px rgba(0,0,0,.55),0 2px 6px #000;
+transition:filter .15s,box-shadow .15s,transform .1s}
+.pcv-btn:hover{filter:brightness(1.18)}
+.pcv-btn:active{transform:translateY(1px);box-shadow:0 0 0 1px #57462e,inset 0 2px 6px rgba(0,0,0,.7)}
+.pcv-btn:disabled{opacity:.38;cursor:default;filter:none;transform:none}
+.pcv-btn.red{color:#f5d9c2;background:linear-gradient(180deg,#7c2a1f,#4a120c 58%,#310a06) url(./assets/ui/plaque.webp) center/160px repeat;background-blend-mode:multiply;
+box-shadow:0 0 0 1px #a45843,inset 0 1px 0 rgba(255,214,190,.16),inset 0 -2px 4px rgba(0,0,0,.55),0 2px 6px #000}
+.pcv-btn.ghost{background:linear-gradient(180deg,#221e1c,#141110);letter-spacing:1px}
+/* —— barre d'actions basse —— */
+.pcv-foot{display:flex;align-items:center;gap:8px;padding:6px 16px calc(8px + env(safe-area-inset-bottom,0px))}
+.pcv-foot .pcv-gold{margin-left:auto;display:flex;align-items:center;gap:6px;font:600 15px Georgia,serif;color:#e0c173;text-shadow:0 1px 2px #000;white-space:nowrap}
+.pcv-foot .pcv-gold svg{width:16px;height:16px;opacity:.9}
+/* —— infobulle —— */
+#pcv-tip{position:fixed;z-index:60;max-width:min(78vw,290px);padding:10px 12px;border-radius:9px;pointer-events:none;opacity:0;transform:translateY(4px);
+transition:opacity .16s ease,transform .16s ease;font:13px/1.45 'IM Fell English',Georgia,serif;color:#d5c6a4;
+background:linear-gradient(180deg,rgba(24,19,17,.97),rgba(11,9,9,.98)) url(./assets/ui/fiche.webp) center/220px repeat;background-blend-mode:multiply;
+border:1px solid #000;box-shadow:0 0 0 1px #57462e,inset 0 0 18px rgba(0,0,0,.7),0 10px 26px rgba(0,0,0,.8)}
+#pcv-tip.show{opacity:1;transform:none}
+#pcv-tip .tn{font:400 15px 'Pirata One',Georgia,serif;letter-spacing:.8px}
+#pcv-tip .tm{font:italic 11px 'IM Fell English',Georgia,serif;color:#93825f;margin-bottom:4px}
+#pcv-tip .ts{line-height:1.5}
+#pcv-tip .tp{color:#e3c47c;font-style:italic;margin-top:3px}
+/* —— disposition —— */
+.pcv-wrap{flex:1;min-height:0;display:grid;gap:10px;padding:0 12px 6px;
+grid-template-columns:minmax(215px,285px) minmax(0,1fr) minmax(255px,355px)}
+.pcv-wrap .pcv-panel{min-height:0}
+#pcv.narrow .pcv-wrap{grid-template-columns:1fr;grid-template-rows:auto minmax(200px,44vh) minmax(0,1fr);overflow:hidden}
+#pcv.narrow .pcv-body{overflow-y:auto}
+@media (max-height:560px){
+.pcv-head{padding-top:calc(4px + env(safe-area-inset-top,0px))}
+.pcv-title{font-size:20px;letter-spacing:3px}
+.pcv-ptitle{padding:7px 12px 4px;font-size:14px}
+.pcv-wrap{gap:7px;padding:0 8px 4px}
+.pcv-worn{gap:5px;padding:6px 8px 8px}
+.pcv-foot{padding-bottom:calc(5px + env(safe-area-inset-bottom,0px))}
+.pcv-detail{max-height:44%}
+}
+/* —— réductions d'effets (performances / accessibilité) —— */
+#pcv.no-fx .pcv-cell:hover::after,#pcv.no-fx .pcv-cell.r3::after,#pcv.no-fx .pcv-cell.r4::after{animation:none;content:none}
+#pcv.no-fx .pcv-bar i,#pcv.no-fx #pcv .pcv-head,#pcv.no-fx #pcv .pcv-wrap,#pcv.no-fx #pcv .pcv-foot{transition:none}
+#pcv.no-fx .pcv-panel{animation:none!important}
+@media (prefers-reduced-motion:reduce){#pcv *{animation:none!important;transition:none!important}}
+</style>
+
+<div id="pcv" hidden>
+ <div class="pcv-head">
+  <svg class="pcv-orn" viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M0 7h84M116 7h84" stroke="#57462e" stroke-width="1.2"/><path d="M0 7h84M116 7h84" stroke="#8a6f47" stroke-width=".5"/><path d="M100 1l5 6-5 6-5-6z" fill="none" stroke="#8a6f47" stroke-width="1.2"/><circle cx="100" cy="7" r="1.6" fill="#a8865a"/></svg>
+  <div class="pcv-title">PERSONNAGE</div>
+  <svg class="pcv-orn" viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M0 7h84M116 7h84" stroke="#57462e" stroke-width="1.2"/><path d="M0 7h84M116 7h84" stroke="#8a6f47" stroke-width=".5"/><path d="M100 1l5 6-5 6-5-6z" fill="none" stroke="#8a6f47" stroke-width="1.2"/><circle cx="100" cy="7" r="1.6" fill="#a8865a"/></svg>
+  <button class="pcv-close" id="pcv-close" aria-label="Fermer">&#10005;</button>
+ </div>
+ <div class="pcv-wrap">
+  <section class="pcv-panel" id="pcv-left">
+   <div class="pcv-ptitle">H&#233;ros</div>
+   <div class="pcv-body" id="pcv-stats"></div>
+  </section>
+  <section class="pcv-panel" id="pcv-mid">
+   <div class="pcv-ptitle">Vitrine <span class="pcv-sub" id="pcv-vsub"></span></div>
+   <div class="pcv-stage" id="pcv-stage">
+    <canvas id="pcv-hero"></canvas>
+    <div class="pcv-hint">Glisser pour tourner &#183; toucher un m&#233;daillon pour inspecter</div>
+   </div>
+   <div class="pcv-worn" id="pcv-worn"></div>
+  </section>
+  <section class="pcv-panel" id="pcv-right">
+   <div class="pcv-ptitle">&#201;quipement <span class="pcv-sub" id="pcv-rsub"></span></div>
+   <div class="pcv-tabs" id="pcv-tabs">
+    <button class="pcv-tab on" data-tab="porte">&#201;quip&#233;</button>
+    <button class="pcv-tab" data-tab="sac">Sac</button>
+    <button class="pcv-tab" data-tab="harnais">Harnais</button>
+   </div>
+   <div class="pcv-body" id="pcv-gear"></div>
+   <div class="pcv-detail" id="pcv-detail"></div>
+  </section>
+ </div>
+ <div class="pcv-foot">
+  <button class="pcv-btn red" id="pcv-a-equip" disabled>&#201;quiper</button>
+  <button class="pcv-btn" id="pcv-a-cmp" disabled>Comparer</button>
+  <button class="pcv-btn" id="pcv-a-sell" disabled>Vendre</button>
+  <button class="pcv-btn" id="pcv-a-drop" disabled>Jeter</button>
+  <button class="pcv-btn ghost" id="pcv-a-back">Retour</button>
+  <div class="pcv-gold" id="pcv-gold"></div>
+ </div>
+</div>
+<div id="pcv-tip" role="tooltip"></div>
+
+<script id="pcv-script">
+/* ============================================================
+   LES ÂGES ROUGES — MENU PERSONNAGE & ÉQUIPEMENT (refonte)
+   Intégration : lit les données réelles du jeu (p, eq, sto,
+   AR_GEAR, AR_BAG) et délègue toutes les actions aux gestionnaires
+   existants. Aucune mécanique, sauvegarde ou donnée modifiée.
+   ============================================================ */
+(function(){
+'use strict';
+var pcv = document.getElementById('pcv');
+if (!pcv || pcv.dataset.boot) return;
+pcv.dataset.boot = '1';
+
+var forgeRow = null;
+var S = { open:false, tab:'porte', sel:null, rot:0.35, lean:0, idle:0, drag:false, raf:0, lastX:0, cmp:false };
+
+function $(id){ return document.getElementById(id); }
+function esc(x){ return String(x).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+/* Accès différés aux globales du jeu (déclarées après le chargement) */
+function GD(){
+  try {
+    return { p:p, cls:cls, gnd:gnd, eq:eq, sto:sto, gear:AR_GEAR, bag:AR_BAG,
+      slots:AR_SLOTS, rcols:AR_COLORS, rnames:AR_NAMES, D:D, cur:cur, pts:pts,
+      crit:crit, xpNeed:xpNeed, gico:gico, statTxt:statTxt, pc:pc,
+      arApply:arApply, arRender:arRender, arBonus:arBonus, arItemStats:arItemStats,
+      arSellValue:arSellValue, arEsc:arEsc, arDetail:arDetail, save:save,
+      renderInv:renderInv, equip:equip, g:g, cv:cv, DPR:DPR, heroFig:heroFig,
+      cdf:cdf, PERF:PERF, log:log };
+  } catch(e) { return null; }
+}
+function gemSvg(){ return '<svg viewBox="0 0 24 24" fill="none" stroke="#d9a441" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10l4 6-9 12L3 9z"/><path d="M3 9h18M12 21 8 9l4-6 4 6z"/></svg>'; }
+/* Icônes gravées des emplacements des Âges (style filet du jeu) */
+function arIcon(i){
+  var P = [
+    '<path d="M5 14c0-6 3-9 7-9s7 3 7 9l-2 4H7z"/><path d="M9 13h6M12 5v8"/>',
+    '<path d="M6 8l6-3 6 3v7l-6 5-6-5z"/><path d="M12 5v15M6 11h12"/>',
+    '<path d="M7 5c3-2 7-2 10 0l2 5-3 1v6l-4 2-4-2v-6L5 10z"/>',
+    '<path d="M7 4h10l-1 7h1v3h-2v6h-7v-6H6V11h2z"/>',
+    '<path d="M8 4h8v7l3 2v3h-6l-1 4h-2l1-4H5v-3l3-2z"/>',
+    '<path d="M12 3v6M8 9h8l2 6-6 6-6-6z"/><circle cx="12" cy="13" r="2"/>',
+    '<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="3.4"/><path d="M15 6l3-3"/>',
+    '<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="3.4"/><path d="M9 6L6 3"/>',
+    '<path d="M12 2l3 6v13h-6V8z"/><path d="M12 5v14M6 21h12l-2-3H8z"/>',
+    '<path d="M12 3c5 2 7 6 7 9 0 5-4 8-7 9-3-1-7-4-7-9 0-3 2-7 7-9z"/><path d="M12 6v12"/>'
+  ];
+  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + P[i] + '</svg>';
+}
+function slotIcon(i){
+  return ['gi-helm','gi-armor','','','gi-boots','','','','gi-sword','gi-shield'][i] || '';
+}
+
+/* ---------- utilitaires données ---------- */
+function rarCol(d, r){ return (d && d.rcols && d.rcols[r]) || '#aaa39a'; }
+function rarName(d, r){ return (d && d.rnames && d.rnames[r]) || ''; }
+function affVal(id, v){
+  if (id==='cr'||id==='cd'||id==='res'||id==='elem'||id==='confluence') return (v*100).toFixed(1).replace('.',',') + ' %';
+  return String(Math.round(v*100)/100);
+}
+function clsLabel(d){
+  if (!d) return '';
+  return d.cls==='bar' ? 'Barbare' : (d.gnd==='f' ? 'Sorcière' : 'Sorcier');
+}
+function resLabel(d){ return d && d.cls==='bar' ? 'Fureur' : 'Mana'; }
+
+/* ---------- rendu : zone gauche (identité & statistiques) ---------- */
+function renderStats(d){
+  var el = $('pcv-stats');
+  if (!el) return;
+  if (!d){ el.innerHTML = '<div class="pcv-note">Le jeu est encore en cours de chargement\u2026</div>'; return; }
+  var c = (d.D && d.cur >= 0 && d.D.chars[d.cur]) || {};
+  var cr = d.crit();
+  var b = d.arBonus();
+  var name = c.name || 'H\u00e9ros';
+  var dfi = ['Facile','Normal','Difficile'][d.cdf(c)] || 'Normal';
+  var xpP = Math.max(0, Math.min(100, d.p.xp / Math.max(1, d.p.need) * 100));
+  var hpP = Math.max(0, Math.min(100, d.p.hp / Math.max(1, d.p.max) * 100));
+  var rsP = Math.max(0, Math.min(100, d.p.res / Math.max(1, d.p.rmax) * 100));
+  var h = '';
+  h += '<div class="pcv-idrow"><div class="pcv-lvl"><b>' + d.p.lvl + '</b><small>Niv.</small></div>' +
+       '<div style="min-width:0"><div class="pcv-idname">' + esc(name) + '</div>' +
+       '<div class="pcv-idcls">' + clsLabel(d) + ' \u00b7 ' + dfi + '</div></div></div>';
+  h += '<div class="pcv-sep"></div>';
+  h += '<div class="pcv-bars">' +
+    '<div class="pcv-bar pv"><i style="width:' + hpP + '%"></i><b>Vie ' + Math.ceil(d.p.hp) + ' / ' + Math.round(d.p.max) + '</b></div>' +
+    '<div class="pcv-bar pm"><i style="width:' + rsP + '%"></i><b>' + resLabel(d) + ' ' + Math.floor(d.p.res) + ' / ' + Math.round(d.p.rmax) + '</b></div>' +
+    '<div class="pcv-bar px"><i style="width:' + xpP + '%"></i><b>Exp\u00e9rience ' + Math.floor(d.p.xp) + ' / ' + d.p.need + '</b></div></div>';
+  h += '<div class="pcv-sep"></div>';
+  function row(l, v, tot){ return '<div class="pcv-stat' + (tot ? ' tot' : '') + '"><span>' + l + '</span><b>' + v + '</b></div>'; }
+  h += row('D\u00e9g\u00e2ts', Math.round(d.p.dmg * 10) / 10);
+  h += row('Chance de critique', d.pc(cr[0]));
+  h += row('D\u00e9g\u00e2ts critiques', '\u00d7' + cr[1].toFixed(2).replace('.', ','));
+  h += row('Vie maximale', Math.round(d.p.max));
+  h += row(resLabel(d) + ' maximale', Math.round(d.p.rmax));
+  h += row('Or', Math.floor(d.p.gold), true);
+  if (d.pts > 0) h += row('Points de comp\u00e9tence', d.pts, true);
+  var tot = b.dmg + b.hp + b.mana + b.cr + b.cd;
+  if (tot > 0) {
+    h += '<div class="pcv-sep"></div>';
+    h += '<div class="pcv-ptitle" style="padding:0 0 4px;font-size:13px">Bonus des \u00e2ges</div>';
+    if (b.dmg) h += row('D\u00e9g\u00e2ts d\u2019\u00e9quipement', '+' + Math.round(b.dmg));
+    if (b.hp) h += row('Vie d\u2019\u00e9quipement', '+' + Math.round(b.hp));
+    if (b.cr) h += row('Critique d\u2019\u00e9quipement', '+' + (b.cr * 100).toFixed(1).replace('.', ',') + ' %');
+    if (b.cd) h += row('D\u00e9g\u00e2ts crit. d\u2019\u00e9quipement', '+' + (b.cd * 100).toFixed(1).replace('.', ',') + ' %');
+    if (b.mana) h += row(resLabel(d) + ' d\u2019\u00e9quipement', '+' + Math.round(b.mana));
+  }
+  h += '<div class="pcv-note">R\u00e9g\u00e9n\u00e9ration, r\u00e9sistances et pouvoirs de Confluence agissent en jeu selon votre \u00e9quipement et vos comp\u00e9tences.</div>';
+  el.innerHTML = h;
+}
+
+/* ---------- rendu : médaillons portés (centre) ---------- */
+function wornList(d){
+  var w = [];
+  for (var i = 0; i < 10; i++) w.push({ kind:'slot', idx:i, it:d.gear[i], ar:1 });
+  return w;
+}
+function renderWorn(d){
+  var el = $('pcv-worn');
+  if (!el) return;
+  if (!d){ el.innerHTML = ''; return; }
+  var h = '';
+  wornList(d).forEach(function(w){
+    var it = w.it;
+    h += cellHtml(d, w, it, it ? '' : 'empty', it ? 'M\u00e9daillon' : '');
+  });
+  el.innerHTML = h;
+  var n = 0; d.gear.forEach(function(x){ if (x) n++; });
+  $('pcv-vsub').textContent = n + ' / 10 pi\u00e8ces port\u00e9es';
+  bindCells(el, d);
+}
+
+/* ---------- rendu : zone droite (équipement & inventaire) ---------- */
+function cellHtml(d, w, it, extra, label){
+  var r = it && it.rarity != null ? it.rarity : -1;
+  var cls2 = 'pcv-cell' + (extra ? ' ' + extra : '') + (r >= 3 ? ' r' + r : '');
+  if (S.sel && S.sel.kind === w.kind && S.sel.idx === w.idx) cls2 += ' sel';
+  var rim = r >= 0 ? ' style="--rim:' + rarCol(d, r) + '"' : '';
+  var ic = '';
+  if (it) {
+    if (w.ar) ic = '<span class="ic" style="color:' + rarCol(d, r) + '">' + arIcon(it.slot) + '</span>';
+    else ic = '<span class="ic">' + d.gico(it) + '</span>';
+  } else {
+    var si = w.kind === 'eqp' ? w.idx : (w.kind === 'sto' ? -1 : w.idx);
+    ic = '<span class="ic">' + (w.kind === 'slot' ? arIcon(w.idx) : (si >= 0 ? '<i class="gi ' + slotIcon(si) + '"></i>' : '')) + '</span>';
+  }
+  return '<button class="' + cls2 + '"' + rim + ' data-kind="' + w.kind + '" data-idx="' + w.idx + '"' +
+    (w.ar ? ' data-ar="1"' : '') + '>' + ic + (label ? '<span class="lb">' + esc(label) + '</span>' : '') + '</button>';
+}
+function renderGear(d){
+  var el = $('pcv-gear');
+  if (!el) return;
+  if (!d){ el.innerHTML = ''; $('pcv-rsub').textContent = ''; return; }
+  var h = '';
+  if (S.tab === 'porte') {
+    $('pcv-rsub').textContent = 'pi\u00e8ces port\u00e9es';
+    h += '<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px">';
+    d.slots.forEach(function(n, i){
+      var it = d.gear[i];
+      var w = { kind:'slot', idx:i, ar:1 };
+      var cell = cellHtml(d, w, it, it ? '' : 'empty', '');
+      var col = it ? rarCol(d, it.rarity) : '#6b5c48';
+      h += '<div style="display:flex;flex-direction:column;gap:4px;min-width:0">' + cell +
+        '<div style="text-align:center;line-height:1.25;min-height:26px"><div style="font-size:11.5px;color:' + col + ';overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + (it ? esc(it.name) : n) + '</div>' +
+        '<div style="font-size:10px;color:#8a7c61">' + (it ? rarName(d, it.rarity) + ' \u00b7 ' + n : 'Libre') + '</div></div></div>';
+    });
+    h += '</div>';
+  } else if (S.tab === 'sac') {
+    $('pcv-rsub').textContent = d.bag.length + ' objet' + (d.bag.length > 1 ? 's' : '');
+    if (!d.bag.length) h += '<div class="pcv-note">Le sac est vide. Les monstres laissent parfois tomber des pi\u00e8ces d\u2019\u00e9quipement.</div>';
+    else {
+      h += '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:7px">';
+      d.bag.forEach(function(it, i){ h += cellHtml(d, { kind:'bag', idx:i, ar:1 }, it, '', ''); });
+      h += '</div>';
+      h += '<div class="pcv-note" style="margin-top:8px">Touchez un objet pour l\u2019\u00e9quiper, le vendre ou le jeter.</div>';
+    }
+  } else {
+    $('pcv-rsub').textContent = 'harnais & stockage';
+    h += '<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:7px">';
+    var nm5 = ['Arme','Casque','Plastron','Bottes','Bouclier'];
+    for (var k = 0; k < 5; k++) h += cellHtml(d, { kind:'eqp', idx:k, ar:0 }, d.eq[k], d.eq[k] ? '' : 'empty', nm5[k]);
+    h += '</div>';
+    h += '<div class="pcv-sep"></div><div class="pcv-ptitle" style="padding:0 0 6px;font-size:13px">Stockage</div>';
+    h += '<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:7px">';
+    for (var s = 0; s < 10; s++) h += cellHtml(d, { kind:'sto', idx:s, ar:0 }, d.sto[s], d.sto[s] ? '' : 'empty', '');
+    h += '</div>';
+    h += '<div class="pcv-note" style="margin-top:8px">Touchez une pi\u00e8ce du harnais pour la retirer, un objet du stockage pour l\u2019\u00e9quiper.</div>';
+  }
+  el.innerHTML = h;
+  bindCells(el, d);
+}
+
+/* ---------- sélection & fiche détaillée ---------- */
+function selItem(d){
+  if (!S.sel || !d) return null;
+  var k = S.sel.kind, i = S.sel.idx;
+  if (k === 'slot') return d.gear[i] ? { it:d.gear[i], ar:1, worn:1, slot:i } : null;
+  if (k === 'bag') return d.bag[i] ? { it:d.bag[i], ar:1, worn:0 } : null;
+  if (k === 'eqp') return d.eq[i] ? { it:d.eq[i], ar:0, worn:1, slot:i } : null;
+  if (k === 'sto') return d.sto[i] ? { it:d.sto[i], ar:0, worn:0 } : null;
+  return null;
+}
+function statTxtOf(it){
+  var A = [];
+  if (it.dmg) A.push('+' + it.dmg + ' d\u00e9g\u00e2ts');
+  if (it.hp) A.push('+' + it.hp + ' PV');
+  if (it.cr) A.push('+' + pc(it.cr) + ' critique');
+  if (it.cd) A.push('+' + pc(it.cd) + ' d\u00e9g\u00e2ts crit.');
+  return A.join(' \u00b7 ');
+}
+function cmpHtml(d, si){
+  var it = si.it, rows = [];
+  if (si.ar) {
+    var cur2 = si.worn ? null : d.gear[it.slot];
+    if (!cur2) return '';
+    var wa = {}, na = {};
+    cur2.affixes.forEach(function(a){ wa[a.id] = a.value; });
+    it.affixes.forEach(function(a){ na[a.id] = a.value; });
+    var ids = {}, list = [];
+    cur2.affixes.concat(it.affixes).forEach(function(a){ if (!ids[a.id]) { ids[a.id] = 1; list.push(a); } });
+    list.forEach(function(a){
+      var o = wa[a.id] || 0, n = na[a.id] || 0, dd = n - o;
+      if (Math.abs(dd) < 1e-9) return;
+      var up = dd > 0;
+      rows.push('<div class="' + (up ? 'up' : 'dn2') + '">' + (up ? '\u25b2 +' : '\u25bc \u2212') + affVal(a.id, Math.abs(dd)) + ' ' + esc(a.label) + '</div>');
+    });
+    if (!rows.length) rows.push('<div class="ph">M\u00eames caract\u00e9ristiques que ' + esc(cur2.name) + '.</div>');
+    else rows.unshift('<div class="ph">Compar\u00e9 \u00e0 ' + esc(cur2.name) + ' (\u00e9quip\u00e9) :</div>');
+  } else {
+    var c = si.worn ? null : d.eq[it.k];
+    if (!c) return '';
+    var L = [['dmg','d\u00e9g\u00e2ts',0],['hp','PV',0],['cr','critique',1],['cd','d\u00e9g\u00e2ts critiques',1]];
+    L.forEach(function(e2){
+      var dd = (it[e2[0]] || 0) - (c[e2[0]] || 0);
+      if (Math.abs(dd) > 1e-6) {
+        var up = dd > 0;
+        rows.push('<div class="' + (up ? 'up' : 'dn2') + '">' + (up ? '\u25b2 +' : '\u25bc \u2212') + (e2[2] ? d.pc(Math.abs(dd)) : Math.abs(dd)) + ' ' + e2[1] + '</div>');
+      }
+    });
+    if (!rows.length) rows.push('<div class="ph">M\u00eames caract\u00e9ristiques que ' + esc(c.n) + '.</div>');
+    else rows.unshift('<div class="ph">Compar\u00e9 \u00e0 ' + esc(c.n) + ' (\u00e9quip\u00e9) :</div>');
+  }
+  return '<div class="pcv-cmp">' + rows.join('') + '</div>';
+}
+function renderDetail(d){
+  var el = $('pcv-detail');
+  if (!el) return;
+  var si = selItem(d);
+  if (forgeRow && forgeRow.parentNode) forgeRow.parentNode.removeChild(forgeRow);
+  S.cmp = S.cmp && !!si && canCmp();
+  if (!si) {
+    el.className = 'pcv-detail';
+    el.innerHTML = '<div class="ph">S\u00e9lectionnez une pi\u00e8ce port\u00e9e, un objet du sac ou du stockage pour consulter ses caract\u00e9ristiques.</div>';
+    footerState(d);
+    return;
+  }
+  var it = si.it, r = it.rarity != null ? it.rarity : -1;
+  var col = si.ar ? rarCol(d, r) : '#e2d2a9';
+  var rn = si.ar ? rarName(d, r) + ' \u00b7 ' + d.slots[it.slot] : '';
+  var h = '<div class="dn" style="color:' + col + '">' + esc(it.n || it.name) + '</div>';
+  if (rn) h += '<div class="dm">' + esc(rn) + '</div>';
+  h += '<div class="ds">' + (si.ar ? esc(d.arItemStats(it)) : esc(statTxtOf(it))) + '</div>';
+  if (si.ar && it.powerDesc) h += '<div class="dp">' + esc(it.powerName || 'Pouvoir') + ' : ' + esc(it.powerDesc) + '</div>';
+  if (si.ar) h += '<div class="dm" style="margin-top:4px">Puissance ' + (it.power || 0) + ' \u00b7 Durabilit\u00e9 ' + (it.durability || 100) + '/100 \u00b7 Niveau requis ' + (it.level || 1) + '</div>';
+  h += cmpHtml(d, si);
+  el.innerHTML = h;
+  if (si && si.ar && forgeRow) el.appendChild(forgeRow);
+  el.className = 'pcv-detail' + (S.cmp ? ' cmp' : '');
+  footerState(d);
+}
+function canCmp(){
+  if (!S.sel) return false;
+  return S.sel.kind === 'bag' || S.sel.kind === 'sto';
+}
+
+/* ---------- barre d'actions ---------- */
+function footerState(d){
+  var si = selItem(d);
+  var be = $('pcv-a-equip'), bc = $('pcv-a-cmp'), bs = $('pcv-a-sell'), bd = $('pcv-a-drop');
+  be.disabled = !si;
+  be.textContent = si && si.worn ? 'D\u00e9s\u00e9quiper' : '\u00c9quiper';
+  bc.disabled = !canCmp();
+  bs.disabled = !(si && si.ar && !si.worn);
+  bd.disabled = !(si && si.ar && !si.worn);
+}
+function refreshGold(d){
+  d = d || GD();
+  var el = $('pcv-gold');
+  if (el) el.innerHTML = d ? Math.floor(d.p.gold) + ' ' + gemSvg() : '';
+}
+
+/* ---------- délégation aux gestionnaires existants ---------- */
+function arSync(kind, idx){
+  try {
+    if (kind === 'bag') { AR_SELECTED = idx; AR_SELECTED_SLOT = -1; }
+    else { AR_SELECTED = -1; AR_SELECTED_SLOT = idx; }
+    arDetail();
+    return true;
+  } catch(e) { return false; }
+}
+function arClick(id){
+  var b = $(id);
+  if (b && typeof b.onclick === 'function') { b.onclick(); return true; }
+  return false;
+}
+function afterAction(d, resel){
+  try { d.arApply(); d.arRender(); } catch(e) {}
+  if (resel) S.sel = resel;
+  renderAll(d);
+}
+function actEquip(){
+  var d = GD(); if (!d) return;
+  var si = selItem(d); if (!si || si.worn) return;
+  if (si.ar) {
+    var slot = si.it.slot;
+    arSync('bag', S.sel.idx);
+    if (arClick('arequip')) afterAction(d, { kind:'slot', idx:slot });
+  } else {
+    var k = d.sto[S.sel.idx].k;
+    try { d.equip(S.sel.idx); } catch(e) { return; }
+    afterAction(d, { kind:'eqp', idx:k });
+  }
+}
+function actRemove(){
+  var d = GD(); if (!d) return;
+  var si = selItem(d); if (!si || !si.worn) return;
+  if (si.ar) {
+    arSync('slot', S.sel.idx);
+    if (arClick('arunequip')) afterAction(d, null);
+  } else {
+    var k = S.sel.idx, it = d.eq[k];
+    var f = d.sto.indexOf(null);
+    if (f < 0) { try { d.log('Stockage plein : lib\u00e8re une case.', 1); } catch(e) {} return; }
+    try {
+      d.sto[f] = it; d.eq[k] = null;
+      d.p.max -= it.hp || 0; d.p.dmg -= it.dmg || 0;
+      d.p.hp = Math.min(d.p.hp, d.p.max);
+      d.renderInv();
+    } catch(e) { return; }
+    afterAction(d, { kind:'sto', idx:f });
+  }
+}
+function actSell(){
+  var d = GD(); if (!d) return;
+  var si = selItem(d); if (!si || !si.ar || si.worn) return;
+  arSync('bag', S.sel.idx);
+  if (arClick('arsell')) afterAction(d, null);
+}
+function actDrop(){
+  var d = GD(); if (!d) return;
+  var si = selItem(d); if (!si || !si.ar || si.worn) return;
+  arSync('bag', S.sel.idx);
+  if (arClick('ardestroy')) afterAction(d, null);
+}
+function actCmp(){
+  S.cmp = !S.cmp;
+  var el = $('pcv-detail');
+  if (el) el.classList.toggle('cmp', S.cmp);
+  renderDetail(GD());
+}
+function actForge(id){
+  var d = GD(); if (!d) return;
+  var si = selItem(d); if (!si) return;
+  arSync(si.worn ? 'slot' : 'bag', S.sel.idx);
+  if (arClick(id)) afterAction(d, S.sel);
+}
+
+/* ---------- infobulle ---------- */
+var TIP_ON = false;
+try { TIP_ON = window.matchMedia && matchMedia('(pointer:fine)').matches; } catch(e) {}
+function tipHtml(d, si){
+  var it = si.it, r = it.rarity != null ? it.rarity : -1;
+  var col = si.ar ? rarCol(d, r) : '#e2d2a9';
+  var h = '<div class="tn" style="color:' + col + '">' + esc(it.n || it.name) + '</div>';
+  h += '<div class="tm">' + (si.ar ? esc(rarName(d, r) + ' \u00b7 ' + d.slots[it.slot]) : esc(['\u00c9p\u00e9e','Casque','Plastron','Bottes','Bouclier'][it.k] || '')) + '</div>';
+  h += '<div class="ts">' + (si.ar ? esc(d.arItemStats(it)) : esc(statTxtOf(it))) + '</div>';
+  if (si.ar && it.powerDesc) h += '<div class="tp">' + esc(it.powerDesc) + '</div>';
+  if (si.ar) h += '<div class="ts" style="margin-top:3px;opacity:.75">Puissance ' + (it.power || 0) + ' \u00b7 Durabilit\u00e9 ' + (it.durability || 100) + '/100 \u00b7 Niv. ' + (it.level || 1) + '</div>';
+  return h;
+}
+function tipMove(ev){
+  var t = $('pcv-tip');
+  if (!t || !t.innerHTML) return;
+  var x = ev.clientX + 14, y = ev.clientY + 16;
+  var r = t.getBoundingClientRect();
+  if (x + r.width > innerWidth - 8) x = ev.clientX - r.width - 14;
+  if (y + r.height > innerHeight - 8) y = ev.clientY - r.height - 12;
+  t.style.left = Math.max(6, x) + 'px';
+  t.style.top = Math.max(6, y) + 'px';
+}
+function tipHide(){
+  var t = $('pcv-tip');
+  if (t) { t.classList.remove('show'); t.innerHTML = ''; }
+}
+
+/* ---------- interactions cellules ---------- */
+function bindCells(root, d){
+  root.querySelectorAll('.pcv-cell').forEach(function(e){
+    var kind = e.dataset.kind, idx = +e.dataset.idx;
+    e.addEventListener('click', function(){
+      S.sel = (S.sel && S.sel.kind === kind && S.sel.idx === idx) ? null : { kind:kind, idx:idx };
+      renderAll(GD());
+    });
+    if (TIP_ON) {
+      e.addEventListener('pointerenter', function(ev){
+        var dd = GD(); if (!dd) return;
+        var si = selItemAt(dd, kind, idx);
+        var t = $('pcv-tip');
+        if (t) {
+          t.innerHTML = si ? tipHtml(dd, si) : '<div class="tm">Emplacement libre</div>';
+          t.classList.add('show');
+          tipMove(ev);
+        }
+      });
+      e.addEventListener('pointermove', tipMove);
+      e.addEventListener('pointerleave', tipHide);
+    }
+  });
+}
+function selItemAt(d, kind, idx){
+  var old = S.sel;
+  S.sel = { kind:kind, idx:idx };
+  var r = selItem(d);
+  S.sel = old;
+  return r;
+}
+
+/* ---------- vitrine du héros (rendu réel du jeu) ---------- */
+function drawHero(ts){
+  var d = GD();
+  if (!d || !d.g || !d.heroFig) return;
+  var stage = $('pcv-stage'), c = $('pcv-hero');
+  if (!stage || !c) return;
+  var r = stage.getBoundingClientRect();
+  if (r.width < 10 || r.height < 10) return;
+  var DPR = Math.min(d.DPR || 1, 1.5);
+  var w = Math.round(r.width * DPR), h = Math.round(r.height * DPR);
+  if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
+  var x = c.getContext('2d');
+  var g = d.g, cv = d.cv, gDPR = d.DPR || 1;
+  if (S.drag) S.idle = 0; else S.idle++;
+  if (S.idle > 240) S.rot += 0.0012;
+  S.lean += (Math.sin(S.rot) * 0.85 - S.lean) * 0.12;
+  var flip = Math.cos(S.rot) < 0;
+  g.save();
+  g.setTransform(gDPR, 0, 0, gDPR, 0, 0);
+  g.beginPath(); g.rect(r.left, r.top, r.width, r.height); g.clip();
+  var cx = r.left + r.width / 2, base = r.top + r.height * 0.86;
+  var bg = g.createRadialGradient(cx, r.top + r.height * 0.34, 10, cx, r.top + r.height * 0.5, Math.max(r.width, r.height) * 0.75);
+  bg.addColorStop(0, 'rgba(112,52,40,.34)');
+  bg.addColorStop(0.45, 'rgba(46,32,30,.30)');
+  bg.addColorStop(1, 'rgba(8,7,8,.05)');
+  g.fillStyle = bg; g.fillRect(r.left, r.top, r.width, r.height);
+  var fl = g.createRadialGradient(cx, base, 4, cx, base, r.width * 0.52);
+  fl.addColorStop(0, 'rgba(196,120,72,.30)');
+  fl.addColorStop(0.6, 'rgba(70,40,30,.16)');
+  fl.addColorStop(1, 'rgba(0,0,0,0)');
+  g.save();
+  g.translate(cx, base);
+  g.scale(1, 0.32);
+  g.fillStyle = fl;
+  g.beginPath(); g.arc(0, 0, r.width * 0.52, 0, 6.2832); g.fill();
+  g.restore();
+  var sc = Math.max(2.4, (r.height * 0.94) / 78);
+  g.save();
+  g.translate(cx, base);
+  g.scale(flip ? -sc : sc, sc);
+  g.lineCap = 'round'; g.lineJoin = 'round';
+  try { FA = -1; } catch(e) {}
+  d.heroFig(0, 0, d.cls, d.gnd, ts, false, S.lean);
+  g.restore();
+  g.restore();
+  x.clearRect(0, 0, w, h);
+  try { x.drawImage(cv, r.left * gDPR, r.top * gDPR, r.width * gDPR, r.height * gDPR, 0, 0, w, h); } catch(e) {}
+}
+function heroLoop(ts){
+  if (!S.open) { S.raf = 0; return; }
+  drawHero(ts);
+  S.raf = requestAnimationFrame(heroLoop);
+}
+
+/* ---------- ouverture / fermeture ---------- */
+function openMenu(){
+  var d = GD();
+  if (!d || S.open) return;
+  S.open = true; S.sel = null; S.cmp = false; S.rot = 0.35;
+  try { invOpen = true; js.on = 0; js.dx = 0; js.dy = 0; p.tx = p.x; p.ty = p.y; } catch(e) {}
+  pcv.hidden = false;
+  requestAnimationFrame(function(){ pcv.classList.add('on'); });
+  renderAll(d);
+  if (!S.raf) S.raf = requestAnimationFrame(heroLoop);
+}
+function closeMenu(){
+  if (!S.open) return;
+  S.open = false;
+  try { invOpen = false; } catch(e) {}
+  tipHide();
+  pcv.classList.remove('on');
+  if (S.raf) { cancelAnimationFrame(S.raf); S.raf = 0; }
+  setTimeout(function(){ if (!S.open) pcv.hidden = true; }, 320);
+}
+function renderAll(d){
+  d = d || GD();
+  renderStats(d);
+  renderWorn(d);
+  renderGear(d);
+  renderDetail(d);
+  refreshGold(d);
+  footerState(d);
+}
+
+/* ---------- câblage ---------- */
+$('pcv-close').addEventListener('click', closeMenu);
+pcv.addEventListener('click', function(e){ if (e.target === pcv) closeMenu(); });
+addEventListener('keydown', function(e){
+  if (e.key === 'Escape' && S.open) closeMenu();
+});
+$('pcv-tabs').addEventListener('click', function(e){
+  var b = e.target.closest('.pcv-tab');
+  if (!b) return;
+  S.tab = b.dataset.tab;
+  S.sel = null; S.cmp = false;
+  document.querySelectorAll('#pcv-tabs .pcv-tab').forEach(function(t){ t.classList.toggle('on', t === b); });
+  renderGear(GD());
+  renderDetail(GD());
+});
+$('pcv-a-equip').addEventListener('click', function(){
+  var d = GD();
+  var si = d && selItem(d);
+  if (si && si.worn) actRemove(); else actEquip();
+});
+$('pcv-a-back').addEventListener('click', closeMenu);
+$('pcv-a-cmp').addEventListener('click', actCmp);
+$('pcv-a-sell').addEventListener('click', actSell);
+$('pcv-a-drop').addEventListener('click', actDrop);
+/* améliorations : forger, enchanter, imprégner, réparer (gestionnaires du jeu) */
+forgeRow = document.createElement('div');
+forgeRow.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;margin-top:8px';
+forgeRow.innerHTML = '<button class="pcv-btn" data-f="argearforge" style="flex:1;min-width:86px;font-size:12.5px">Forger</button>' +
+ '<button class="pcv-btn" data-f="argearenchant" style="flex:1;min-width:86px;font-size:12.5px">Enchanter</button>' +
+ '<button class="pcv-btn" data-f="argearimbue" style="flex:1;min-width:86px;font-size:12.5px">Impr\u00e9gner</button>' +
+ '<button class="pcv-btn" data-f="argearrepair" style="flex:1;min-width:86px;font-size:12.5px">R\u00e9parer</button>';
+forgeRow.addEventListener('click', function(e){
+  var b = e.target.closest('[data-f]');
+  if (b) actForge(b.dataset.f);
+});
+/* rotation : souris & tactile */
+var stage = $('pcv-stage');
+stage.addEventListener('pointerdown', function(e){
+  if (e.target.closest('.pcv-cell')) return;
+  S.drag = true; S.lastX = e.clientX; S.idle = 0;
+  stage.classList.add('drag');
+  try { stage.setPointerCapture(e.pointerId); } catch(err) {}
+});
+stage.addEventListener('pointermove', function(e){
+  if (!S.drag) return;
+  S.rot += (e.clientX - S.lastX) * 0.012;
+  S.lastX = e.clientX;
+});
+function endDrag(){ S.drag = false; stage.classList.remove('drag'); }
+stage.addEventListener('pointerup', endDrag);
+stage.addEventListener('pointercancel', endDrag);
+/* ouvertures : le bouton sac + le menu pause routent vers le nouveau menu */
+(function(){
+  var tries = 0;
+  var t = setInterval(function(){
+    tries++;
+    var ib = $('ib');
+    var ready = false;
+    try { ready = typeof heroFig === 'function' && typeof p === 'object'; } catch(e) { ready = false; }
+    if (ib && ready) {
+      ib.onclick = function(){ openMenu(); };
+      clearInterval(t);
+    } else if (tries > 150) clearInterval(t);
+  }, 200);
+})();
+/* performances : réduction des effets sur appareils modestes */
+try {
+  if ((typeof PERF !== 'undefined' && PERF < 2) || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) pcv.classList.add('no-fx');
+} catch(e) {}
+function layout(){
+  pcv.classList.toggle('narrow', innerWidth < 780 || innerHeight < 420);
+}
+addEventListener('resize', layout);
+layout();
+/* rafraîchissement périodique des statistiques réelles (vie, mana, or) */
+setInterval(function(){
+  if (!S.open) return;
+  var d = GD();
+  if (d) { renderStats(d); refreshGold(d); }
+}, 2000);
+})();
+</script>
+
 <!--
 ====================================================================
 MESSAGE POUR VIBE CODE — AUDIT DE COLLABORATION
