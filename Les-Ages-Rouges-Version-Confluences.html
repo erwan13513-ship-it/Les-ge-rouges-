@@ -2712,7 +2712,6 @@ function barVar(d,dd,L,ma,mp,r){const id=d.id,v=barMaj(id);if(v<0)return;const a
   --arui-tex-fond:url(./assets/ui/fond-arbre.webp);
   /* matériaux réels CC0 (bibliothèque graphique — Mission 2) */
   --arui-tex-stone:url(./assets/ui/stone_dark_256.webp);      /* coquille du menu : brique de château assombrie */
-  --arui-tex-brick:url(./assets/ui/castle_brick_512.webp);    /* vitrine : mur de forteresse */
   --arui-tex-wood:url(./assets/ui/wood_planks_256.webp);      /* panneaux : bois sombre */
   --arui-tex-metal:url(./assets/ui/metal_plate_256.webp);     /* boutons/onglets : plaque de métal */
   --arui-tex-leather:url(./assets/ui/leather_256.webp);       /* cellules/infobulles : cuir */
@@ -2887,7 +2886,7 @@ background:rgba(5,4,5,.74);padding:18px}
    LES ÃGES ROUGES — COUCHE 3 : STRUCTURE DU MENU PERSONNAGE
    MISSION 2 — deux zones généreuses : VITRINE à gauche (héros
    Canvas 2D + médaillons d'équipement porté en colonnes autour
-   de lui, mur de forteresse) et INVENTAIRE à droite (onglets,
+   de lui, fond uni dramatique) et INVENTAIRE à droite (onglets,
    grille, fiche). Les statistiques/attributs quittent ce menu
    (données PCVData intactes, futur menu indépendant). Fond de
    coquille : brique de château réelle assombrie. Navigation
@@ -2943,7 +2942,7 @@ box-shadow:0 0 0 1px #4a3d2c,0 0 0 2px #0a0808,inset 0 1px 0 rgba(201,185,157,.1
 background:linear-gradient(180deg,rgba(255,190,150,.12),transparent 42%),linear-gradient(180deg,#7c2a1f,#4a120c 58%,var(--arui-sang-deep)) var(--arui-tex-metal) center/160px repeat;
 background-blend-mode:normal,normal,multiply;
 box-shadow:0 0 0 1px #a45843,0 0 0 2px #0a0808,inset 0 1px 0 rgba(255,220,190,.14),0 0 10px rgba(133,43,48,.3)}
-/* ————— zone vitrine : mur de forteresse + héros + médaillons ————— */
+/* ————— zone vitrine : fond uni dramatique + héros + médaillons ————— */
 .pcv-show{flex:1;min-height:0;display:grid;gap:8px;padding:6px 10px 10px;
 grid-template-columns:minmax(50px,64px) minmax(0,1fr) minmax(50px,64px);
 grid-template-areas:"wl stage wr"}
@@ -2952,9 +2951,8 @@ grid-template-areas:"wl stage wr"}
 .pcv-wcol-l{grid-area:wl}.pcv-wcol-r{grid-area:wr}
 .pcv-stage{position:relative;grid-area:stage;min-height:120px;border-radius:10px;overflow:hidden;cursor:grab;touch-action:pan-y;
 background:
-radial-gradient(105% 80% at 50% 30%,rgba(133,96,74,.16),transparent 55%),
-linear-gradient(180deg,rgba(12,9,10,.66),rgba(7,5,6,.8)),
-var(--arui-tex-brick) center/460px repeat;
+radial-gradient(90% 62% at 50% 34%,rgba(146,62,48,.20),transparent 62%),
+linear-gradient(180deg,#1a1517,#110d0f 58%,var(--arui-well));
 box-shadow:0 0 0 1px #4a3d2c,0 0 0 2px #0a0808,inset 0 1px 0 rgba(201,185,157,.07),inset 0 0 0 1px rgba(0,0,0,.6),inset 0 14px 34px rgba(0,0,0,.72),inset 0 -10px 26px rgba(0,0,0,.8)}
 .pcv-stage:active{cursor:grabbing}
 #pcv-hero{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -3581,10 +3579,10 @@ function bindCells(root, d){
   });
 }
 
-/* ---------- vitrine du héros (rendu réel du jeu) ---------- */
+/* ---------- vitrine du héros (rendu réel du jeu, fond uni) ---------- */
 function drawHero(ts){
   var d = PCVData.get();
-  if (!d || !d.g || !d.heroFig) return;
+  if (!d || !d.g || !d.heroFig || !d.cv) return;
   var stage = $('pcv-stage'), c = $('pcv-hero');
   if (!stage || !c) return;
   var r = stage.getBoundingClientRect();
@@ -3598,36 +3596,61 @@ function drawHero(ts){
   if (S.idle > 240) S.rot += 0.0012;
   S.lean += (Math.sin(S.rot) * 0.85 - S.lean) * 0.12;
   var flip = Math.cos(S.rot) < 0;
-  g.save();
-  g.setTransform(gDPR, 0, 0, gDPR, 0, 0);
-  g.beginPath(); g.rect(r.left, r.top, r.width, r.height); g.clip();
-  var cx = r.left + r.width / 2, base = r.top + r.height * 0.86;
-  var bg = g.createRadialGradient(cx, r.top + r.height * 0.34, 10, cx, r.top + r.height * 0.5, Math.max(r.width, r.height) * 0.75);
-  bg.addColorStop(0, 'rgba(112,52,40,.34)');
-  bg.addColorStop(0.45, 'rgba(46,32,30,.30)');
-  bg.addColorStop(1, 'rgba(8,7,8,.05)');
-  g.fillStyle = bg; g.fillRect(r.left, r.top, r.width, r.height);
-  var fl = g.createRadialGradient(cx, base, 4, cx, base, r.width * 0.52);
-  fl.addColorStop(0, 'rgba(196,120,72,.30)');
-  fl.addColorStop(0.6, 'rgba(70,40,30,.16)');
-  fl.addColorStop(1, 'rgba(0,0,0,0)');
-  g.save();
-  g.translate(cx, base);
-  g.scale(1, 0.32);
-  g.fillStyle = fl;
-  g.beginPath(); g.arc(0, 0, r.width * 0.52, 0, 6.2832); g.fill();
-  g.restore();
-  var sc = Math.max(2.4, (r.height * 0.94) / 78);
-  g.save();
-  g.translate(cx, base);
-  g.scale(flip ? -sc : sc, sc);
-  g.lineCap = 'round'; g.lineJoin = 'round';
-  try { FA = -1; } catch(e) {}
-  d.heroFig(0, 0, d.cls, d.gnd, ts, false, S.lean);
-  g.restore();
-  g.restore();
-  x.clearRect(0, 0, w, h);
-  try { x.drawImage(cv, r.left * gDPR, r.top * gDPR, r.width * gDPR, r.height * gDPR, 0, 0, w, h); } catch(e) {}
+  var rx = Math.round(r.left * gDPR), ry = Math.round(r.top * gDPR);
+  var rw = Math.round(r.width * gDPR), rh = Math.round(r.height * gDPR);
+  if (rx < 0 || ry < 0 || rx + rw > cv.width || ry + rh > cv.height) return;
+  /* tampon de sauvegarde du monde (réutilisé) */
+  var snap = S.snap && S.snap.width === rw && S.snap.height === rh ? S.snap : (S.snap = document.createElement('canvas'));
+  if (snap.width !== rw) snap.width = rw;
+  if (snap.height !== rh) snap.height = rh;
+  var sx = snap.getContext('2d');
+  sx.setTransform(1, 0, 0, 1, 0, 0);
+  try {
+    /* 1. mémoriser le monde, 2. vider la zone, 3. dessiner le héros seul */
+    sx.clearRect(0, 0, rw, rh);
+    sx.drawImage(cv, rx, ry, rw, rh, 0, 0, rw, rh);
+    g.save();
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    g.clearRect(rx, ry, rw, rh);
+    g.setTransform(gDPR, 0, 0, gDPR, 0, 0);
+    g.beginPath(); g.rect(r.left, r.top, r.width, r.height); g.clip();
+    var cx2 = r.left + r.width / 2, base2 = r.top + r.height * 0.86;
+    var sc = Math.max(2.4, (r.height * 0.94) / 78);
+    g.save();
+    g.translate(cx2, base2);
+    g.scale(flip ? -sc : sc, sc);
+    g.lineCap = 'round'; g.lineJoin = 'round';
+    try { FA = -1; } catch (e) {}
+    d.heroFig(0, 0, d.cls, d.gnd, ts, false, S.lean);
+    g.restore();
+    g.restore();
+    /* 4. vitrine : fond uni + héros isolé (transparent autour) */
+    x.setTransform(1, 0, 0, 1, 0, 0);
+    x.clearRect(0, 0, w, h);
+    var cx = w / 2, base = h * 0.86;
+    var halo = x.createRadialGradient(cx, h * 0.36, 8, cx, h * 0.5, Math.max(w, h) * 0.62);
+    halo.addColorStop(0, 'rgba(152,66,52,.30)');
+    halo.addColorStop(0.5, 'rgba(60,40,35,.15)');
+    halo.addColorStop(1, 'rgba(0,0,0,0)');
+    x.fillStyle = halo; x.fillRect(0, 0, w, h);
+    var fl = x.createRadialGradient(cx, base, 4, cx, base, w * 0.5);
+    fl.addColorStop(0, 'rgba(196,120,72,.26)');
+    fl.addColorStop(0.6, 'rgba(70,40,30,.14)');
+    fl.addColorStop(1, 'rgba(0,0,0,0)');
+    x.save();
+    x.translate(cx, base);
+    x.scale(1, 0.32);
+    x.fillStyle = fl;
+    x.beginPath(); x.arc(0, 0, w * 0.5, 0, 6.2832); x.fill();
+    x.restore();
+    x.drawImage(cv, rx, ry, rw, rh, 0, 0, w, h);
+  } finally {
+    /* 5. restaurer le monde à l'identique */
+    g.save();
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    try { g.drawImage(snap, 0, 0, rw, rh, rx, ry, rw, rh); } catch (e) {}
+    g.restore();
+  }
 }
 function heroLoop(ts){
   if (!S.open) { S.raf = 0; return; }

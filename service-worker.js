@@ -16,7 +16,7 @@ const SKILL_ICONS = [
   "./assets/skills/sor_sum_familiar.webp","./assets/skills/sor_sum_blades.webp","./assets/skills/sor_sum_storm.webp","./assets/skills/sor_sum_hydra.webp","./assets/skills/sor_sum_golem.webp",
   "./assets/skills/sor_master_volcano.webp","./assets/skills/sor_master_blizzard.webp","./assets/skills/sor_master_thunder.webp","./assets/skills/sor_master_vortex.webp","./assets/skills/sor_master_cataclysm.webp",
   "./assets/skills/sor_ult_phoenix.webp","./assets/skills/sor_ult_dragon.webp","./assets/skills/sor_ult_thunder.webp","./assets/skills/sor_ult_rift.webp","./assets/skills/sor_ult_apotheosis.webp",
-  "./assets/ui/fond-arbre.webp","./assets/ui/plaque.webp","./assets/ui/fiche.webp","./assets/ui/medaillon.webp","./assets/ui/castle_brick_512.webp","./assets/ui/stone_dark_256.webp","./assets/ui/wood_planks_256.webp","./assets/ui/metal_plate_256.webp","./assets/ui/leather_256.webp","./assets/ui/slot-frame-red.webp"
+  "./assets/ui/fond-arbre.webp","./assets/ui/plaque.webp","./assets/ui/fiche.webp","./assets/ui/medaillon.webp","./assets/ui/stone_dark_256.webp","./assets/ui/wood_planks_256.webp","./assets/ui/metal_plate_256.webp","./assets/ui/leather_256.webp","./assets/ui/slot-frame-red.webp"
 ];
 const GAME = "./Les-Ages-Rouges-Version-Confluences.html";
 const SHELL = [
