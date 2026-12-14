@@ -3048,11 +3048,6 @@ justify-content:center;gap:6px;padding:4px 8px 8px}
   </section>
   <section class="arui-panel pcv-zone" id="pcv-inv" data-zone="inv">
    <div class="arui-panel-title">Inventaire <span class="arui-panel-sub" id="pcv-rsub"></span></div>
-   <div class="arui-tabs" id="pcv-tabs">
-    <button class="arui-tab on" data-tab="porte">&#201;quip&#233;</button>
-    <button class="arui-tab" data-tab="sac">Sac</button>
-    <button class="arui-tab" data-tab="harnais">Harnais</button>
-   </div>
    <div class="arui-panel-body" id="pcv-gear"></div>
    <div id="pcv-detail"></div>
   </section>
@@ -3334,7 +3329,7 @@ var pcv = document.getElementById('pcv');
 if (!pcv || pcv.dataset.boot) return null;
 pcv.dataset.boot = '1';
 
-var S = { open:false, tab:'porte', sel:null, rot:0.35, lean:0, idle:0, drag:false, raf:0, lastX:0, cmp:false, zone:null, lastFocus:null };
+var S = { open:false, sel:null, rot:0.35, lean:0, idle:0, drag:false, raf:0, lastX:0, cmp:false, zone:null, lastFocus:null };
 
 function $(id){ return document.getElementById(id); }
 var forgeRow = null;
@@ -3401,46 +3396,27 @@ function renderWorn(d){
   bindCells(elR, d);
 }
 
-/* ---------- rendu : zone droite (équipement & inventaire) ---------- */
+/* ---------- rendu : zone droite (inventaire unique : sac + réserve) ---------- */
 function renderGear(d){
   var el = $('pcv-gear');
   if (!el) return;
   if (!d){ el.innerHTML = ''; $('pcv-rsub').textContent = ''; return; }
-  var h = '';
-  if (S.tab === 'porte') {
-    $('pcv-rsub').textContent = 'pièces portées';
+  var nRes = d.eq.filter(Boolean).length + d.sto.filter(Boolean).length;
+  $('pcv-rsub').textContent = d.bag.length + ' au sac \u00b7 ' + nRes + ' en r\u00e9serve';
+  var h = '<div class="pcv-mini-title">Sac</div>';
+  if (!d.bag.length) h += '<div class="arui-note">Le sac est vide. Les monstres laissent parfois tomber des pi\u00e8ces d\u2019\u00e9quipement.</div>';
+  else {
     h += '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px">';
-    d.slots.forEach(function(n, i){
-      var it = d.gear[i];
-      var w = { kind:'slot', idx:i, ar:1 };
-      var col = it ? PCVData.rarCol(d, it.rarity) : '#6b5c48';
-      h += '<div style="display:flex;flex-direction:column;gap:4px;min-width:0">' +
-        ARUI.cellHtml(cellOpts(d, w, it, { empty:!it })) +
-        '<div style="text-align:center;line-height:1.25;min-height:26px"><div style="font-size:11.5px;color:' + col + ';overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + (it ? ARUI.esc(it.name) : n) + '</div>' +
-        '<div style="font-size:10px;color:#8a7c61">' + (it ? ARUI.esc(PCVData.rarName(d, it.rarity) + ' · ' + n) : 'Libre') + '</div></div></div>';
-    });
+    d.bag.forEach(function(it, i){ h += ARUI.cellHtml(cellOpts(d, { kind:'bag', idx:i, ar:1 }, it, {})); });
     h += '</div>';
-  } else if (S.tab === 'sac') {
-    $('pcv-rsub').textContent = d.bag.length + ' objet' + (d.bag.length > 1 ? 's' : '');
-    if (!d.bag.length) h += '<div class="arui-note">Le sac est vide. Les monstres laissent parfois tomber des pièces d’équipement.</div>';
-    else {
-      h += '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:7px">';
-      d.bag.forEach(function(it, i){ h += ARUI.cellHtml(cellOpts(d, { kind:'bag', idx:i, ar:1 }, it, {})); });
-      h += '</div>';
-      h += '<div class="arui-note" style="margin-top:8px">Touchez un objet pour l’équiper, le vendre ou le jeter.</div>';
-    }
-  } else {
-    $('pcv-rsub').textContent = 'harnais & stockage';
-    h += '<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:7px">';
-    var nm5 = ['Arme','Casque','Plastron','Bottes','Bouclier'];
-    for (var k = 0; k < 5; k++) h += ARUI.cellHtml(cellOpts(d, { kind:'eqp', idx:k, ar:0 }, d.eq[k], { empty:!d.eq[k], label:nm5[k] }));
-    h += '</div>';
-    h += ARUI.sepHtml() + '<div class="pcv-mini-title">Stockage</div>';
-    h += '<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:7px">';
-    for (var s = 0; s < 10; s++) h += ARUI.cellHtml(cellOpts(d, { kind:'sto', idx:s, ar:0 }, d.sto[s], { empty:!d.sto[s] }));
-    h += '</div>';
-    h += '<div class="arui-note" style="margin-top:8px">Touchez une pièce du harnais pour la retirer, un objet du stockage pour l’équiper.</div>';
   }
+  h += ARUI.sepHtml() + '<div class="pcv-mini-title">R\u00e9serve du camp (harnais & stockage)</div>';
+  h += '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:7px">';
+  var nm5 = ['Arme','Casque','Plastron','Bottes','Bouclier'];
+  for (var k = 0; k < 5; k++) h += ARUI.cellHtml(cellOpts(d, { kind:'eqp', idx:k, ar:0 }, d.eq[k], { empty:!d.eq[k], label:nm5[k] }));
+  for (var st = 0; st < 10; st++) h += ARUI.cellHtml(cellOpts(d, { kind:'sto', idx:st, ar:0 }, d.sto[st], { empty:!d.sto[st] }));
+  h += '</div>';
+  h += '<div class="arui-note" style="margin-top:8px">Touchez un objet du sac ou de la r\u00e9serve pour l\u2019\u00e9quiper, le vendre ou le jeter \u00b7 les pi\u00e8ces port\u00e9es s\u2019inspectent dans la vitrine.</div>';
   el.innerHTML = h;
   bindCells(el, d);
 }
@@ -3590,6 +3566,7 @@ function bindCells(root, d){
     var kind = e.dataset.kind, idx = +e.dataset.idx;
     e.addEventListener('click', function(){
       S.sel = (S.sel && S.sel.kind === kind && S.sel.idx === idx) ? null : { kind:kind, idx:idx };
+      if (S.sel && S.sel.kind === 'slot' && pcv.classList.contains('narrow')) setZone('inv');
       renderAll(PCVData.get());
     });
     if (TIP_ON) {
@@ -3722,15 +3699,6 @@ addEventListener('keydown', function(e){
 $('pcv-znav').addEventListener('click', function(e){
   var b = e.target.closest('.pcv-zbtn');
   if (b) setZone(b.dataset.zone);
-});
-$('pcv-tabs').addEventListener('click', function(e){
-  var b = e.target.closest('.arui-tab');
-  if (!b) return;
-  S.tab = b.dataset.tab;
-  S.sel = null; S.cmp = false;
-  document.querySelectorAll('#pcv-tabs .arui-tab').forEach(function(t){ t.classList.toggle('on', t === b); });
-  renderGear(PCVData.get());
-  renderDetail(PCVData.get());
 });
 $('pcv-a-equip').addEventListener('click', function(){
   var d = PCVData.get();
