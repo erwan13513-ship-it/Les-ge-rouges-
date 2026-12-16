@@ -12,6 +12,8 @@
     html,body{min-height:100%;margin:0;background:#09090f;color:#f3bd69;font-family:system-ui,sans-serif}
     main{min-height:100vh;display:grid;place-items:center;text-align:center;padding:24px;box-sizing:border-box}
     a{display:inline-block;margin-top:18px;padding:14px 22px;border:1px solid #b98a45;border-radius:12px;background:#641321;color:#fff;text-decoration:none;font-weight:700}
+    .liens{display:flex;flex-direction:column;gap:6px;align-items:center}
+    a.zampiri{background:#ff5d8f;border-color:#ffd93d;box-shadow:0 4px 0 #d43f6f}
   </style>
 </head>
 <body>
@@ -19,7 +21,10 @@
     <div>
       <h1>Les Âges Rouges</h1>
       <p>Bienvenue</p>
-      <a href="./Les-Ages-Rouges-Version-Confluences.html">LANCER LE JEU</a>
+      <div class="liens">
+        <a href="./Les-Ages-Rouges-Version-Confluences.html">LANCER LE JEU</a>
+        <a class="zampiri" href="./zampiri.html">JOUER AUX ZAMPIRI 🎈</a>
+      </div>
     </div>
   </main>
   <script>

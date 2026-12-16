@@ -19,10 +19,12 @@ const SKILL_ICONS = [
   "./assets/ui/fond-arbre.webp","./assets/ui/plaque.webp","./assets/ui/fiche.webp","./assets/ui/medaillon.webp","./assets/ui/castle_brick_512.webp","./assets/ui/stone_dark_256.webp","./assets/ui/wood_planks_256.webp","./assets/ui/metal_plate_256.webp","./assets/ui/leather_256.webp","./assets/ui/slot-frame-red.webp"
 ];
 const GAME = "./Les-Ages-Rouges-Version-Confluences.html";
+const ZAMPIRI = "./zampiri.html";
 const SHELL = [
   "./",
   "./index.html",
   GAME,
+  ZAMPIRI,
   "./sorcier-competences.js",
   "./arbre-competences.js",
   "./barbare-competences.js",

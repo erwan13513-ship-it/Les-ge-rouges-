@@ -1,0 +1,712 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#ffd93d">
+  <title>Les Zampiri</title>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    html,body{width:100%;height:100%;overflow:hidden;background:#9edcff;font-family:"Segoe UI",system-ui,sans-serif;-webkit-user-select:none;user-select:none;touch-action:none}
+    canvas{display:block}
+    .voile{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:linear-gradient(180deg,#ffe66d 0%,#9edcff 60%);z-index:20;padding:20px}
+    .voile cache{display:none}
+    .voile h1{font-size:clamp(44px,10vw,92px);color:#ff5d8f;letter-spacing:2px;text-shadow:0 4px 0 #fff,0 8px 0 rgba(0,0,0,.08)}
+    .voile p{font-size:clamp(15px,3vw,20px);color:#2b6a8f;margin:14px 0 26px;max-width:560px;line-height:1.5}
+    .gros-bouton{font-size:clamp(20px,4vw,28px);font-weight:800;color:#fff;background:linear-gradient(180deg,#ff8fab,#ff5d8f);border:none;border-radius:999px;padding:18px 54px;cursor:pointer;box-shadow:0 8px 0 #d43f6f,0 14px 24px rgba(0,0,0,.2);letter-spacing:1px}
+    .gros-bouton:active{transform:translateY(4px);box-shadow:0 4px 0 #d43f6f}
+    .aide{margin-top:26px;color:#2b6a8f;font-size:14px;line-height:1.7}
+    .aide b{color:#ff5d8f}
+    #gameover{display:none;background:linear-gradient(180deg,#ff9db3,#ffd6e0)}
+    #gameover h1{color:#c2264d}
+    #gameover .score-final{font-size:clamp(30px,6vw,52px);color:#2b6a8f;font-weight:800;margin:10px 0}
+    #hud{position:fixed;inset:0;pointer-events:none;z-index:10;display:none}
+    .haut{position:absolute;top:10px;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-start;padding:0 16px}
+    #coeurs{font-size:26px;letter-spacing:2px;text-shadow:0 2px 0 rgba(0,0,0,.2)}
+    #vague{font-size:clamp(20px,4vw,30px);font-weight:800;color:#fff;background:#ff5d8f;border-radius:999px;padding:8px 22px;box-shadow:0 4px 0 #d43f6f}
+    #score-bloc{text-align:right}
+    #score{font-size:clamp(22px,4vw,32px);font-weight:800;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+    #record{font-size:13px;color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.25)}
+    #bandeau{position:absolute;top:34%;left:0;right:0;text-align:center;font-size:clamp(34px,8vw,72px);font-weight:900;color:#fff;text-shadow:0 4px 0 #ff5d8f,0 8px 18px rgba(0,0,0,.25);opacity:0;transform:scale(.6);transition:opacity .25s,transform .25s}
+    #bandeau.visible{opacity:1;transform:scale(1)}
+    #flash{position:fixed;inset:0;background:#ff2d55;opacity:0;pointer-events:none;z-index:15;transition:opacity .3s}
+    #controls{position:fixed;inset:0;pointer-events:none;z-index:12;display:none}
+    #joystick{position:absolute;left:24px;bottom:24px;width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.35);border:3px solid rgba(255,255,255,.7);pointer-events:auto;touch-action:none}
+    #stick{position:absolute;left:50%;top:50%;width:56px;height:56px;border-radius:50%;background:#ff5d8f;box-shadow:0 3px 0 #d43f6f;transform:translate(-50%,-50%)}
+    .bouton-sort{position:absolute;width:74px;height:74px;border-radius:50%;border:none;pointer-events:auto;font-weight:900;color:#fff;font-size:15px;box-shadow:0 5px 0 rgba(0,0,0,.25);touch-action:none}
+    #btn-tir{right:24px;bottom:24px;background:linear-gradient(180deg,#6ee7b7,#10b981);box-shadow:0 5px 0 #0a8f62}
+    #btn-arc{right:116px;bottom:96px;background:linear-gradient(180deg,#a78bfa,#7c3aed);box-shadow:0 5px 0 #5b21b6}
+    #btn-nova{right:34px;bottom:130px;background:linear-gradient(180deg,#fbbf24,#f59e0b);box-shadow:0 5px 0 #b45309}
+    .bouton-sort.recharge{filter:grayscale(.85) brightness(.8)}
+    #combo{position:absolute;top:16%;left:0;right:0;text-align:center;font-size:clamp(22px,5vw,40px);font-weight:900;color:#f59e0b;text-shadow:0 2px 0 #fff,0 4px 12px rgba(0,0,0,.2);opacity:0;transition:opacity .2s}
+    #combo.visible{opacity:1}
+    .popup{position:fixed;font-weight:900;font-size:20px;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.3);pointer-events:none;z-index:11;transition:transform .8s ease-out,opacity .8s ease-out}
+  </style>
+</head>
+<body>
+  <div id="hud">
+    <div class="haut">
+      <div id="coeurs">♥♥♥♥♥</div>
+      <div id="vague">Vague 1</div>
+      <div id="score-bloc"><div id="score">0</div><div id="record">record 0</div></div>
+    </div>
+    <div id="bandeau"></div>
+    <div id="combo"></div>
+  </div>
+  <div id="flash"></div>
+  <div id="controls">
+    <div id="joystick"><div id="stick"></div></div>
+    <button class="bouton-sort" id="btn-tir">POP</button>
+    <button class="bouton-sort" id="btn-arc">ARC</button>
+    <button class="bouton-sort" id="btn-nova">NOVA</button>
+  </div>
+  <div class="voile" id="menu">
+    <h1>LES ZAMPIRI</h1>
+    <p>Des boules immenses et rigolades déferlent par vagues ! Éclate-les avec des attaques délirantes et survis le plus longtemps possible. 🎉</p>
+    <button class="gros-bouton" id="btn-jouer">JOUER</button>
+    <div class="aide">
+      <b>Ordinateur</b> : ZQSD / WASD / flèches pour bouger · <b>1</b> tir confettis · <b>2</b> arc-en-ciel · <b>3</b> supernova · <b>Espace</b> dash<br>
+      <b>Téléphone</b> : joystick à gauche, boutons à droite
+    </div>
+  </div>
+  <div class="voile" id="gameover">
+    <h1>ÉCLATÉ !</h1>
+    <div class="score-final" id="score-final">0</div>
+    <p id="phrase-fin">Les Zampiri ont eu le dernier mot…</p>
+    <button class="gros-bouton" id="btn-rejouer">REJOUER</button>
+  </div>
+  <script src="./vendor/three.min.js"></script>
+  <script id="zampiri-main">
+    const ARENE = 58;
+    const etat = { mode: "menu", vague: 0, score: 0, record: parseInt(localStorage.getItem("zampiri-record") || "0", 10) || 0, coeurs: 5, combo: 0, comboTimer: 0, invulnerable: 0, temps: 0, ralenti: 0, finVague: 0, enAttente: true };
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    document.body.appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x9edcff);
+    scene.fog = new THREE.Fog(0x9edcff, 90, 220);
+
+    const camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.1, 400);
+
+    const lumiereHemi = new THREE.HemisphereLight(0xffffff, 0x7ed957, 0.9);
+    scene.add(lumiereHemi);
+    const lumiereSoleil = new THREE.DirectionalLight(0xfff3b0, 0.9);
+    lumiereSoleil.position.set(30, 60, 20);
+    scene.add(lumiereSoleil);
+
+    const sol = new THREE.Mesh(new THREE.CircleGeometry(220, 48), new THREE.MeshLambertMaterial({ color: 0x7ed957 }));
+    sol.rotation.x = -Math.PI / 2;
+    scene.add(sol);
+
+    const bordure = new THREE.Mesh(new THREE.TorusGeometry(ARENE + 3, 0.7, 10, 80), new THREE.MeshBasicMaterial({ color: 0xffffff }));
+    bordure.rotation.x = Math.PI / 2;
+    bordure.position.y = 0.5;
+    scene.add(bordure);
+
+    const COULEURS_BONBONS = [0xff5d8f, 0xffd93d, 0x6ee7b7, 0xa78bfa, 0xff9f45, 0x4cc9f0];
+    const deco = new THREE.Group();
+    const nuages = [];
+    for (let i = 0; i < 46; i++) {
+      const angle = Math.random() * Math.PI * 2;
+      const dist = ARENE + 12 + Math.random() * 90;
+      const sucre = COULEURS_BONBONS[Math.floor(Math.random() * COULEURS_BONBONS.length)];
+      const taille = 2 + Math.random() * 4;
+      const tronc = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.7, taille * 1.6, 8), new THREE.MeshLambertMaterial({ color: 0xb07d4f }));
+      tronc.position.set(Math.cos(angle) * dist, taille * 0.8, Math.sin(angle) * dist);
+      const boule = new THREE.Mesh(new THREE.SphereGeometry(taille, 16, 12), new THREE.MeshLambertMaterial({ color: sucre }));
+      boule.position.set(tronc.position.x, taille * 1.6 + taille * 0.6, tronc.position.z);
+      deco.add(tronc, boule);
+    }
+    for (let i = 0; i < 12; i++) {
+      const nuage = new THREE.Group();
+      const mat = new THREE.MeshLambertMaterial({ color: 0xffffff });
+      for (let j = 0; j < 4; j++) {
+        const p = new THREE.Mesh(new THREE.SphereGeometry(3 + Math.random() * 3, 10, 8), mat);
+        p.position.set(j * 4 - 6 + Math.random() * 2, Math.random() * 2, Math.random() * 3);
+        nuage.add(p);
+      }
+      const angle = Math.random() * Math.PI * 2;
+      const dist = 40 + Math.random() * 120;
+      nuage.position.set(Math.cos(angle) * dist, 34 + Math.random() * 26, Math.sin(angle) * dist);
+      nuage.userData.vitesse = 0.6 + Math.random() * 1.2;
+      nuage.userData.angle = angle + Math.PI / 2;
+      nuages.push(nuage);
+      deco.add(nuage);
+    }
+    scene.add(deco);
+
+    const heros = new THREE.Group();
+    const corpsHeros = new THREE.Mesh(new THREE.SphereGeometry(1.3, 20, 16), new THREE.MeshLambertMaterial({ color: 0xffd93d }));
+    corpsHeros.position.y = 1.4;
+    heros.add(corpsHeros);
+    const oeilG = new THREE.Mesh(new THREE.SphereGeometry(0.28, 10, 8), new THREE.MeshBasicMaterial({ color: 0xffffff }));
+    const oeilD = oeilG.clone();
+    oeilG.position.set(-0.4, 1.8, 1.1);
+    oeilD.position.set(0.4, 1.8, 1.1);
+    const pupilleG = new THREE.Mesh(new THREE.SphereGeometry(0.13, 8, 6), new THREE.MeshBasicMaterial({ color: 0x222222 }));
+    const pupilleD = pupilleG.clone();
+    pupilleG.position.set(-0.4, 1.8, 1.32);
+    pupilleD.position.set(0.4, 1.8, 1.32);
+    const chapeau = new THREE.Mesh(new THREE.ConeGeometry(0.7, 1.2, 12), new THREE.MeshLambertMaterial({ color: 0xff5d8f }));
+    chapeau.position.y = 3;
+    heros.add(oeilG, oeilD, pupilleG, pupilleD, chapeau);
+    scene.add(heros);
+    const herosEtat = { x: 0, z: 0, vx: 0, vz: 0, dash: 0, dashCd: 0, orientation: 0 };
+
+    const TYPES_ZAMPIRI = [
+      { nom: "normal", couleur: 0xff5d8f, rayon: 2.6, vitesse: 4.2, vie: 3, points: 10 },
+      { nom: "rapide", couleur: 0xffd93d, rayon: 1.7, vitesse: 7.5, vie: 2, points: 15 },
+      { nom: "costaud", couleur: 0xa78bfa, rayon: 4.2, vitesse: 2.8, vie: 9, points: 30 },
+      { nom: "boss", couleur: 0xff6b35, rayon: 7.5, vitesse: 2.2, vie: 46, points: 200 }
+    ];
+    const zampiri = [];
+    function creerZampiri(type, angle) {
+      const t = TYPES_ZAMPIRI[type];
+      const g = new THREE.Group();
+      const scale = 1 + etat.vague * 0.02;
+      const corps = new THREE.Mesh(new THREE.SphereGeometry(t.rayon, 22, 18), new THREE.MeshLambertMaterial({ color: t.couleur, emissive: 0x000000 }));
+      corps.position.y = t.rayon;
+      g.add(corps);
+      const visage = new THREE.Group();
+      const oG = new THREE.Mesh(new THREE.SphereGeometry(t.rayon * 0.2, 10, 8), new THREE.MeshBasicMaterial({ color: 0xffffff }));
+      const oD = oG.clone();
+      oG.position.set(-t.rayon * 0.32, t.rayon * 0.35, t.rayon * 0.85);
+      oD.position.set(t.rayon * 0.32, t.rayon * 0.35, t.rayon * 0.85);
+      const pG = new THREE.Mesh(new THREE.SphereGeometry(t.rayon * 0.09, 8, 6), new THREE.MeshBasicMaterial({ color: 0x222222 }));
+      const pD = pG.clone();
+      pG.position.set(-t.rayon * 0.32, t.rayon * 0.35, t.rayon * 1.02);
+      pD.position.set(t.rayon * 0.32, t.rayon * 0.35, t.rayon * 1.02);
+      const bouche = new THREE.Mesh(new THREE.TorusGeometry(t.rayon * 0.22, t.rayon * 0.05, 8, 16, Math.PI), new THREE.MeshBasicMaterial({ color: 0x7a2b45 }));
+      bouche.position.set(0, t.rayon * 0.02, t.rayon * 0.96);
+      bouche.rotation.z = Math.PI;
+      visage.add(oG, oD, pG, pD, bouche);
+      g.add(visage);
+      const dist = ARENE + 14 + Math.random() * 8;
+      g.position.set(Math.cos(angle) * dist, 0, Math.sin(angle) * dist);
+      scene.add(g);
+      zampiri.push({ groupe: g, corps, visage, type, rayon: t.rayon, vitesse: t.vitesse * scale, vie: t.vie * (1 + etat.vague * 0.08), points: t.points, bounce: Math.random() * 6, hitFlash: 0, kbx: 0, kbz: 0, vivant: true });
+      if (t.nom === "boss") bandeau("⚠️ MÉGA ZAMPIRI ⚠️");
+      return zampiri[zampiri.length - 1];
+    }
+
+    const projectiles = [];
+    const geoProj = new THREE.SphereGeometry(0.55, 10, 8);
+    function tirer(x, z, dx, dz) {
+      const couleurs = [0x6ee7b7, 0xffd93d, 0xff5d8f, 0x4cc9f0];
+      const m = new THREE.Mesh(geoProj, new THREE.MeshBasicMaterial({ color: couleurs[projectiles.length % couleurs.length] }));
+      m.position.set(x, 1.6, z);
+      scene.add(m);
+      projectiles.push({ mesh: m, dx, dz, vie: 2.2 });
+      son.tir();
+    }
+
+    const eclairs = [];
+    function eclair(points, couleur) {
+      const geo = new THREE.BufferGeometry().setFromPoints(points);
+      const ligne = new THREE.Line(geo, new THREE.LineBasicMaterial({ color: couleur, transparent: true, opacity: 1 }));
+      scene.add(ligne);
+      eclairs.push({ ligne, vie: 0.22 });
+    }
+
+    const novas = [];
+    const geoNova = new THREE.TorusGeometry(1, 0.5, 10, 64);
+    function supernova() {
+      const anneau = new THREE.Mesh(geoNova, new THREE.MeshBasicMaterial({ color: 0xffd93d, transparent: true, opacity: 0.9 }));
+      anneau.rotation.x = Math.PI / 2;
+      anneau.position.y = 1.5;
+      scene.add(anneau);
+      novas.push({ anneau, rayon: 2, touches: new Set() });
+      etat.ralenti = 0.45;
+      secoue(1.6);
+      son.nova();
+      pluieConfettis(120);
+    }
+
+    const CONFETTI_COULEURS = [0xff5d8f, 0xffd93d, 0x6ee7b7, 0xa78bfa, 0xff9f45, 0x4cc9f0, 0xffffff];
+    const confettis = [];
+    const geoConfetti = new THREE.BoxGeometry(0.4, 0.1, 0.3);
+    for (let i = 0; i < 400; i++) {
+      const m = new THREE.Mesh(geoConfetti, new THREE.MeshBasicMaterial({ color: CONFETTI_COULEURS[i % CONFETTI_COULEURS.length] }));
+      m.visible = false;
+      scene.add(m);
+      confettis.push({ mesh: m, vx: 0, vy: 0, vz: 0, vie: 0, spin: 0 });
+    }
+    function eclater(x, y, z, n, force) {
+      let pose = 0;
+      for (const c of confettis) {
+        if (c.vie > 0) continue;
+        c.vie = 0.9 + Math.random() * 0.7;
+        const a = Math.random() * Math.PI * 2;
+        const v = force * (0.4 + Math.random() * 0.6);
+        c.vx = Math.cos(a) * v;
+        c.vz = Math.sin(a) * v;
+        c.vy = force * (0.5 + Math.random() * 0.9);
+        c.spin = (Math.random() - 0.5) * 14;
+        c.mesh.position.set(x + (Math.random() - 0.5) * 0.8, y + (Math.random() - 0.5) * 0.8, z + (Math.random() - 0.5) * 0.8);
+        c.mesh.visible = true;
+        if (++pose >= n) break;
+      }
+    }
+    function pluieConfettis(n) {
+      let pose = 0;
+      for (const c of confettis) {
+        if (c.vie > 0) continue;
+        c.vie = 1.6 + Math.random();
+        const a = Math.random() * Math.PI * 2;
+        const d = Math.random() * 22;
+        c.mesh.position.set(herosEtat.x + Math.cos(a) * d, 24 + Math.random() * 10, herosEtat.z + Math.sin(a) * d);
+        c.vx = (Math.random() - 0.5) * 2;
+        c.vz = (Math.random() - 0.5) * 2;
+        c.vy = -1 - Math.random() * 2;
+        c.spin = (Math.random() - 0.5) * 10;
+        c.mesh.visible = true;
+        if (++pose >= n) break;
+      }
+    }
+
+    let secousse = 0;
+    function secoue(f) { secousse = Math.max(secousse, f); }
+
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    let ctxAudio = null;
+    const son = {
+      activer() {
+        const Ctor = window.AudioContext || window.webkitAudioContext;
+        if (!Ctor) return;
+        if (!ctxAudio) ctxAudio = new Ctor();
+        if (ctxAudio.state === "suspended") ctxAudio.resume();
+      },
+      bip(freqA, freqB, duree, type, volume) {
+        if (!ctxAudio) return;
+        const o = ctxAudio.createOscillator();
+        const g = ctxAudio.createGain();
+        o.type = type;
+        o.frequency.setValueAtTime(freqA, ctxAudio.currentTime);
+        o.frequency.exponentialRampToValueAtTime(Math.max(freqB, 1), ctxAudio.currentTime + duree);
+        g.gain.setValueAtTime(volume, ctxAudio.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, ctxAudio.currentTime + duree);
+        o.connect(g).connect(ctxAudio.destination);
+        o.start();
+        o.stop(ctxAudio.currentTime + duree);
+      },
+      tir() { this.bip(880, 340, 0.09, "square", 0.06); },
+      pop() { this.bip(520 + Math.random() * 200, 120, 0.16, "square", 0.14); },
+      zap() { this.bip(1400, 200, 0.2, "sawtooth", 0.1); },
+      nova() { this.bip(90, 32, 0.7, "sine", 0.3); this.bip(660, 660, 0.4, "triangle", 0.08); },
+      mal() { this.bip(220, 70, 0.3, "sawtooth", 0.2); },
+      fanfare() {
+        if (!ctxAudio) return;
+        [523, 659, 784, 1047].forEach((f, i) => setTimeout(() => this.bip(f, f, 0.22, "triangle", 0.12), i * 110));
+      }
+    };
+
+    const touches = {};
+    window.addEventListener("keydown", e => {
+      touches[e.code] = true;
+      if (etat.mode === "play") {
+        if (e.code === "Digit1" || e.code === "Numpad1") tir();
+        if (e.code === "Digit2" || e.code === "Numpad2") arc();
+        if (e.code === "Digit3" || e.code === "Numpad3") nova();
+        if (e.code === "Space") dash();
+      }
+      if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Space"].includes(e.code)) e.preventDefault();
+    });
+    window.addEventListener("keyup", e => { touches[e.code] = false; });
+
+    const joystick = { actif: false, dx: 0, dz: 0, id: null };
+    const elJoy = document.getElementById("joystick");
+    const elStick = document.getElementById("stick");
+    function majStick(t) {
+      const r = elJoy.getBoundingClientRect();
+      const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      let dx = t.clientX - cx, dz = t.clientY - cy;
+      const d = Math.hypot(dx, dz);
+      const max = r.width / 2 - 10;
+      if (d > max) { dx = dx / d * max; dz = dz / d * max; }
+      elStick.style.transform = `translate(calc(-50% + ${dx}px), calc(-50% + ${dz}px))`;
+      joystick.dx = dx / max;
+      joystick.dz = dz / max;
+    }
+    elJoy.addEventListener("touchstart", e => {
+      e.preventDefault();
+      joystick.actif = true;
+      joystick.id = e.changedTouches[0].identifier;
+      majStick(e.changedTouches[0]);
+    }, { passive: false });
+    elJoy.addEventListener("touchmove", e => {
+      e.preventDefault();
+      for (const t of e.changedTouches) if (t.identifier === joystick.id) majStick(t);
+    }, { passive: false });
+    const finStick = e => {
+      for (const t of e.changedTouches) if (t.identifier === joystick.id) {
+        joystick.actif = false;
+        joystick.dx = joystick.dz = 0;
+        elStick.style.transform = "translate(-50%,-50%)";
+      }
+    };
+    elJoy.addEventListener("touchend", finStick);
+    elJoy.addEventListener("touchcancel", finStick);
+
+    const rechTir = { cd: 0, max: 0.16 };
+    const rechArc = { cd: 0, max: 4 };
+    const rechNova = { cd: 0, max: 12 };
+    function lierBouton(id, rech, action) {
+      const el = document.getElementById(id);
+      el.addEventListener("touchstart", e => { e.preventDefault(); son.activer(); if (rech.cd <= 0) action(); }, { passive: false });
+      el.addEventListener("mousedown", () => { son.activer(); if (rech.cd <= 0) action(); });
+    }
+    lierBouton("btn-tir", rechTir, tir);
+    lierBouton("btn-arc", rechArc, arc);
+    lierBouton("btn-nova", rechNova, nova);
+
+    function plusProche() {
+      let best = null, bd = Infinity;
+      for (const z of zampiri) {
+        if (!z.vivant) continue;
+        const d = (z.groupe.position.x - herosEtat.x) ** 2 + (z.groupe.position.z - herosEtat.z) ** 2;
+        if (d < bd) { bd = d; best = z; }
+      }
+      return best;
+    }
+    function tir() {
+      if (rechTir.cd > 0 || etat.mode !== "play") return;
+      rechTir.cd = rechTir.max;
+      const cible = plusProche();
+      let dx = Math.sin(herosEtat.orientation), dz = Math.cos(herosEtat.orientation);
+      if (cible) {
+        dx = cible.groupe.position.x - herosEtat.x;
+        dz = cible.groupe.position.z - herosEtat.z;
+        const d = Math.hypot(dx, dz) || 1;
+        dx /= d; dz /= d;
+      }
+      tirer(herosEtat.x + dx * 1.5, herosEtat.z + dz * 1.5, dx, dz);
+    }
+    function arc() {
+      if (rechArc.cd > 0 || etat.mode !== "play") return;
+      rechArc.cd = rechArc.max;
+      const touchesList = [];
+      let source = { x: herosEtat.x, z: herosEtat.z };
+      const deja = new Set();
+      const ARC_COULEURS = [0xff5d8f, 0xff9f45, 0xffd93d, 0x6ee7b7, 0x4cc9f0, 0xa78bfa];
+      for (let hop = 0; hop < 6; hop++) {
+        let best = null, bd = Infinity;
+        for (const z of zampiri) {
+          if (!z.vivant || deja.has(z)) continue;
+          const d = (z.groupe.position.x - source.x) ** 2 + (z.groupe.position.z - source.z) ** 2;
+          if (d < 24 * 24 && d < bd) { bd = d; best = z; }
+        }
+        if (!best) break;
+        deja.add(best);
+        touchesList.push(best);
+        eclair([new THREE.Vector3(source.x, 2, source.z), new THREE.Vector3(best.groupe.position.x, best.rayon, best.groupe.position.z)], ARC_COULEURS[hop]);
+        source = { x: best.groupe.position.x, z: best.groupe.position.z };
+      }
+      for (const z of touchesList) blesserZampiri(z, 3, 6);
+      if (touchesList.length) { son.zap(); secoue(0.5); }
+    }
+    function nova() {
+      if (rechNova.cd > 0 || etat.mode !== "play") return;
+      rechNova.cd = rechNova.max;
+      supernova();
+    }
+    function dash() {
+      if (herosEtat.dashCd > 0 || etat.mode !== "play") return;
+      herosEtat.dashCd = 1.6;
+      herosEtat.dash = 0.22;
+      son.zap();
+    }
+
+    function blesserZampiri(z, degats, recul) {
+      if (!z.vivant) return;
+      z.vie -= degats;
+      z.hitFlash = 0.12;
+      const d = Math.hypot(z.groupe.position.x - herosEtat.x, z.groupe.position.z - herosEtat.z) || 1;
+      z.kbx += (z.groupe.position.x - herosEtat.x) / d * recul;
+      z.kbz += (z.groupe.position.z - herosEtat.z) / d * recul;
+      if (z.vie <= 0) detruireZampiri(z);
+    }
+    function detruireZampiri(z) {
+      z.vivant = false;
+      scene.remove(z.groupe);
+      eclater(z.groupe.position.x, z.rayon, z.groupe.position.z, z.type === 3 ? 90 : 24, z.type === 3 ? 14 : 7);
+      secoue(z.type === 3 ? 1.4 : 0.35);
+      son.pop();
+      etat.combo++;
+      etat.comboTimer = 2.2;
+      etat.score += z.points * (1 + Math.floor(etat.combo / 5) * 0.5) | 0;
+      majHud();
+      popupScore("+" + z.points, z.groupe.position.x, z.rayon * 2, z.groupe.position.z);
+      if (z.type === 3) { pluieConfettis(80); bandeau("MÉGA ÉCLATÉ ! 🎊"); }
+    }
+
+    function blesserHeros(z) {
+      if (etat.invulnerable > 0) return;
+      etat.coeurs--;
+      etat.invulnerable = 1.2;
+      etat.combo = 0;
+      const d = Math.hypot(herosEtat.x - z.groupe.position.x, herosEtat.z - z.groupe.position.z) || 1;
+      herosEtat.vx += (herosEtat.x - z.groupe.position.x) / d * 18;
+      herosEtat.vz += (herosEtat.z - z.groupe.position.z) / d * 18;
+      son.mal();
+      secoue(1);
+      const f = document.getElementById("flash");
+      f.style.opacity = 0.45;
+      setTimeout(() => f.style.opacity = 0, 120);
+      majHud();
+      if (etat.coeurs <= 0) finDePartie();
+    }
+
+    function vagueSuivante() {
+      etat.vague++;
+      etat.enAttente = false;
+      majHud();
+      bandeau(etat.vague % 5 === 0 ? "VAGUE " + etat.vague + " — MÉGA ZAMPIRI !" : "VAGUE " + etat.vague);
+      son.fanfare();
+      const n = 4 + etat.vague * 2;
+      for (let i = 0; i < n; i++) {
+        const r = Math.random();
+        let type = 0;
+        if (etat.vague >= 2 && r < 0.3) type = 1;
+        if (etat.vague >= 3 && r >= 0.3 && r < 0.45) type = 2;
+        setTimeout(() => { if (etat.mode === "play") creerZampiri(type, Math.random() * Math.PI * 2); }, i * 450);
+      }
+      if (etat.vague % 5 === 0) setTimeout(() => { if (etat.mode === "play") creerZampiri(3, Math.random() * Math.PI * 2); }, n * 450 + 600);
+    }
+
+    function majHud() {
+      document.getElementById("coeurs").textContent = "♥".repeat(Math.max(etat.coeurs, 0)) + "♡".repeat(Math.max(5 - etat.coeurs, 0));
+      document.getElementById("vague").textContent = "Vague " + Math.max(etat.vague, 1);
+      document.getElementById("score").textContent = etat.score;
+      document.getElementById("record").textContent = "record " + etat.record;
+    }
+    let bandeauTimer = null;
+    function bandeau(texte) {
+      const b = document.getElementById("bandeau");
+      b.textContent = texte;
+      b.classList.add("visible");
+      clearTimeout(bandeauTimer);
+      bandeauTimer = setTimeout(() => b.classList.remove("visible"), 1800);
+    }
+    function popupScore(texte, x, y, z) {
+      const v = new THREE.Vector3(x, y, z).project(camera);
+      const el = document.createElement("div");
+      el.className = "popup";
+      el.textContent = texte;
+      el.style.left = (v.x * 0.5 + 0.5) * window.innerWidth + "px";
+      el.style.top = (-v.y * 0.5 + 0.5) * window.innerHeight + "px";
+      document.body.appendChild(el);
+      requestAnimationFrame(() => {
+        el.style.transform = "translateY(-70px) scale(1.3)";
+        el.style.opacity = "0";
+      });
+      setTimeout(() => el.remove(), 900);
+    }
+
+    function debutPartie() {
+      son.activer();
+      for (const z of zampiri) if (z.vivant) scene.remove(z.groupe);
+      zampiri.length = 0;
+      for (const p of projectiles) scene.remove(p.mesh);
+      projectiles.length = 0;
+      for (const n of novas) scene.remove(n.anneau);
+      novas.length = 0;
+      for (const c of confettis) { c.vie = 0; c.mesh.visible = false; }
+      Object.assign(etat, { mode: "play", vague: 0, score: 0, coeurs: 5, combo: 0, invulnerable: 0, finVague: 0, enAttente: true, ralenti: 0 });
+      herosEtat.x = herosEtat.z = herosEtat.vx = herosEtat.vz = 0;
+      herosEtat.dash = herosEtat.dashCd = 0;
+      rechTir.cd = rechArc.cd = rechNova.cd = 0;
+      heros.position.set(0, 0, 0);
+      document.getElementById("menu").style.display = "none";
+      document.getElementById("gameover").style.display = "none";
+      document.getElementById("hud").style.display = "block";
+      if ("ontouchstart" in window) document.getElementById("controls").style.display = "block";
+      majHud();
+      setTimeout(vagueSuivante, 900);
+    }
+    function finDePartie() {
+      etat.mode = "over";
+      document.getElementById("hud").style.display = "none";
+      document.getElementById("controls").style.display = "none";
+      const gf = document.getElementById("gameover");
+      document.getElementById("score-final").textContent = "Score : " + etat.score + " · Vague " + etat.vague;
+      document.getElementById("phrase-fin").textContent = etat.score > etat.record ? "Nouveau record ! 🏆" : "Les Zampiri ont eu le dernier mot…";
+      if (etat.score > etat.record) {
+        etat.record = etat.score;
+        localStorage.setItem("zampiri-record", String(etat.record));
+      }
+      gf.style.display = "flex";
+      son.mal();
+    }
+
+    document.getElementById("btn-jouer").addEventListener("click", debutPartie);
+    document.getElementById("btn-rejouer").addEventListener("click", debutPartie);
+
+    window.addEventListener("resize", () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    const horloge = new THREE.Clock();
+    function boucle() {
+      requestAnimationFrame(boucle);
+      let dt = Math.min(horloge.getDelta(), 0.05);
+      if (etat.ralenti > 0) { dt *= 0.35; etat.ralenti -= dt / 0.35; }
+      etat.temps += dt;
+      const t = etat.temps;
+
+      for (const n of nuages) if (n.userData.vitesse) {
+        n.position.x += Math.cos(n.userData.angle) * n.userData.vitesse * dt;
+        n.position.z += Math.sin(n.userData.angle) * n.userData.vitesse * dt;
+      }
+
+      if (etat.mode === "play") {
+        etat.invulnerable = Math.max(etat.invulnerable - dt, 0);
+        rechTir.cd = Math.max(rechTir.cd - dt, 0);
+        rechArc.cd = Math.max(rechArc.cd - dt, 0);
+        rechNova.cd = Math.max(rechNova.cd - dt, 0);
+        herosEtat.dash = Math.max(herosEtat.dash - dt, 0);
+        herosEtat.dashCd = Math.max(herosEtat.dashCd - dt, 0);
+        etat.comboTimer = Math.max(etat.comboTimer - dt, 0);
+        if (etat.comboTimer <= 0 && etat.combo > 0) etat.combo = 0;
+        const elCombo = document.getElementById("combo");
+        if (etat.combo >= 5) { elCombo.textContent = "COMBO ×" + etat.combo + " ! 🎉"; elCombo.classList.add("visible"); }
+        else elCombo.classList.remove("visible");
+        document.getElementById("btn-arc").classList.toggle("recharge", rechArc.cd > 0);
+        document.getElementById("btn-nova").classList.toggle("recharge", rechNova.cd > 0);
+        heros.visible = etat.invulnerable > 0 ? (Math.floor(t * 14) % 2 === 0) : true;
+
+        let mx = joystick.dx, mz = joystick.dz;
+        if (touches["KeyW"] || touches["KeyZ"] || touches["ArrowUp"]) mz -= 1;
+        if (touches["KeyS"] || touches["ArrowDown"]) mz += 1;
+        if (touches["KeyA"] || touches["KeyQ"] || touches["ArrowLeft"]) mx -= 1;
+        if (touches["KeyD"] || touches["ArrowRight"]) mx += 1;
+        const md = Math.hypot(mx, mz);
+        if (md > 1) { mx /= md; mz /= md; }
+        const vitesse = 14 + (herosEtat.dash > 0 ? 34 : 0);
+        herosEtat.vx += (mx * vitesse - herosEtat.vx) * Math.min(dt * 10, 1);
+        herosEtat.vz += (mz * vitesse - herosEtat.vz) * Math.min(dt * 10, 1);
+        herosEtat.x += herosEtat.vx * dt;
+        herosEtat.z += herosEtat.vz * dt;
+        const dh = Math.hypot(herosEtat.x, herosEtat.z);
+        if (dh > ARENE) { herosEtat.x = herosEtat.x / dh * ARENE; herosEtat.z = herosEtat.z / dh * ARENE; }
+        heros.position.set(herosEtat.x, herosEtat.dash > 0 ? 0.6 : 0, herosEtat.z);
+        const vd = Math.hypot(herosEtat.vx, herosEtat.vz);
+        if (vd > 0.5) {
+          herosEtat.orientation = Math.atan2(herosEtat.vx, herosEtat.vz);
+          corpsHeros.scale.setScalar(1 + Math.sin(t * 16) * 0.06);
+        }
+        heros.rotation.y = herosEtat.orientation;
+        if (herosEtat.dash > 0) eclater(herosEtat.x, 1.2, herosEtat.z, 2, 3);
+
+        for (let i = zampiri.length - 1; i >= 0; i--) {
+          const z = zampiri[i];
+          if (!z.vivant) { zampiri.splice(i, 1); continue; }
+          const g = z.groupe;
+          const dx = herosEtat.x - g.position.x, dz = herosEtat.z - g.position.z;
+          const d = Math.hypot(dx, dz) || 1;
+          g.position.x += (dx / d * z.vitesse + z.kbx) * dt;
+          g.position.z += (dz / d * z.vitesse + z.kbz) * dt;
+          z.kbx *= Math.pow(0.05, dt);
+          z.kbz *= Math.pow(0.05, dt);
+          z.bounce += dt * (4 + z.vitesse);
+          const hop = Math.abs(Math.sin(z.bounce)) * (z.type === 1 ? 1.4 : 0.7);
+          g.position.y = hop;
+          z.corps.scale.y = 1 + Math.sin(z.bounce * 2) * 0.06;
+          z.corps.rotation.x += dt * z.vitesse / z.rayon;
+          z.visage.lookAt(herosEtat.x, 1.5, herosEtat.z);
+          if (z.hitFlash > 0) {
+            z.hitFlash -= dt;
+            z.corps.material.emissive.setHex(0xffffff);
+          } else z.corps.material.emissive.setHex(0x000000);
+          if (d < z.rayon + 1.4) blesserHeros(z);
+        }
+
+        for (let i = projectiles.length - 1; i >= 0; i--) {
+          const p = projectiles[i];
+          p.mesh.position.x += p.dx * 46 * dt;
+          p.mesh.position.z += p.dz * 46 * dt;
+          p.vie -= dt;
+          let touche = false;
+          for (const z of zampiri) {
+            if (!z.vivant) continue;
+            const dd = (z.groupe.position.x - p.mesh.position.x) ** 2 + (z.groupe.position.z - p.mesh.position.z) ** 2;
+            if (dd < (z.rayon + 0.7) ** 2) {
+              blesserZampiri(z, 1, 3);
+              eclater(p.mesh.position.x, 1.6, p.mesh.position.z, 6, 4);
+              touche = true;
+              break;
+            }
+          }
+          if (touche || p.vie <= 0) {
+            scene.remove(p.mesh);
+            projectiles.splice(i, 1);
+          }
+        }
+
+        for (let i = novas.length - 1; i >= 0; i--) {
+          const n = novas[i];
+          n.rayon += 34 * dt;
+          n.anneau.scale.setScalar(n.rayon);
+          n.anneau.material.opacity = Math.max(0.9 - n.rayon / 26, 0);
+          for (const z of zampiri) {
+            if (!z.vivant || n.touches.has(z)) continue;
+            const d = Math.hypot(z.groupe.position.x - herosEtat.x, z.groupe.position.z - herosEtat.z);
+            if (Math.abs(d - n.rayon) < 2.5) {
+              n.touches.add(z);
+              blesserZampiri(z, 8, 26);
+            }
+          }
+          if (n.rayon > 26) {
+            scene.remove(n.anneau);
+            novas.splice(i, 1);
+          }
+        }
+
+        if (!etat.enAttente && zampiri.every(z => !z.vivant)) {
+          etat.enAttente = true;
+          etat.score += 25 * etat.vague;
+          majHud();
+          bandeau("VAGUE " + etat.vague + " NETTOYÉE ! +"+ (25 * etat.vague));
+          setTimeout(() => { if (etat.mode === "play") vagueSuivante(); }, 2200);
+        }
+      }
+
+      for (let i = eclairs.length - 1; i >= 0; i--) {
+        const e = eclairs[i];
+        e.vie -= dt;
+        e.ligne.material.opacity = Math.max(e.vie / 0.22, 0);
+        if (e.vie <= 0) {
+          scene.remove(e.ligne);
+          eclairs.splice(i, 1);
+        }
+      }
+      for (const c of confettis) {
+        if (c.vie <= 0) continue;
+        c.vie -= dt;
+        c.vy -= 22 * dt;
+        c.mesh.position.x += c.vx * dt;
+        c.mesh.position.y += c.vy * dt;
+        c.mesh.position.z += c.vz * dt;
+        c.mesh.rotation.x += c.spin * dt;
+        c.mesh.rotation.z += c.spin * 0.7 * dt;
+        if (c.mesh.position.y < 0.2) { c.mesh.position.y = 0.2; c.vy = 0; c.vx *= 0.9; c.vz *= 0.9; }
+        if (c.vie <= 0) c.mesh.visible = false;
+      }
+
+      secousse = Math.max(secousse - dt * 4, 0);
+      const secx = (Math.random() - 0.5) * secousse, secz = (Math.random() - 0.5) * secousse;
+      camera.position.set(herosEtat.x + secx, 24, herosEtat.z + 30 + secz);
+      camera.lookAt(herosEtat.x, 2, herosEtat.z - 4);
+      bordure.material.color.setHSL((t * 0.08) % 1, 0.8, 0.85);
+
+      renderer.render(scene, camera);
+    }
+    majHud();
+    boucle();
+  </script>
+</body>
+</html>
