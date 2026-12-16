@@ -15,6 +15,7 @@ Jeu d'action-RPG médiéval-fantastique jouable dans le navigateur (pensé pour 
 - Arbre de compétences du Barbare : 30 compétences en 6 catégories de 5 2 passifs et 3 variantes majeures typées par compétence, une seule variante équipée à la fois (`barbare-competences.js`, moteur partagé `arbre-competences.js`).
 - Interface d'arbre commune aux deux classes (`arbre-rendu.js`) : 6 onglets fixes en haut — Base, Principales, Défensives, puis les deux catégories spécifiques de la classe (Sorcier : Conjuration et Maîtrise ; Barbare : Maîtrise et Exécution) — et Ultimes. Le niveau requis débloque la catégorie entière et toutes ses compétences en même temps (Sorcier : 1/2/3/7/14/20 ; Barbare : 1/3/3/5/6/8). Arbre à gauche, panneau d'informations repliable à droite, sélection et position conservées entre onglets, défilement tactile et bouton de recentrage, sans défilement horizontal imposé (adapté aux téléphones Android en paysage).
 - Équipement à raretés (commun → mythique) avec affixes et pouvoirs légendaires.
+- Menu **Personnage** en deux zones : vitrine du héros à gauche (rendu Canvas 2D, glisser pour tourner, médaillons d'équipement porté inspectables) et inventaire à droite (onglets Équipé / Sac / Harnais, fiche d'objet, comparaison, forge). Sur écran étroit (mobile paysage), une zone à la fois : boutons **Vitrine / Inventaire** (ou flèches ← → au clavier, Échap pour fermer). Les statistiques du héros ne sont pas affichées dans ce menu.
 
 ## Sauvegardes (stockage local)
 
@@ -39,4 +40,4 @@ Le workflow `.github/workflows/deploy.yml` vérifie la syntaxe JavaScript (scrip
 
 ## Version
 
-Voir `version.js` — actuellement `1.3.4` (branche `main`).
+Voir `version.js` — actuellement `1.6.2` (branche `main`).
